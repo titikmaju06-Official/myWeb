@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog - Jualan.Kita by .Maju</title>
+  <meta name="description" content="Katalog lengkap produk digital Jualan.Kita — ERP, HRIS, POS, Template Kustom, Pelatihan, Support, dan Add-on." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>(function(){try{if(localStorage.getItem('majuMagicTheme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}})()</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#f0f8f5;color:#0d2b2b}
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    button{font-family:inherit;cursor:pointer}
+
+    .kat-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e0eeea;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+    .kat-header-inner{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:1100px;margin:0 auto}
+    .kat-back{display:flex;align-items:center;gap:6px;color:#4a7a74;font-size:13px;transition:color 0.2s;flex-shrink:0}
+    .kat-back:hover{color:#1a7a5e}
+    .kat-brand{display:flex;align-items:center;gap:8px;flex-shrink:0;cursor:pointer}
+    .kat-brand img{width:28px;height:28px;border-radius:8px;object-fit:contain}
+    .kat-brand-text{font-size:13px;font-weight:800;color:#0d2b2b;line-height:1.1}
+    .kat-brand-text small{font-size:9px;font-weight:500;color:#4a7a74;display:block}
+    .kat-shortcuts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .kat-shortcut{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid #d4ede8;background:#f0f8f5;color:#0d2b2b;font-size:12px;font-weight:700;transition:all 0.2s}
+    .kat-shortcut:hover{border-color:#1a7a5e;color:#1a7a5e;background:#fff;transform:translateY(-1px)}
+    .kat-shortcut img{width:18px;height:18px;border-radius:5px;object-fit:contain}
+    @media(max-width:640px){.kat-header-inner{flex-wrap:wrap}.kat-shortcuts{width:100%;margin-left:0}.kat-shortcut{flex:1;justify-content:center}}
+
+    .kat-cover{background:linear-gradient(135deg,#0d2b2b 0%,#1a7a5e 50%,#1ab482 100%);color:#fff;padding:80px 16px 60px;text-align:center;position:relative;overflow:hidden}
+    .kat-cover::before{content:'';position:absolute;top:-100px;right:-100px;width:350px;height:350px;border-radius:50%;background:rgba(255,255,255,0.04)}
+    .kat-cover::after{content:'';position:absolute;bottom:-120px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.03)}
+    .kat-cover-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
+    .kat-cover-icon{font-size:56px;margin-bottom:12px}
+    .kat-cover h1{font-size:36px;font-weight:900;letter-spacing:-0.5px;margin-bottom:6px}
+    .kat-cover p{font-size:16px;opacity:0.85;margin-bottom:24px;line-height:1.6}
+    .kat-cover-stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+    .kat-cover-stats span{background:rgba(255,255,255,0.12);padding:8px 20px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(4px)}
+
+    .kat-toc{max-width:700px;margin:-30px auto 40px;padding:0 16px;position:relative;z-index:2}
+    .kat-toc-inner{background:#fff;border-radius:20px;padding:28px 32px;box-shadow:0 8px 32px rgba(0,0,0,0.08);border:1px solid #d4ede8}
+    .kat-toc-inner h2{font-size:16px;font-weight:700;color:#0d2b2b;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+    .kat-toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+    .kat-toc-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid #e0eeea;transition:all 0.2s;font-size:13px;font-weight:600;color:#0d2b2b}
+    .kat-toc-item:hover{border-color:#1a7a5e;background:#f0f8f5;transform:translateX(4px)}
+    .kat-toc-item .toc-icon{font-size:18px;flex-shrink:0}
+
+    .kat-section{max-width:1100px;margin:0 auto 36px;padding:0 16px}
+    .kat-section{scroll-margin-top:96px}
+    .kat-section-target .kat-section-header{border-bottom-color:#67d8ff}
+    .kat-section-flash .kat-section-header{animation:katTargetPulse 1.2s ease-out}
+    @keyframes katTargetPulse{0%{box-shadow:0 0 0 0 rgba(103,216,255,.45)}100%{box-shadow:0 0 0 18px rgba(103,216,255,0)}}
+    .kat-section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #1a7a5e}
+    .kat-section-header .sh-icon{font-size:24px;flex-shrink:0}
+    .kat-section-header .sh-text{flex:1}
+    .kat-section-header .sh-text h2{font-size:20px;font-weight:800;color:#0d2b2b}
+    .kat-section-header .sh-text span{font-size:12px;color:#4a7a74}
+    .kat-section-header .sh-count{font-size:13px;font-weight:700;color:#1a7a5e;background:rgba(26,122,94,0.1);padding:4px 14px;border-radius:999px}
+
+    .kat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .kat-card{background:#fff;border:1px solid #d4ede8;border-radius:16px;overflow:hidden;transition:all 0.35s;display:flex;flex-direction:column;position:relative}
+    .kat-card:hover{box-shadow:0 12px 32px rgba(26,122,94,0.15);transform:translateY(-4px);border-color:#1a7a5e}
+    .kat-card-img{position:relative;overflow:hidden;height:170px;background:#f0f8f5}
+    .kat-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+    .kat-card:hover .kat-card-img img{transform:scale(1.06)}
+    .kat-card-badges{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap}
+    .kat-card-badges span{padding:3px 10px;border-radius:999px;font-size:9px;font-weight:700;color:#fff}
+    .kat-card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+    .kat-card-name{font-size:13px;font-weight:600;color:#0d2b2b;line-height:1.4;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+    .kat-card-price{font-size:17px;font-weight:800;color:#1a7a5e}
+    .kat-card-original{font-size:11px;color:#9baaa8;text-decoration:line-through;margin-left:6px}
+    .kat-card-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:#4a7a74;margin-top:6px}
+    .kat-card-meta .stars{color:#f5a623}
+    .kat-card-loc{font-size:10px;color:#4a7a74;margin-top:4px;display:flex;align-items:center;gap:4px}
+    .kat-card-footer{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .kat-card-btn{width:100%;padding:9px;border-radius:10px;border:none;background:#1a7a5e;color:#fff;font-size:12px;font-weight:600;transition:background 0.2s}
+    .kat-card-btn:hover{background:#15664f}
+    .kat-card-btn.secondary{background:#2563a8}
+    .kat-card-btn.secondary:hover{background:#1d4f86}
+
+    .kat-footer{margin-top:48px;background:#0d2b2b;color:rgba(255,255,255,0.7);text-align:center;padding:24px 16px;font-size:13px}
+    .kat-footer a{color:#1ab482;font-weight:600}
+    .kat-footer a:hover{text-decoration:underline}
+
+    /* Admin */
+    .admin-toolbar{position:fixed;top:0;left:0;right:0;z-index:999;background:#0d2b2b;color:#fff;padding:8px 16px;display:flex;align-items:center;gap:12px;font-size:13px;justify-content:center;flex-wrap:wrap}
+    .admin-toolbar .badge{background:#1ab482;padding:2px 10px;border-radius:999px;font-size:10px;font-weight:700}
+    .admin-toolbar button{padding:5px 14px;border:none;border-radius:8px;font-size:12px;font-weight:600;transition:opacity 0.2s}
+    .admin-toolbar button:hover{opacity:0.85}
+    .admin-toolbar .btn-export{background:#1ab482;color:#fff}
+    .admin-toolbar .btn-logout{background:rgba(255,255,255,0.15);color:#fff}
+    .admin-toolbar .btn-reset{background:#e53e3e;color:#fff}
+    body.has-admin{padding-top:40px}
+
+    .kat-card-admin{position:absolute;top:8px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity 0.3s;z-index:5}
+    .kat-card:hover .kat-card-admin{opacity:1}
+    .kat-card-admin button{width:30px;height:30px;border:none;border-radius:8px;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+    .kat-card-admin .btn-edit{background:#1a7a5e;color:#fff}
+    .kat-card-admin .btn-edit:hover{background:#15664f}
+    .kat-card-admin .btn-del{background:#e53e3e;color:#fff}
+    .kat-card-admin .btn-del:hover{background:#c53030}
+    .kat-cat-logo{width:1.5rem;height:1.5rem;border-radius:7px;object-fit:cover;vertical-align:middle;background:#f0f8f5}
+    .kat-category-list{display:grid;gap:8px;margin:12px 0 16px}
+    .kat-category-row{display:flex;align-items:center;gap:10px;border:1px solid #d4ede8;border-radius:12px;padding:10px;background:#f0f8f5}
+    .kat-category-row img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff}
+    .kat-category-row .toc-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(0,119,200,.12),rgba(15,159,114,.12));color:#0f9f72;font-size:18px;flex-shrink:0}
+    .kat-category-row .info{flex:1;min-width:0}
+    .kat-category-row .name{font-size:13px;font-weight:800;color:#0d2b2b}
+    .kat-category-row .code{font-size:11px;color:#4a7a74}
+    .kat-category-row .actions{display:flex;gap:6px}
+    .kat-category-row .actions button{border:none;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;background:#1a7a5e;color:#fff}
+    .kat-category-row .actions .danger{background:#e53e3e}
+    .kat-cat-logo-preview{width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid #d4ede8;background:#f0f8f5;margin-top:8px}
+
+    .kat-add-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:24px;border:2px dashed #c4ddd8;border-radius:16px;color:#4a7a74;font-size:13px;font-weight:600;transition:all 0.2s;cursor:pointer;background:rgba(255,255,255,0.5)}
+    .kat-add-btn:hover{border-color:#1a7a5e;color:#1a7a5e;background:#f0f8f5}
+
+    /* Modal */
+    .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;padding:16px}
+    .modal-overlay.open{display:flex}
+    .modal{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:28px 32px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+    .modal-overlay.leaf .modal{background:none;box-shadow:none;padding:0;max-width:400px;overflow:visible}
+    .modal h2{font-size:18px;font-weight:800;color:#0d2b2b;margin-bottom:20px}
+    .modal .field{margin-bottom:14px}
+    .modal .field label{display:block;font-size:12px;font-weight:600;color:#4a7a74;margin-bottom:4px}
+    .modal .field input,.modal .field select,.modal .field textarea{width:100%;padding:9px 12px;border:1px solid #d4ede8;border-radius:10px;font-size:13px;outline:none;background:#f0f8f5;transition:border-color 0.2s}
+    .modal .field input:focus,.modal .field select:focus,.modal .field textarea:focus{border-color:#1a7a5e}
+    .modal .field input[type=file]{padding:6px;background:none;border:none}
+    .modal .field .img-preview{width:80px;height:80px;border-radius:10px;object-fit:cover;border:1px solid #d4ede8;margin-top:6px}
+    .modal .image-preview-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .modal .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .modal .modal-actions{display:flex;gap:10px;margin-top:20px}
+    .modal .modal-actions button{flex:1;padding:10px;border:none;border-radius:12px;font-size:13px;font-weight:600;transition:opacity 0.2s}
+    .modal .modal-actions .btn-save{background:#1a7a5e;color:#fff}
+    .modal .modal-actions .btn-save:hover{opacity:0.9}
+    .modal .modal-actions .btn-cancel{background:#e0eeea;color:#4a7a74}
+    .modal .modal-actions .btn-cancel:hover{opacity:0.8}
+
+    /* Login Modal */
+    .login-modal{max-width:340px;text-align:center;padding:0;position:relative;background:none;box-shadow:none}
+    .login-leaf-bg{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
+    .login-leaf-bg img{width:100%;height:auto;display:block}
+    .login-leaf-content{position:absolute;inset:22% 18% 20%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .login-leaf-content .lock-icon{width:46px;height:52px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;position:relative;flex-shrink:0;object-fit:contain}
+    .login-leaf-content .lock-icon::after{content:'';position:absolute;inset:-6px -4px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);animation:pulse-ring 2s infinite}
+    @keyframes pulse-ring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+    .login-leaf-content h2{font-size:15px;font-weight:800;margin-bottom:2px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.15)}
+    .login-leaf-content .sub{font-size:10px;color:rgba(255,255,255,0.75);margin-bottom:12px;line-height:1.3}
+    .login-leaf-content .field{width:100%;margin-bottom:10px}
+    .login-leaf-content .field input{width:100%;padding:9px 12px;border:2px solid rgba(255,255,255,0.25);border-radius:10px;font-size:12px;outline:none;background:rgba(255,255,255,0.12);backdrop-filter:blur(4px);transition:all 0.3s;text-align:center;letter-spacing:3px;font-weight:700;color:#fff}
+    .login-leaf-content .field input::placeholder{letter-spacing:0;font-weight:400;color:rgba(255,255,255,0.45);font-size:11px}
+    .login-leaf-content .field input:focus{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.18);box-shadow:0 0 0 3px rgba(255,255,255,0.08)}
+    .login-leaf-content .field input.error{border-color:#fc8181;box-shadow:0 0 0 3px rgba(252,129,129,0.2);animation:shake 0.4s}
+    @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+    .login-leaf-content .error-msg{font-size:10px;color:#feb2b2;margin-bottom:8px;min-height:14px;display:flex;align-items:center;justify-content:center;gap:4px}
+    .login-leaf-content .login-actions{display:flex;gap:8px;width:100%}
+    .login-leaf-content .login-actions button{flex:1;padding:9px;border:none;border-radius:9px;font-size:11px;font-weight:700;transition:all 0.25s;cursor:pointer}
+    .login-leaf-content .login-actions .btn-login{background:#fff;color:#1a7a5e;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+    .login-leaf-content .login-actions .btn-login:hover{box-shadow:0 6px 20px rgba(0,0,0,0.15);transform:translateY(-1px)}
+    .login-leaf-content .login-actions .btn-login-cancel{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.75);backdrop-filter:blur(4px)}
+    .login-leaf-content .login-actions .btn-login-cancel:hover{background:rgba(255,255,255,0.2)}
+
+    @media(max-width:768px){
+      .kat-cover{padding:48px 16px 40px}
+      .kat-cover h1{font-size:26px}.kat-cover p{font-size:14px}
+      .kat-toc{margin-top:-24px}.kat-toc-inner{padding:20px}
+      .kat-toc-grid{grid-template-columns:repeat(2,1fr)}
+      .kat-grid{grid-template-columns:repeat(2,1fr)}
+      .modal{padding:20px}.modal .field-row{grid-template-columns:1fr}
+    }
+    @media(max-width:480px){
+      .kat-cover h1{font-size:22px}
+      .kat-toc-grid,.kat-grid{grid-template-columns:1fr}
+      .kat-section-header{flex-wrap:wrap}
+    }
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:#f0f8f5}
+    ::-webkit-scrollbar-thumb{background:#c4ddd8;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#9baaa8}
+
+    /* Magic Portfolio theme alignment */
+    :root{--mp-bg:#0a0a0a;--mp-surface:#101113;--mp-surface-2:#15171a;--mp-line:rgba(255,255,255,.1);--mp-line-2:rgba(103,216,255,.34);--mp-text:#f7f7f8;--mp-muted:#a3a7ad;--mp-soft:#717781;--mp-accent:#67d8ff;--mp-mint:#7cf8c8;--mp-warm:#ffb74d;--mp-violet:#8b7cff;--mp-shadow:rgba(0,0,0,.48)}
+    html.light{--mp-bg:#f6fbff;--mp-surface:#fff;--mp-surface-2:#edf7fa;--mp-line:rgba(20,39,54,.12);--mp-line-2:rgba(0,119,200,.3);--mp-text:#111827;--mp-muted:#526171;--mp-soft:#788494;--mp-accent:#0077c8;--mp-mint:#0f9f72;--mp-warm:#f59e0b;--mp-violet:#6d5dfc;--mp-shadow:rgba(23,47,68,.14)}
+    html{background:var(--mp-bg)}
+    body{position:relative;isolation:isolate;overflow-x:hidden;background:var(--mp-bg);color:var(--mp-text);background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px),radial-gradient(circle at 50% 0%,rgba(103,216,255,.16),transparent 34rem);background-size:44px 44px,44px 44px,100% 100%;background-attachment:fixed}
+    body::before{content:"";position:fixed;inset:-14vh -10vw;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 16% 18%,rgba(103,216,255,.22),transparent 36%),radial-gradient(ellipse at 82% 10%,rgba(124,248,200,.18),transparent 34%),radial-gradient(ellipse at 56% 76%,rgba(139,124,255,.12),transparent 36%),radial-gradient(ellipse at 20% 88%,rgba(255,183,77,.1),transparent 28%);background-size:120% 110%,112% 108%,128% 118%,110% 110%;opacity:.78;transform:translate3d(0,0,0);animation:katAuroraFlow 28s ease-in-out infinite alternate;will-change:background-position}
+    body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 50% -10%,rgba(103,216,255,.12),transparent 36rem),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,44px 44px,44px 44px}
+    html.light body{background-image:linear-gradient(rgba(0,119,200,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(15,159,114,.035) 1px,transparent 1px),radial-gradient(circle at 18% 8%,rgba(0,119,200,.18),transparent 30rem),radial-gradient(circle at 84% 12%,rgba(15,159,114,.16),transparent 26rem),radial-gradient(circle at 50% 82%,rgba(255,183,77,.12),transparent 28rem)}
+    html.light body::before{background:radial-gradient(ellipse at 18% 18%,rgba(0,119,200,.2),transparent 36%),radial-gradient(ellipse at 82% 14%,rgba(15,159,114,.18),transparent 33%),radial-gradient(ellipse at 56% 78%,rgba(109,93,252,.1),transparent 36%),radial-gradient(ellipse at 14% 86%,rgba(245,158,11,.13),transparent 30%);opacity:.82}
+    @keyframes katAuroraFlow{0%{background-position:0% 20%,90% 10%,42% 90%,12% 78%}50%{background-position:12% 12%,78% 24%,56% 72%,24% 84%}100%{background-position:24% 28%,62% 8%,74% 86%,42% 72%}}
+    .kat-header{background:rgba(16,17,19,.72);border-bottom:1px solid var(--mp-line);box-shadow:0 1rem 5rem var(--mp-shadow);backdrop-filter:blur(18px) saturate(150%)}
+    html.light .kat-header{background:rgba(255,255,255,.72)}
+    .kat-header-inner{max-width:78rem;padding:14px 18px}
+    .kat-back,.kat-brand-text,.kat-shortcut{color:var(--mp-text)}
+    .kat-brand-text small{color:var(--mp-muted)}
+    .kat-brand img{background:rgba(255,255,255,.06);box-shadow:0 0 1.5rem rgba(124,248,200,.18)}
+    .kat-shortcut,.kat-theme-toggle{background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--mp-line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.02),0 .55rem 1.4rem rgba(0,0,0,.16);transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s,color .28s}
+    .kat-back:hover,.kat-shortcut:hover,.kat-theme-toggle:hover{color:var(--mp-mint);border-color:var(--mp-line-2);background:linear-gradient(135deg,rgba(103,216,255,.17),rgba(124,248,200,.1));box-shadow:0 .75rem 1.8rem rgba(103,216,255,.12);transform:translateY(-2px)}
+    .kat-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;color:var(--mp-text)}
+    .kat-theme-toggle span{width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%;box-shadow:inset -5px -3px 0 0 currentColor;transition:box-shadow .22s}
+    html.light .kat-theme-toggle{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(239,248,251,.72))}
+    html.light .kat-theme-toggle span{box-shadow:inset 0 0 0 0 currentColor}
+    .maju-icon{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.16em;background:currentColor;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat;flex-shrink:0}
+    .icon-left{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E")}
+    .icon-cart{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H7'/%3E%3C/svg%3E")}
+    .icon-package{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 8-9-5-9 5 9 5 9-5Z'/%3E%3Cpath d='M3 8v8l9 5 9-5V8M12 13v8'/%3E%3C/svg%3E")}
+    .icon-chart{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Crect x='7' y='12' width='3' height='5' rx='1'/%3E%3Crect x='12' y='8' width='3' height='9' rx='1'/%3E%3Crect x='17' y='5' width='3' height='12' rx='1'/%3E%3C/svg%3E")}
+    .icon-users{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.8M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E")}
+    .icon-card{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 10h18M7 15h3'/%3E%3C/svg%3E")}
+    .icon-tool{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0 5 5L11 20l-5-5 8.7-8.7Z'/%3E%3C/svg%3E")}
+    .icon-cap{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 10-10-5-10 5 10 5 10-5Z'/%3E%3Cpath d='M6 12v5c3.5 2 8.5 2 12 0v-5M22 10v6'/%3E%3C/svg%3E")}
+    .icon-wrench{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0 5 5L11 20l-5-5 8.7-8.7Z'/%3E%3C/svg%3E")}
+    .icon-zap{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 3 14h8l-1 8 11-13h-8l1-7Z'/%3E%3C/svg%3E")}
+    .icon-edit{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E")}
+    .icon-x{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")}
+    .icon-star{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='m12 2.4 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1L12 2.4Z'/%3E%3C/svg%3E")}
+    .icon-pin{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+    .icon-plus{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+    .icon-file{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l3 3v15H6z'/%3E%3Cpath d='M14 3v4h4M8.5 12h7M8.5 16h7'/%3E%3C/svg%3E")}
+    .icon-refresh{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8'/%3E%3Cpath d='M3 21v-5h5M21 3v5h-5'/%3E%3C/svg%3E")}
+    .icon-monitor{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='13' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E")}
+    .icon-logout{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E")}
+    .icon-alert{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E")}
+    .kat-cover{background:radial-gradient(circle at 50% 0%,rgba(103,216,255,.22),transparent 34rem),linear-gradient(180deg,rgba(16,17,19,.64),rgba(10,10,10,.08));padding-top:96px;border-bottom:1px solid var(--mp-line)}
+    .kat-cover::before,.kat-cover::after{background:rgba(103,216,255,.08);filter:blur(4px)}
+    .kat-cover h1{color:var(--mp-text);font-size:clamp(2rem,6vw,4.6rem);line-height:1;letter-spacing:-.05em}
+    .kat-cover p{color:var(--mp-muted);opacity:1;max-width:48rem;margin-left:auto;margin-right:auto}
+    .kat-cover-icon{filter:drop-shadow(0 1rem 2rem rgba(103,216,255,.25))}
+    .kat-cover-stats span{background:rgba(255,255,255,.07);border:1px solid var(--mp-line);color:var(--mp-text);box-shadow:0 1rem 3rem var(--mp-shadow)}
+    .kat-toc-inner,.kat-card,.modal,.kat-add-btn{background:linear-gradient(180deg,rgba(255,255,255,.078),rgba(255,255,255,.038));border:1px solid var(--mp-line);box-shadow:0 1.5rem 5rem var(--mp-shadow);color:var(--mp-text);transition:transform .34s cubic-bezier(.2,.8,.2,1),background .34s,border-color .34s,box-shadow .34s}
+    .kat-toc-inner h2,.kat-section-header .sh-text h2,.kat-card-name,.modal h2{color:var(--mp-text)}
+    .kat-section-header{border-bottom-color:rgba(103,216,255,.35)}
+    .kat-section-header .sh-text span,.kat-card-meta,.kat-card-loc,.modal .field label{color:var(--mp-muted)}
+    .kat-section-header .sh-count,.kat-card-price,.kat-footer a{color:var(--mp-mint);background:rgba(124,248,200,.09)}
+    .kat-toc-item{background:rgba(255,255,255,.04);border-color:var(--mp-line);color:var(--mp-text)}
+    .kat-toc-item:hover{background:linear-gradient(135deg,rgba(103,216,255,.13),rgba(124,248,200,.08));border-color:var(--mp-line-2);color:var(--mp-mint)}
+    .kat-card:hover{border-color:var(--mp-line-2);box-shadow:0 1.6rem 4.2rem rgba(0,0,0,.46);transform:translateY(-4px)}
+    .kat-card-img{background:#050607}
+    .kat-card-btn,.modal .modal-actions .btn-save{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--mp-accent),var(--mp-mint));color:#07100e;font-weight:800;box-shadow:0 .7rem 1.6rem rgba(103,216,255,.2);transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s,box-shadow .24s}
+    .kat-card-btn.secondary{background:linear-gradient(135deg,var(--mp-violet),var(--mp-accent));color:#fff;box-shadow:0 .7rem 1.6rem rgba(109,93,252,.18)}
+    .kat-card-btn:hover,.modal .modal-actions .btn-save:hover{filter:saturate(1.12) brightness(1.03);transform:translateY(-1px);box-shadow:0 .9rem 2rem rgba(103,216,255,.22)}
+    .modal-overlay{background:rgba(0,0,0,.72);backdrop-filter:blur(16px)}
+    .modal .field input,.modal .field select,.modal .field textarea{background:#0d1012;border-color:var(--mp-line);color:var(--mp-text)}
+    .modal .field input:focus,.modal .field select:focus,.modal .field textarea:focus{border-color:rgba(103,216,255,.7);box-shadow:0 0 0 3px rgba(103,216,255,.1)}
+    .modal .modal-actions .btn-cancel{background:rgba(255,255,255,.08);color:var(--mp-muted)}
+    .kat-category-row{background:rgba(255,255,255,.045);border-color:var(--mp-line)}
+    .kat-category-row .name{color:var(--mp-text)}
+    .kat-category-row .code{color:var(--mp-muted)}
+    .kat-footer{background:rgba(16,17,19,.72);border-top:1px solid var(--mp-line);color:var(--mp-muted)}
+    .kat-footer a{color:var(--mp-mint);text-decoration:none;border-bottom:1px solid rgba(124,248,200,.28);transition:color .22s,border-color .22s}
+    .kat-footer a:hover{color:var(--mp-accent);border-color:rgba(103,216,255,.6);text-decoration:none}
+    .toast{background:var(--mp-surface)!important;color:var(--mp-text)!important;border:1px solid var(--mp-line)!important}
+    html.light .kat-shortcut,html.light .kat-theme-toggle{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(237,247,250,.72));box-shadow:0 .55rem 1.5rem rgba(0,119,200,.08)}
+    html.light .kat-cover{background:radial-gradient(circle at 20% 10%,rgba(0,119,200,.2),transparent 34rem),radial-gradient(circle at 85% 20%,rgba(15,159,114,.18),transparent 30rem),linear-gradient(135deg,rgba(255,255,255,.92),rgba(237,247,250,.82),rgba(255,247,232,.64))}
+    html.light .kat-cover-stats span{background:rgba(255,255,255,.74)}
+    html.light .kat-toc-inner,
+    html.light .kat-card,
+    html.light .modal,
+    html.light .kat-add-btn{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(248,249,247,.9));box-shadow:0 1rem 3rem rgba(20,24,28,.1)}
+    html.light .kat-toc-item{background:rgba(15,18,20,.035)}
+    html.light .kat-toc-item:hover,
+    html.light .kat-card:hover{background:#fff;box-shadow:0 1.4rem 3.6rem rgba(20,24,28,.14)}
+    html.light .kat-card-img{background:#eef2f3}
+    html.light .modal .field input,
+    html.light .modal .field select,
+    html.light .modal .field textarea{background:var(--mp-surface-2);border-color:var(--mp-line);color:var(--mp-text)}
+    html.light .modal .modal-actions .btn-cancel{background:rgba(15,18,20,.055)}
+    html.light .kat-category-row{background:linear-gradient(135deg,rgba(0,119,200,.06),rgba(15,159,114,.055));border-color:var(--mp-line)}
+    html.light .kat-category-row .name{color:var(--mp-text)}
+    html.light .kat-category-row .code{color:var(--mp-muted)}
+    html.light .kat-footer{background:rgba(255,255,255,.78)}
+    html.light .kat-header{background:rgba(255,255,255,.84)}
+    html.light .kat-shortcut:hover,html.light .kat-theme-toggle:hover,html.light .kat-toc-item{background:linear-gradient(135deg,rgba(0,119,200,.11),rgba(15,159,114,.08));box-shadow:0 .8rem 1.9rem rgba(0,119,200,.12)}
+    html.light .kat-section-header .sh-count{background:rgba(15,159,114,.11)}
+    html.light .kat-card-btn,html.light .modal .modal-actions .btn-save{background:linear-gradient(135deg,var(--mp-accent),var(--mp-mint));color:#fff}
+    html.light .kat-card-btn.secondary{background:linear-gradient(135deg,var(--mp-violet),var(--mp-accent));color:#fff}
+    html.light .kat-footer{background:rgba(255,255,255,.84)}
+    body{background-attachment:scroll}
+    .kat-header{backdrop-filter:blur(8px) saturate(125%)}
+    .modal-overlay{backdrop-filter:blur(8px)}
+    .kat-toc-inner,.kat-card,.modal,.kat-add-btn{box-shadow:0 .9rem 2.4rem rgba(0,0,0,.34)}
+    .kat-card:hover{box-shadow:0 1rem 2.8rem rgba(0,0,0,.38)}
+    html.light .kat-toc-inner,
+    html.light .kat-card,
+    html.light .modal,
+    html.light .kat-add-btn{box-shadow:0 .8rem 2rem rgba(20,24,28,.09)}
+    html.light .kat-toc-item:hover,
+    html.light .kat-card:hover{box-shadow:0 1rem 2.4rem rgba(20,24,28,.12)}
+    ::-webkit-scrollbar-track{background:#0a0a0a}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18)}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
+    html.light ::-webkit-scrollbar-track{background:#f7f7f4}
+    html.light ::-webkit-scrollbar-thumb{background:rgba(15,18,20,.22)}
+    html.light ::-webkit-scrollbar-thumb:hover{background:rgba(15,18,20,.32)}
+  </style>
+</head>
+<body id="body">
+  <script>(function(){var ok=new URLSearchParams(location.search).get('jkNav')==='1';try{ok=ok||sessionStorage.getItem('jkNav')==='1';sessionStorage.removeItem('jkNav')}catch(e){}if(!ok){window.location.replace('index.html')}})()</script>
+
+  <header class="kat-header">
+    <div class="kat-header-inner">
+      <a href="marketplace.html?jkNav=1" class="kat-back"><span class="maju-icon icon-left" aria-hidden="true"></span> Marketplace</a>
+      <div class="kat-brand" id="adminTrigger" title="Klik 2x untuk panel admin">
+        <img src="assets/logo-transparent.webp" alt=".Maju" />
+        <div class="kat-brand-text">Katalog Produk<small>Jualan.Kita by .Maju</small></div>
+      </div>
+      <div class="kat-shortcuts" aria-label="Pintasan Katalog">
+        <a class="kat-shortcut" href="index.html"><img src="assets/logo-icon.svg" alt="" />Beranda</a>
+        <a class="kat-shortcut" href="marketplace.html?jkNav=1"><img src="assets/marketplace-logo.png" alt="" />Marketplace</a>
+        <button class="kat-shortcut" type="button" onclick="contactAdmin()"><span class="maju-icon icon-tool" aria-hidden="true"></span> Hubungi Admin</button>
+        <button class="kat-theme-toggle" type="button" aria-label="Ganti tema" onclick="majuToggleTheme()"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kat-cover">
+    <div class="kat-cover-inner">
+      <img class="kat-cover-icon" src="assets/katalog-icon.png" alt="Katalog" style="width:80px;height:88px;object-fit:contain;margin:0 auto 12px;display:block">
+      <h1>Katalog Produk Jualan.Kita</h1>
+      <p>Solusi digital lengkap untuk bisnis Anda — dari ERP, HRIS, POS, hingga template kustom dan pelatihan. Semua dalam satu ekosistem terintegrasi.</p>
+      <div class="kat-cover-stats">
+        <span id="coverTotal">0 Produk</span>
+        <span id="coverCats">0 Kategori</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="kat-toc" id="tocContainer">
+    <div class="kat-toc-inner">
+      <h2><span class="maju-icon icon-file" aria-hidden="true"></span> Daftar Isi</h2>
+      <div class="kat-toc-grid" id="tocGrid"></div>
+    </div>
+  </nav>
+
+  <main id="catalogSections"></main>
+
+  <!-- Modal Edit -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <footer class="kat-footer">
+    &copy; 2026 <a href="index.html">Petualangan Titik Maju</a> &mdash; Marketplace Jualan.Kita
+  </footer>
+
+  <script>
+    function majuToggleTheme(){
+      document.documentElement.classList.toggle('light');
+      try{localStorage.setItem('majuMagicTheme',document.documentElement.classList.contains('light')?'light':'dark')}catch(e){}
+    }
+    function majuIcon(name){
+      return '<span class="maju-icon icon-' + name + '" aria-hidden="true"></span>';
+    }
+    function majuFastImage(src){
+      return (src || '')
+        .replace(/assets\/(maju-operations|maju-hris|maju-pos|maju-marketplace)\.png(?:\?v=\d+)?/g, 'assets/$1.webp?v=20260630')
+        .replace(/assets\/(maju-operations|maju-hris|maju-pos|maju-marketplace)\.webp(?:\?v=\d+)?/g, 'assets/$1.webp?v=20260630')
+        .replace(/assets\/pajak-ku-logo\.png(?:\?v=\d+)?/g, 'assets/pajak-ku.webp')
+        .replace(/assets\/iq-ku-logo\.png(?:\?v=\d+)?/g, 'assets/iq-ku.webp')
+        .replace(/assets\/logo-transparent\.png(?:\?v=\d+)?/g, 'assets/logo-transparent.webp')
+        .replace(/assets\/user-icon\.png(?:\?v=\d+)?/g, 'assets/user-icon.webp')
+        .replace(/assets\/login-bg\.png(?:\?v=\d+)?/g, 'assets/login-bg.webp');
+    }
+    function dataUrlBytes(dataUrl) {
+      const body = String(dataUrl || '').split(',')[1] || '';
+      return Math.ceil(body.length * 3 / 4);
+    }
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = event => resolve(event.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+    function loadDataUrlImage(dataUrl) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    }
+    async function compressImageFile(file, options) {
+      const opts = Object.assign({maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024}, options || {});
+      if (!file || !file.type || !file.type.startsWith('image/')) throw new Error('File harus berupa gambar.');
+      if (file.size > 8 * 1024 * 1024) throw new Error(file.name + ' terlalu besar. Maksimal 8MB sebelum kompres.');
+      const originalUrl = await fileToDataUrl(file);
+      const img = await loadDataUrlImage(originalUrl);
+      let ratio = Math.min(1, opts.maxWidth / img.width, opts.maxHeight / img.height);
+      const width = Math.max(1, Math.round(img.width * ratio));
+      const height = Math.max(1, Math.round(img.height * ratio));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', {alpha:false});
+      const type = canvas.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+      const qualities = [opts.quality,.66,.58,.5,.42];
+      for (let scale = 1; scale >= .55; scale -= .15) {
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        for (const quality of qualities) {
+          const out = canvas.toDataURL(type, quality);
+          if (dataUrlBytes(out) <= opts.maxBytes || scale <= .56) return out;
+        }
+      }
+      return originalUrl;
+    }
+    async function compressDataUrlImage(dataUrl, options) {
+      const opts = Object.assign({maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024}, options || {});
+      if (!String(dataUrl || '').startsWith('data:image/')) return dataUrl;
+      if (dataUrlBytes(dataUrl) <= opts.maxBytes) return dataUrl;
+      const img = await loadDataUrlImage(dataUrl);
+      let ratio = Math.min(1, opts.maxWidth / img.width, opts.maxHeight / img.height);
+      const width = Math.max(1, Math.round(img.width * ratio));
+      const height = Math.max(1, Math.round(img.height * ratio));
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', {alpha:false});
+      const type = canvas.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+      const qualities = [opts.quality,.66,.58,.5,.42];
+      for (let scale = 1; scale >= .55; scale -= .15) {
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        for (const quality of qualities) {
+          const out = canvas.toDataURL(type, quality);
+          if (dataUrlBytes(out) <= opts.maxBytes || scale <= .56) return out;
+        }
+      }
+      return dataUrl;
+    }
+    function getAdminWaNumber() {
+      return (localStorage.getItem('mkWaNumber') || '6281234567890').replace(/[^0-9]/g, '');
+    }
+    function makeWaUrl(message) {
+      return 'https://wa.me/' + getAdminWaNumber() + '?text=' + encodeURIComponent(message);
+    }
+    function contactAdmin() {
+      window.open(makeWaUrl('Halo admin .Maju, saya ingin berkonsultasi.'), '_blank');
+    }
+    function productImages(product) {
+      return Array.isArray(product.images) && product.images.length ? product.images : (product.image ? [product.image] : []);
+    }
+    function primaryProductImage(product) {
+      return productImages(product)[0] || 'assets/maju-operations.webp';
+    }
+    function openProductTest(id) {
+      const product = products.find(item => item.id === id);
+      const url = product && product.testUrl ? product.testUrl : makeWaUrl('Halo admin .Maju, saya ingin test aplikasi ' + (product ? product.name : '.Maju') + '.');
+      window.open(url, '_blank');
+    }
+    const defaultProducts = [
+      {id:1,name:"Modul ERP Keuangan & Akuntansi Pro",price:2500000,originalPrice:3500000,rating:4.9,sold:234,image:"assets/maju-operations.webp?v=20260630",category:"erp",badge:"Terlaris",badgeColor:"#ff6b35",location:"Jakarta",freeShipping:!0},
+      {id:2,name:"Modul ERP Inventori & Gudang",price:1800000,originalPrice:2200000,rating:4.8,sold:189,image:"assets/maju-operations.webp?v=20260630",category:"erp",badge:"Diskon 18%",badgeColor:"#1a7a5e",location:"Surabaya",freeShipping:!0},
+      {id:3,name:"Modul ERP Produksi & Manufacturing",price:3200000,rating:4.7,sold:98,image:"assets/maju-operations.webp?v=20260630",category:"erp",location:"Bandung"},
+      {id:4,name:"ERP Bundle Lengkap - Semua Modul",price:7500000,originalPrice:11000000,rating:5,sold:67,image:"assets/maju-operations.webp?v=20260630",category:"erp",badge:"Hemat 32%",badgeColor:"#e53e3e",location:"Jakarta",freeShipping:!0},
+      {id:5,name:"Modul HRIS Penggajian Otomatis",price:1500000,originalPrice:2000000,rating:4.9,sold:312,image:"assets/maju-hris.webp?v=20260630",category:"hris",badge:"Terlaris",badgeColor:"#ff6b35",location:"Jakarta",freeShipping:!0},
+      {id:6,name:"Modul HRIS Absensi & Face Recognition",price:2200000,originalPrice:2800000,rating:4.8,sold:156,image:"assets/maju-hris.webp?v=20260630",category:"hris",badge:"Baru",badgeColor:"#2563a8",location:"Bandung"},
+      {id:7,name:"Modul HRIS Rekrutmen & Onboarding",price:1200000,rating:4.6,sold:88,image:"assets/maju-hris.webp?v=20260630",category:"hris",location:"Yogyakarta"},
+      {id:8,name:"POS Kasir Android + Printer Thermal",price:950000,originalPrice:1300000,rating:4.9,sold:445,image:"assets/maju-pos.webp?v=20260630",category:"pos",badge:"Flash Sale",badgeColor:"#e53e3e",location:"Surabaya",freeShipping:!0},
+      {id:9,name:"POS Restoran & Food Court",price:1400000,originalPrice:1800000,rating:4.8,sold:203,image:"assets/maju-pos.webp?v=20260630",category:"pos",badge:"Pilihan Editor",badgeColor:"#6b3fcc",location:"Bali",freeShipping:!0},
+      {id:10,name:"POS Multi-Cabang Enterprise",price:3800000,originalPrice:5000000,rating:4.7,sold:54,image:"assets/maju-pos.webp?v=20260630",category:"pos",location:"Jakarta"},
+      {id:11,name:"Template Dashboard Analitik Kustom",price:800000,originalPrice:1000000,rating:4.8,sold:178,image:"assets/maju-marketplace.webp?v=20260630",category:"custom",badge:"Populer",badgeColor:"#1a7a5e",location:"Jakarta",freeShipping:!0},
+      {id:12,name:"Template Aplikasi Logistik & Kurir",price:1600000,rating:4.7,sold:92,image:"assets/maju-marketplace.webp?v=20260630",category:"custom",location:"Surabaya"},
+      {id:13,name:"Pelatihan ERP Intensive 3 Hari",price:500000,originalPrice:750000,rating:4.9,sold:267,image:"assets/maju-operations.webp?v=20260630",category:"training",badge:"Online",badgeColor:"#2563a8",location:"Online",freeShipping:!0},
+      {id:14,name:"Pelatihan HRIS untuk HR Manager",price:350000,originalPrice:500000,rating:4.8,sold:189,image:"assets/maju-hris.webp?v=20260630",category:"training",location:"Online",freeShipping:!0},
+      {id:15,name:"Paket Support Premium 1 Tahun",price:1200000,originalPrice:2000000,rating:5,sold:143,image:"assets/maju-operations.webp?v=20260630",category:"support",badge:"Terlaris",badgeColor:"#ff6b35",location:"Jakarta",freeShipping:!0},
+      {id:16,name:"Add-on Integrasi WhatsApp Business",price:450000,originalPrice:600000,rating:4.7,sold:321,image:"assets/maju-marketplace.webp?v=20260630",category:"addon",badge:"Baru",badgeColor:"#2563a8",location:"Jakarta",freeShipping:!0}
+    ];
+
+    const defaultCategories = [
+      {code:'erp',label:'ERP',desc:'Enterprise Resource Planning dan operasional bisnis',icon:'',iconName:'chart'},
+      {code:'hris',label:'Marketplace',desc:'POS dan penjualan digital',icon:'',iconName:'users'},
+      {code:'pos',label:'Karakter.ku',desc:'POS, kasir, dan retail',icon:'',iconName:'card'},
+      {code:'custom',label:'Pajak.ku',desc:'Keuangan dan pajak',icon:'',iconName:'tool'},
+      {code:'training',label:'Training',desc:'Pelatihan dan konsultasi implementasi',icon:'',iconName:'cap'},
+      {code:'support',label:'Paket Support',desc:'Dukungan teknis premium',icon:'',iconName:'wrench'},
+      {code:'addon',label:'Add-on',desc:'Integrasi dan fitur tambahan',icon:'',iconName:'zap'}
+    ];
+
+    let isAdmin = false;
+    let products = [];
+    let categories = [];
+    let editingId = null;
+    let editingCategoryCode = null;
+    let nextId = 100;
+
+    function normalizeCatCode(value) {
+      return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function loadCategories() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('jkCategories') || 'null');
+        categories = Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(defaultCategories));
+      } catch(e) {
+        categories = JSON.parse(JSON.stringify(defaultCategories));
+      }
+    }
+
+    function saveCategories() {
+      localStorage.setItem('jkCategories', JSON.stringify(categories));
+    }
+
+    function applyProfessionalCategoryIcons() {
+      const iconMap = {erp:'chart',hris:'users',pos:'card',custom:'tool',training:'cap',support:'wrench',addon:'zap'};
+      let changed = false;
+      categories.forEach(cat => {
+        const fallbackIcon = iconMap[cat.code] || cat.iconName || 'package';
+        if (cat.code === 'erp' && (cat.icon || cat.iconName !== 'chart' || cat.label === 'Akun.ku')) {
+          cat.icon = '';
+          cat.iconName = 'chart';
+          cat.label = 'ERP';
+          cat.desc = cat.desc || 'Enterprise Resource Planning dan operasional bisnis';
+          changed = true;
+          return;
+        }
+        if (cat.icon || !cat.iconName) {
+          cat.icon = '';
+          cat.iconName = fallbackIcon;
+          changed = true;
+        }
+      });
+      if (changed) saveCategories();
+    }
+
+    function ensureTrainingCategory() {
+      let changed = false;
+      let training = categories.find(c => c.code === 'training');
+      if (!training) {
+        training = {code:'training',label:'Training',desc:'Pelatihan dan konsultasi implementasi',icon:'',iconName:'cap'};
+        categories.push(training);
+        changed = true;
+      }
+      if (!training.label || training.label === 'IQ.ku') {
+        training.label = 'Training';
+        changed = true;
+      }
+      if (!training.desc) {
+        training.desc = 'Pelatihan dan konsultasi implementasi';
+        changed = true;
+      }
+      if (changed) saveCategories();
+    }
+
+    function getCatMeta(code) {
+      return categories.find(c => c.code === code) || {code:code,label:code,desc:'',icon:'',iconName:'package'};
+    }
+
+    function renderCatIcon(cat, className) {
+      return majuIcon(cat.iconName || 'package');
+    }
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+
+    function categoryOptions(selected) {
+      return categories.map(cat => '<option value="' + escapeHtml(cat.code) + '" ' + (cat.code === selected ? 'selected' : '') + '>' + escapeHtml(cat.label) + '</option>').join('');
+    }
+
+    function categoryIconOptions(selected) {
+      const options = [
+        ['package','Produk / Paket'],
+        ['chart','ERP / Analitik'],
+        ['users','Tim / HRIS'],
+        ['card','POS / Transaksi'],
+        ['tool','Layanan / Tools'],
+        ['cap','Training'],
+        ['zap','Add-on / Integrasi'],
+        ['file','Dokumen / Template'],
+        ['monitor','Aplikasi / Demo']
+      ];
+      return options.map(item => '<option value="' + item[0] + '" ' + ((selected || 'package') === item[0] ? 'selected' : '') + '>' + item[1] + '</option>').join('');
+    }
+
+    function loadProducts() {
+      const saved = localStorage.getItem('jkProducts');
+      if (saved) {
+        products = JSON.parse(saved).map(function(product){
+          product.image = majuFastImage(product.image);
+          product.images = productImages(product).map(majuFastImage);
+          product.image = product.images[0] || product.image;
+          return product;
+        });
+        nextId = Math.max(...products.map(p=>p.id), 99) + 1;
+      } else {
+        products = JSON.parse(JSON.stringify(defaultProducts));
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem('jkProducts', JSON.stringify(products));
+    }
+
+    async function optimizeStoredMedia() {
+      let productsChanged = false;
+      let categoriesChanged = false;
+      for (const product of products) {
+        const optimized = [];
+        for (const src of productImages(product).map(majuFastImage)) {
+          optimized.push(await compressDataUrlImage(src, {maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024}));
+        }
+        if (JSON.stringify(optimized) !== JSON.stringify(productImages(product))) {
+          product.images = optimized;
+          product.image = optimized[0] || product.image;
+          productsChanged = true;
+        }
+      }
+      for (const cat of categories) {
+        const fastIcon = majuFastImage(cat.icon);
+        const optimizedIcon = await compressDataUrlImage(fastIcon, {maxWidth:220,maxHeight:220,quality:.78,maxBytes:80*1024});
+        if ((cat.icon || '') !== (optimizedIcon || '')) {
+          cat.icon = optimizedIcon || '';
+          categoriesChanged = true;
+        }
+      }
+      if (productsChanged) saveProducts();
+      if (categoriesChanged) saveCategories();
+      if (productsChanged || categoriesChanged) console.info('Media Katalog dioptimasi untuk kunjungan berikutnya.');
+    }
+
+    function resetProducts() {
+      if (!confirm('Reset semua produk ke data awal? Perubahan akan hilang.')) return;
+      localStorage.removeItem('jkProducts');
+      loadProducts();
+      build();
+    }
+
+    function formatIDR(n){return'Rp '+n.toLocaleString('id-ID')}
+
+    function getRequestedCategory() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = normalizeCatCode(params.get('category'));
+      const fromHash = window.location.hash && window.location.hash.indexOf('#sec-') === 0 ? normalizeCatCode(window.location.hash.slice(5)) : '';
+      return fromQuery || fromHash;
+    }
+
+    function build() {
+      const productCats = [...new Set(products.map(p=>p.category))];
+      const cats = categories.map(c => c.code).filter(code => isAdmin || productCats.includes(code));
+      productCats.forEach(code => { if (!cats.includes(code)) cats.push(code); });
+      const requestedCategory = getRequestedCategory();
+      if (requestedCategory && !cats.includes(requestedCategory)) cats.unshift(requestedCategory);
+      document.getElementById('coverTotal').textContent = products.length + ' Produk';
+      document.getElementById('coverCats').textContent = cats.length + ' Kategori';
+
+      const tocGrid = document.getElementById('tocGrid');
+      tocGrid.innerHTML = cats.map(c => {
+        const m = getCatMeta(c);
+        return '<a href="#sec-'+escapeHtml(c)+'" class="kat-toc-item"><span class="toc-icon">'+renderCatIcon(m, 'kat-cat-logo')+'</span>'+escapeHtml(m.label)+'</a>';
+      }).join('');
+
+      const main = document.getElementById('catalogSections');
+      let html = '';
+      cats.forEach(c => {
+        const items = products.filter(p=>p.category===c);
+        const m = getCatMeta(c);
+        html += '<section class="kat-section '+(requestedCategory === c ? 'kat-section-target' : '')+'" id="sec-'+escapeHtml(c)+'">' +
+          '<div class="kat-section-header">' +
+            '<span class="sh-icon">'+renderCatIcon(m, 'kat-cat-logo')+'</span>' +
+            '<div class="sh-text"><h2>'+escapeHtml(m.label)+'</h2><span>'+escapeHtml(m.desc || '')+'</span></div>' +
+            '<span class="sh-count">'+items.length+' Produk</span>' +
+          '</div>' +
+          '<div class="kat-grid">';
+        items.forEach(p => {
+          const disc = p.originalPrice ? Math.round((p.originalPrice-p.price)/p.originalPrice*100) : 0;
+          html += '<div class="kat-card">' +
+            (isAdmin ? '<div class="kat-card-admin"><button class="btn-edit" onclick="editProduct('+p.id+')">' + majuIcon('edit') + '</button><button class="btn-del" onclick="deleteProduct('+p.id+')">' + majuIcon('x') + '</button></div>' : '') +
+            '<div class="kat-card-img">' +
+              '<img src="'+primaryProductImage(p)+'" alt="'+p.name+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;assets/maju-operations.webp&quot;" />' +
+              '<div class="kat-card-badges">' +
+                (p.badge ? '<span style="background:'+p.badgeColor+'">'+p.badge+'</span>' : '') +
+                (disc>0 ? '<span style="background:#e53e3e">-'+disc+'%</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="kat-card-body">' +
+              '<div class="kat-card-name">'+p.name+'</div>' +
+              '<div><span class="kat-card-price">'+formatIDR(p.price)+'</span>' +
+              (p.originalPrice ? '<span class="kat-card-original">'+formatIDR(p.originalPrice)+'</span>' : '') + '</div>' +
+              '<div class="kat-card-meta"><span class="stars">' + majuIcon('star') + ' '+p.rating.toFixed(1)+'</span><span>|</span><span>Terjual '+p.sold.toLocaleString('id-ID')+'</span></div>' +
+              '<div class="kat-card-loc">' + majuIcon('pin') + ' '+p.location+(p.freeShipping?' &middot; Gratis Ongkir':'')+'</div>' +
+              '<div class="kat-card-footer"><button class="kat-card-btn" onclick="showToast(\''+p.name.replace(/'/g,"\\'")+' ditambahkan ke keranjang!\')">' + majuIcon('cart') + ' Keranjang</button><button class="kat-card-btn secondary" onclick="openProductTest('+p.id+')">' + majuIcon('monitor') + ' Test Aplikasi</button></div>' +
+            '</div></div>';
+        });
+        if (isAdmin) {
+          html += '<div class="kat-add-btn" onclick="addProduct(\''+c+'\')">' + majuIcon('plus') + ' Tambah Produk Baru</div>';
+        }
+        html += '</div></section>';
+      });
+      main.innerHTML = html;
+      focusRequestedCategory();
+    }
+
+    function focusRequestedCategory() {
+      const requestedCategory = getRequestedCategory();
+      if (!requestedCategory) return;
+      const target = document.getElementById('sec-' + requestedCategory);
+      if (!target) return;
+      requestAnimationFrame(() => {
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+        target.classList.add('kat-section-flash');
+        setTimeout(() => target.classList.remove('kat-section-flash'), 1400);
+      });
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.kt-toast');
+      if(existing)existing.remove();
+      const t=document.createElement('div');
+      t.className='kt-toast';
+      t.textContent=msg;
+      Object.assign(t.style,{
+        position:'fixed',bottom:'80px',left:'50%',transform:'translateX(-50%)',
+        background:'#0d2b2b',color:'#fff',padding:'12px 24px',borderRadius:'12px',
+        fontSize:'13px',fontWeight:'500',zIndex:'9999',
+        boxShadow:'0 4px 20px rgba(0,0,0,0.2)',opacity:'0',transition:'opacity 0.3s'
+      });
+      document.body.appendChild(t);
+      requestAnimationFrame(()=>t.style.opacity='1');
+      setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300)},2500);
+    }
+
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.getElementById('modalOverlay').classList.remove('leaf');
+      editingId = null;
+      editingCategoryCode = null;
+    }
+
+    function addProduct(cat) {
+      editingId = null;
+      openModal(
+        '<h2>' + majuIcon('plus') + ' Tambah Produk Baru</h2>' +
+        '<form onsubmit="saveProduct(event)" style="display:contents">' +
+        '<div class="field"><label>Kategori</label><select name="category" required>'+categoryOptions(cat)+'</select></div>' +
+        '<div class="field"><label>Nama Produk</label><input type="text" name="name" required placeholder="Nama produk..."></div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Harga (Rp)</label><input type="number" name="price" required min="0"></div>' +
+          '<div class="field"><label>Harga Asli (Rp) — optional</label><input type="number" name="originalPrice" min="0"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Rating</label><input type="number" name="rating" step="0.1" min="0" max="5" value="4.8"></div>' +
+          '<div class="field"><label>Terjual</label><input type="number" name="sold" min="0" value="0"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Badge — optional</label><input type="text" name="badge" placeholder="Terlaris, Baru, dll"></div>' +
+          '<div class="field"><label>Warna Badge</label><input type="color" name="badgeColor" value="#ff6b35"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Lokasi</label><input type="text" name="location" value="Jakarta"></div>' +
+          '<div class="field" style="display:flex;align-items:center;gap:8px;padding-top:20px"><input type="checkbox" name="freeShipping" id="fsNew"> <label for="fsNew" style="margin:0">Gratis Ongkir</label></div>' +
+        '</div>' +
+        '<div class="field"><label>Link Test Aplikasi</label><input type="url" name="testUrl" placeholder="https://alamat-demo-aplikasi.com"></div>' +
+        '<div class="field"><label>Upload Gambar (bisa lebih dari 1, otomatis dikompres)</label><input type="file" name="imageFile" accept="image/*" multiple onchange="previewImg(this)"><div class="image-preview-list" id="imgPreview"></div></div>' +
+        '<div class="modal-actions"><button type="submit" class="btn-save">Simpan</button><button type="button" class="btn-cancel" onclick="closeModal()">Batal</button></div>' +
+        '</form>'
+      );
+    }
+
+    function editProduct(id) {
+      const p = products.find(x=>x.id===id);
+      if (!p) return;
+      editingId = id;
+      openModal(
+        '<h2>' + majuIcon('edit') + ' Edit Produk</h2>' +
+        '<form onsubmit="saveProduct(event)" style="display:contents">' +
+        '<div class="field"><label>Kategori</label><select name="category" required>'+categoryOptions(p.category)+'</select></div>' +
+        '<div class="field"><label>Nama Produk</label><input type="text" name="name" required value="'+p.name.replace(/"/g,'&quot;')+'"></div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Harga (Rp)</label><input type="number" name="price" required min="0" value="'+p.price+'"></div>' +
+          '<div class="field"><label>Harga Asli (Rp)</label><input type="number" name="originalPrice" min="0" value="'+(p.originalPrice||'')+'"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Rating</label><input type="number" name="rating" step="0.1" min="0" max="5" value="'+p.rating+'"></div>' +
+          '<div class="field"><label>Terjual</label><input type="number" name="sold" min="0" value="'+p.sold+'"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Badge</label><input type="text" name="badge" value="'+(p.badge||'')+'"></div>' +
+          '<div class="field"><label>Warna Badge</label><input type="color" name="badgeColor" value="'+(p.badgeColor||'#ff6b35')+'"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field"><label>Lokasi</label><input type="text" name="location" value="'+p.location+'"></div>' +
+          '<div class="field" style="display:flex;align-items:center;gap:8px;padding-top:20px"><input type="checkbox" name="freeShipping" id="fsEdit" '+(p.freeShipping?'checked':'')+'> <label for="fsEdit" style="margin:0">Gratis Ongkir</label></div>' +
+        '</div>' +
+        '<div class="field"><label>Link Test Aplikasi</label><input type="url" name="testUrl" value="'+escapeHtml(p.testUrl || '')+'" placeholder="https://alamat-demo-aplikasi.com"></div>' +
+        '<div class="field"><label>Upload Gambar (bisa lebih dari 1, otomatis dikompres; kosongkan jika tidak diubah)</label><input type="file" name="imageFile" accept="image/*" multiple onchange="previewImg(this)"><div class="image-preview-list" id="imgPreview">'+productImages(p).map(src=>'<img class="img-preview" src="'+src+'">').join('')+'</div></div>' +
+        '<div class="modal-actions"><button type="submit" class="btn-save">Simpan Perubahan</button><button type="button" class="btn-cancel" onclick="closeModal()">Batal</button></div>' +
+        '</form>'
+      );
+    }
+
+    async function previewImg(input) {
+      const preview = document.getElementById('imgPreview');
+      if (!preview || !input.files || !input.files.length) return;
+      preview.innerHTML = '';
+      input.dataset.compressedImages = '';
+      const compressedImages = [];
+      for (const file of Array.from(input.files)) {
+        try {
+          const compressed = await compressImageFile(file, {maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024});
+          compressedImages.push(compressed);
+          const img = document.createElement('img');
+          img.className = 'img-preview';
+          img.src = compressed;
+          preview.appendChild(img);
+        } catch (err) {
+          const note = document.createElement('div');
+          note.style.cssText = 'font-size:11px;color:#e53e3e;width:100%';
+          note.textContent = err.message || (file.name + ' gagal dikompres');
+          preview.appendChild(note);
+        }
+      }
+      input.dataset.compressedImages = JSON.stringify(compressedImages);
+    }
+
+    async function saveProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const imageInput = e.target.querySelector('input[name="imageFile"]');
+      const files = Array.from(imageInput.files || []);
+      const process = (imageList) => {
+        const images = imageList && imageList.length ? imageList : ['https://via.placeholder.com/400x300?text=Upload+Gambar'];
+        const data = {
+          name: fd.get('name'),
+          price: parseInt(fd.get('price')) || 0,
+          originalPrice: parseInt(fd.get('originalPrice')) || 0,
+          rating: parseFloat(fd.get('rating')) || 4.8,
+          sold: parseInt(fd.get('sold')) || 0,
+          badge: fd.get('badge') || '',
+          badgeColor: fd.get('badgeColor') || '#ff6b35',
+          location: fd.get('location') || 'Jakarta',
+          freeShipping: !!fd.get('freeShipping'),
+          category: fd.get('category') || 'erp',
+          testUrl: (fd.get('testUrl') || '').trim(),
+          images: images,
+          image: images[0]
+        };
+        if (!data.originalPrice) delete data.originalPrice;
+        if (!data.badge) { delete data.badge; delete data.badgeColor; }
+        if (!data.testUrl) delete data.testUrl;
+
+        if (editingId) {
+          const idx = products.findIndex(p=>p.id===editingId);
+          if (idx>=0) { Object.assign(products[idx], data); products[idx].id = editingId; }
+        } else {
+          data.id = nextId++;
+          products.push(data);
+        }
+        saveProducts();
+        closeModal();
+        build();
+        showToast('Produk berhasil disimpan!');
+      };
+
+      if (files.length) {
+        try {
+          const cached = imageInput.dataset.compressedImages ? JSON.parse(imageInput.dataset.compressedImages) : [];
+          const images = cached.length === files.length ? cached : await Promise.all(files.map(file => compressImageFile(file, {maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024})));
+          process(images);
+        } catch (err) {
+          alert(err.message || 'Gambar gagal dikompres.');
+        }
+      } else {
+        if (editingId) {
+          const existing = products.find(p=>p.id===editingId);
+          process(existing ? productImages(existing) : ['https://via.placeholder.com/400x300?text=No+Image']);
+        } else {
+          process(['https://via.placeholder.com/400x300?text=Upload+Gambar']);
+        }
+      }
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Hapus produk ini?')) return;
+      products = products.filter(p=>p.id!==id);
+      saveProducts();
+      build();
+      showToast('Produk berhasil dihapus.');
+    }
+
+    function openCategoryManager() {
+      editingCategoryCode = null;
+      const rows = categories.map(cat => {
+        const icon = '<span class="toc-icon">' + majuIcon(cat.iconName || 'package') + '</span>';
+        return '<div class="kat-category-row">' +
+          icon +
+          '<div class="info"><div class="name">'+escapeHtml(cat.label)+'</div><div class="code">'+escapeHtml(cat.code)+'</div></div>' +
+          '<div class="actions"><button onclick="openCategoryEditor(\''+escapeHtml(cat.code)+'\')">Edit</button><button class="danger" onclick="deleteCategory(\''+escapeHtml(cat.code)+'\')">Hapus</button></div>' +
+        '</div>';
+      }).join('');
+      openModal(
+        '<h2>' + majuIcon('package') + ' Kelola Kategori</h2>' +
+        '<div class="kat-category-list">' + rows + '</div>' +
+        '<div class="modal-actions"><button type="button" class="btn-save" onclick="openCategoryEditor()">' + majuIcon('plus') + ' Tambah Kategori</button><button type="button" class="btn-cancel" onclick="closeModal()">Tutup</button></div>'
+      );
+    }
+
+    function openCategoryEditor(code) {
+      const cat = code ? getCatMeta(code) : {code:'',label:'',desc:'',icon:'',iconName:'package'};
+      editingCategoryCode = code || null;
+      openModal(
+        '<h2>' + majuIcon(code ? 'edit' : 'plus') + ' ' + (code ? 'Edit Kategori' : 'Tambah Kategori') + '</h2>' +
+        '<form onsubmit="saveCategory(event)" style="display:contents">' +
+          '<div class="field"><label>Nama Kategori</label><input name="label" required value="' + escapeHtml(cat.label) + '" placeholder="Contoh: Pajak.ku"></div>' +
+          '<div class="field"><label>Kode Kategori</label><input name="code" required value="' + escapeHtml(cat.code) + '" placeholder="contoh: pajak-ku"></div>' +
+          '<div class="field"><label>Deskripsi</label><textarea name="desc" rows="3" placeholder="Deskripsi singkat kategori">' + escapeHtml(cat.desc || '') + '</textarea></div>' +
+          '<div class="field"><label>Ikon Kategori</label><select name="iconName">' + categoryIconOptions(cat.iconName || 'package') + '</select></div>' +
+          '<div class="modal-actions"><button type="submit" class="btn-save">Simpan</button><button type="button" class="btn-cancel" onclick="openCategoryManager()">Batal</button></div>' +
+        '</form>'
+      );
+    }
+
+    function saveCategory(event) {
+      event.preventDefault();
+      const fd = new FormData(event.target);
+      const oldCode = editingCategoryCode;
+      const code = normalizeCatCode(fd.get('code'));
+      if (!code) return alert('Kode kategori wajib diisi.');
+      if (categories.some(cat => cat.code === code && cat.code !== oldCode)) return alert('Kode kategori sudah dipakai.');
+      const next = {
+        code: code,
+        label: fd.get('label') || code,
+        desc: fd.get('desc') || '',
+        icon: '',
+        iconName: fd.get('iconName') || 'package'
+      };
+      const idx = categories.findIndex(cat => cat.code === (oldCode || code));
+      if (idx >= 0) categories[idx] = next;
+      else categories.push(next);
+      if (oldCode && oldCode !== code) {
+        products.forEach(product => { if (product.category === oldCode) product.category = code; });
+        saveProducts();
+      }
+      saveCategories();
+      build();
+      openCategoryManager();
+      showToast('Kategori berhasil disimpan!');
+    }
+
+    function deleteCategory(code) {
+      const cat = getCatMeta(code);
+      const count = products.filter(product => product.category === code).length;
+      if (!confirm('Hapus kategori ' + cat.label + '? ' + (count ? count + ' produk tidak dihapus, tetapi tidak tampil sampai dipindah kategori.' : ''))) return;
+      categories = categories.filter(item => item.code !== code);
+      saveCategories();
+      build();
+      openCategoryManager();
+      showToast('Kategori berhasil dihapus.');
+    }
+
+    function exportData() {
+      const json = JSON.stringify(products, null, 2);
+      const blob = new Blob([json], {type:'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'katalog-jualan-kita.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Data katalog berhasil di-export!');
+    }
+
+    function enableAdmin() {
+      isAdmin = true;
+      document.getElementById('body').classList.add('has-admin');
+      const oldBar = document.getElementById('adminBar');
+      if (oldBar) oldBar.remove();
+      const div = document.createElement('div');
+      div.id = 'adminBar';
+      div.className = 'admin-toolbar';
+      div.innerHTML = '<span class="badge">Superadmin</span> Anda sedang dalam mode admin <span style="opacity:0.6;margin:0 8px">|</span> ' +
+        '<button class="btn-export" onclick="openCategoryManager()">' + majuIcon('package') + ' Kelola Kategori</button> ' +
+        '<button class="btn-export" onclick="exportData()">' + majuIcon('package') + ' Export JSON</button> ' +
+        '<button class="btn-reset" onclick="resetProducts()">' + majuIcon('refresh') + ' Reset Data</button> ' +
+        '<button class="btn-logout" onclick="disableAdmin()">' + majuIcon('logout') + ' Logout</button>';
+      document.body.prepend(div);
+      build();
+      showToast('Mode Admin aktif! Edit produk dengan mengklik tombol edit di card.');
+    }
+
+    function disableAdmin() {
+      isAdmin = false;
+      document.getElementById('body').classList.remove('has-admin');
+      const bar = document.getElementById('adminBar');
+      if (bar) bar.remove();
+      build();
+    }
+
+    // Double click brand logo to open admin login
+    let clickCount = 0;
+    document.getElementById('adminTrigger').addEventListener('click', () => {
+      clickCount++;
+      if (clickCount >= 2) {
+        clickCount = 0;
+        if (isAdmin) { disableAdmin(); return; }
+        showLoginModal();
+      }
+      setTimeout(() => clickCount = 0, 600);
+    });
+
+    function showLoginModal() {
+      document.getElementById('modalOverlay').classList.add('leaf');
+      openModal(
+        '<div class="login-modal">' +
+          '<div class="login-leaf-bg">' +
+            '<img src="assets/login-bg.webp" alt="Login" />' +
+            '<div class="login-leaf-content">' +
+              '<img class="lock-icon" src="assets/login-icon-putih.png" alt=".Maju">' +
+              '<h2>Akses Superadmin</h2>' +
+              '<div class="sub">Masukkan password untuk mengelola katalog</div>' +
+              '<div class="field"><input type="password" id="adminPwd" placeholder="Password" onkeydown="if(event.key===\'Enter\') loginAdmin()"></div>' +
+              '<div class="error-msg" id="loginError"></div>' +
+              '<div class="login-actions">' +
+                '<button class="btn-login" onclick="loginAdmin()">Masuk</button>' +
+                '<button class="btn-login-cancel" onclick="closeModal()">Batal</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+      setTimeout(() => {
+        const inp = document.getElementById('adminPwd');
+        if (inp) inp.focus();
+      }, 100);
+    }
+
+    function loginAdmin() {
+      const pwd = document.getElementById('adminPwd').value;
+      const inp = document.getElementById('adminPwd');
+      if (pwd === '171289') {
+        closeModal();
+        enableAdmin();
+      } else {
+        document.getElementById('loginError').innerHTML = majuIcon('alert') + ' Password yang Anda masukkan salah!';
+        inp.classList.add('error');
+        inp.value = '';
+        inp.focus();
+        setTimeout(() => inp.classList.remove('error'), 500);
+      }
+    }
+
+    // Admin via URL hash
+    const adminHashRequested = window.location.hash === '#admin';
+
+    // ─── USER STATE (shared across pages) ───
+    let currentUser = null;
+    function getCurrentUser() {
+      const data = sessionStorage.getItem('jkUser');
+      if (data) {
+        try { currentUser = JSON.parse(data); } catch(e) { currentUser = null; }
+      } else {
+        currentUser = null;
+      }
+      return currentUser;
+    }
+    function setCurrentUser(user) {
+      currentUser = user;
+      if (user) {
+        sessionStorage.setItem('jkUser', JSON.stringify(user));
+      } else {
+        sessionStorage.removeItem('jkUser');
+      }
+    }
+    getCurrentUser();
+
+    function ensureSuperAdmin() {
+      const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+      const exists = users.some(u => u.email === 'argabudisaputra@gmail.com');
+      if (!exists) {
+        users.push({
+          id: 0,
+          depan: 'Super',
+          belakang: 'Admin',
+          email: 'argabudisaputra@gmail.com',
+          sandi: '171289',
+          status: 'approved',
+          isSuperAdmin: true,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem('jkUsers', JSON.stringify(users));
+      }
+    }
+
+    ensureSuperAdmin();
+    loadCategories();
+    applyProfessionalCategoryIcons();
+    ensureTrainingCategory();
+    loadProducts();
+    window.addEventListener('storage', function(event) {
+      if (event.key === 'jkCategories') {
+        loadCategories();
+        applyProfessionalCategoryIcons();
+        ensureTrainingCategory();
+        build();
+        if (document.querySelector('.kat-category-list') && !editingCategoryCode) openCategoryManager();
+      }
+    });
+    if ((adminHashRequested || (currentUser && currentUser.isSuperAdmin)) && !isAdmin) {
+      enableAdmin();
+    } else {
+      build();
+    }
+    function scheduleMediaOptimization() {
+      const run = function(){ optimizeStoredMedia().catch(function(err){ console.warn('Optimasi gambar katalog gagal', err); }); };
+      if ('requestIdleCallback' in window) requestIdleCallback(run, {timeout:8000});
+      else setTimeout(run, 5000);
+    }
+    scheduleMediaOptimization();
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,2418 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jualan.Kita - Marketplace .Maju</title>
+    <meta name="description" content="Marketplace solusi bisnis digital ERP, HRIS, POS, dan aplikasi kustom dari .Maju." />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <script>(function(){try{if(localStorage.getItem('majuMagicTheme')!=='dark')document.documentElement.classList.add('light')}catch(e){document.documentElement.classList.add('light')}})()</script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f0f8f5; color: #0d2b2b; }
+      a { text-decoration: none; color: inherit; }
+      ul { list-style: none; }
+      img { display: block; max-width: 100%; }
+      button { font-family: inherit; cursor: pointer; }
+      input, select { font-family: inherit; }
+
+      .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+
+      /* ─── HEADER ─── */
+      .mk-header { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-bottom: 1px solid #e0eeea; }
+      .mk-header-inner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; max-width: 1280px; margin: 0 auto; }
+      .mk-back { display: flex; align-items: center; gap: 6px; color: #4a7a74; font-size: 13px; transition: color 0.2s; flex-shrink: 0; padding: 4px; }
+      .mk-back:hover { color: #1a7a5e; }
+      .mk-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .mk-brand-icon { width: 32px; height: 32px; border-radius: 10px; object-fit: contain; }
+      .mk-brand-text { }
+      .mk-brand-text .top { font-size: 13px; font-weight: 800; color: #0d2b2b; line-height: 1.1; }
+      .mk-brand-text .sub { font-size: 9px; color: #4a7a74; font-weight: 500; }
+      @media (max-width: 640px) { .mk-brand-text { display: none; } }
+      @media (max-width: 760px) { .mk-shortcut span { display: none; } .mk-shortcut { padding: 8px; } }
+
+      .mk-search { flex: 1; position: relative; }
+      .mk-search input { width: 100%; padding: 10px 14px 10px 36px; background: #f0f8f5; border: 1px solid #d4ede8; border-radius: 12px; font-size: 13px; color: #0d2b2b; outline: none; transition: all 0.2s; }
+      .mk-search input:focus { border-color: #1a7a5e; box-shadow: 0 0 0 3px rgba(26,122,94,0.12); }
+      .mk-search input::placeholder { color: #9baaa8; }
+      .mk-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #9baaa8; font-size: 14px; }
+
+      .mk-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+      .mk-shortcut { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid #d4ede8; background: #f0f8f5; color: #0d2b2b; font-size: 12px; font-weight: 700; transition: all 0.2s; }
+      .mk-shortcut:hover { border-color: #1a7a5e; color: #1a7a5e; background: #fff; transform: translateY(-1px); }
+      .mk-shortcut img { width: 18px; height: 18px; border-radius: 5px; object-fit: contain; }
+      .mk-action-btn { position: relative; padding: 8px; border-radius: 10px; border: none; background: none; color: #4a7a74; font-size: 18px; transition: all 0.2s; }
+      .mk-action-btn:hover { background: #f0f8f5; color: #1a7a5e; }
+      .mk-cart-badge { position: absolute; top: 4px; right: 4px; background: #e53e3e; color: #fff; font-size: 9px; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+      .mk-categories { border-top: 1px solid #e0eeea; padding: 10px 16px; background: #fff; }
+      .mk-categories-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 20px; overflow-x: auto; font-size: 12px; font-weight: 600; color: #4a7a74; }
+      .mk-categories-inner span { white-space: nowrap; padding: 2px 0; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; flex-shrink: 0; }
+      .mk-categories-inner span:hover { color: #1a7a5e; border-color: #1a7a5e; }
+      .mk-categories-inner span.active { color: #1a7a5e; border-color: #1a7a5e; }
+
+      /* ─── MAIN ─── */
+      .mk-main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+
+      /* Hero Banner */
+      .mk-hero { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+      .mk-hero-card { border-radius: 16px; padding: 24px; display: flex; align-items: center; justify-content: space-between; min-height: 150px; cursor: pointer; transition: transform 0.2s; }
+      .mk-hero-card:hover { transform: scale(1.01); }
+      .mk-hero-card .text-side { }
+      .mk-hero-card .label-top { font-size: 13px; font-weight: 500; opacity: 0.8; margin-bottom: 4px; }
+      .mk-hero-card h2 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+      .mk-hero-card p { font-size: 13px; opacity: 0.8; margin-bottom: 12px; }
+      .mk-hero-card .btn-hero { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #1a7a5e; font-size: 13px; font-weight: 700; padding: 8px 20px; border-radius: 999px; border: none; cursor: pointer; transition: box-shadow 0.2s; }
+      .mk-hero-card .btn-hero:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+      .mk-hero-card .hero-logo { font-size: 64px; opacity: 0.2; transition: transform 0.3s; }
+      .mk-hero-card .erp-hero-logo{width:150px;height:150px;border-radius:36px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.12);transition:transform .3s}
+      .mk-hero-card .erp-hero-logo .maju-icon{width:76px;height:76px}
+      .mk-hero-card .erp-hero-logo span:last-child{font-size:18px;font-weight:900;letter-spacing:.08em;margin-top:8px}
+      .mk-hero-card:hover .hero-logo,.mk-hero-card:hover .erp-hero-logo { transform: scale(1.1); }
+      .mk-hero-side { display: flex; flex-direction: column; gap: 16px; }
+      .mk-hero-side .mk-hero-card { min-height: 0; flex: 1; padding: 16px 20px; }
+      .mk-hero-side .mk-hero-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+      .mk-hero-side .mk-hero-card p { font-size: 11px; margin-bottom: 8px; }
+      .mk-hero-side .mk-hero-card .btn-hero-sm { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.2); color: #fff; font-size: 11px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: none; cursor: pointer; transition: background 0.2s; }
+      .mk-hero-side .mk-hero-card .btn-hero-sm:hover { background: rgba(255,255,255,0.3); }
+      .mk-hero-side .mk-hero-card .hero-mark { font-size: 40px; opacity: 0.2; transition: transform 0.3s; }
+      .mk-hero-side .mk-hero-card:hover .hero-mark { transform: scale(1.1); }
+
+      /* Categories Grid */
+      .mk-section-title { font-size: 16px; font-weight: 700; color: #0d2b2b; margin-bottom: 12px; }
+      .mk-cat-grid { display: grid; grid-template-columns: repeat(8,1fr); gap: 8px; margin-bottom: 20px; }
+      .mk-cat-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; border-radius: 16px; border: 1px solid #d4ede8; background: #fff; text-align: center; cursor: pointer; transition: all 0.2s; }
+      .mk-cat-item:hover { border-color: #1a7a5e; background: #f0f8f5; }
+      .mk-cat-item.active { background: #1a7a5e; border-color: #1a7a5e; color: #fff; box-shadow: 0 4px 12px rgba(26,122,94,0.3); }
+      .mk-cat-item .cat-icon { font-size: 22px; }
+      .mk-cat-item .cat-label { font-size: 10px; font-weight: 600; line-height: 1.2; }
+      .mk-cat-item .cat-icon-img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; transition: transform 0.2s; }
+      .mk-cat-item:hover .cat-icon-img { transform: scale(1.1); }
+
+      /* Flash Sale */
+      .mk-flash { background: linear-gradient(135deg, #1a7a5e, #1ab482); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+      .mk-flash-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+      .mk-flash-header .left { display: flex; align-items: center; gap: 8px; }
+      .mk-flash-header .left h2 { font-size: 18px; font-weight: 800; color: #fff; }
+      .mk-flash-header .right { display: flex; align-items: center; gap: 8px; }
+      .mk-flash-header .right span.label { color: rgba(255,255,255,0.85); font-size: 13px; }
+      .mk-flash-timer { display: flex; align-items: center; gap: 4px; }
+      .mk-flash-timer .time-box { background: rgba(255,255,255,0.2); color: #fff; font-family: 'Courier New', monospace; font-weight: 700; font-size: 14px; padding: 4px 8px; border-radius: 8px; }
+      .mk-flash-timer .sep { color: #fff; font-weight: 700; }
+      .mk-flash-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+
+      /* Filter Bar */
+      .mk-filter { background: #fff; border: 1px solid #d4ede8; border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+      .mk-filter .result-count { font-size: 13px; color: #4a7a74; }
+      .mk-filter .result-count strong { color: #0d2b2b; }
+      .mk-filter .spacer { flex: 1; min-width: 8px; }
+      .mk-filter .filter-group { display: flex; align-items: center; gap: 8px; }
+      .mk-filter .filter-group label { font-size: 11px; color: #4a7a74; font-weight: 500; }
+      .mk-filter .filter-group input[type="number"] { width: 80px; padding: 6px 10px; border: 1px solid #d4ede8; border-radius: 8px; font-size: 12px; color: #0d2b2b; outline: none; background: #f0f8f5; transition: border-color 0.2s; }
+      .mk-filter .filter-group input[type="number"]:focus { border-color: #1a7a5e; }
+      .mk-filter .filter-group .dash { color: #c4ddd8; }
+      .mk-filter .filter-check { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: #4a7a74; user-select: none; }
+      .mk-filter .filter-check input { accent-color: #1a7a5e; width: 16px; height: 16px; }
+      .mk-filter .sort-group { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4a7a74; }
+      .mk-filter .sort-group select { padding: 6px 28px 6px 10px; background: #f0f8f5; border: 1px solid #d4ede8; border-radius: 8px; font-size: 12px; font-weight: 600; color: #0d2b2b; cursor: pointer; outline: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234a7a74' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 8px center; }
+      .mk-filter .sort-group select:focus { border-color: #1a7a5e; }
+
+      /* Product Grid */
+      .mk-products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .mk-products { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
+      .mk-product { background: #fff; border: 1px solid #d4ede8; border-radius: 16px; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+      .mk-product:hover { box-shadow: 0 8px 24px rgba(26,122,94,0.12); transform: translateY(-3px); }
+      .mk-product .img-wrap { position: relative; overflow: hidden; height: 180px; }
+      .mk-product .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+      .mk-product:hover .img-wrap img { transform: scale(1.05); }
+      .mk-product .badge { position: absolute; top: 8px; left: 8px; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+      .mk-product .discount-badge { position: absolute; top: 8px; right: 8px; background: #e53e3e; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+      .mk-product .info { padding: 12px; }
+      .mk-product .info .name { font-size: 13px; font-weight: 500; color: #0d2b2b; line-height: 1.3; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 34px; }
+      .mk-product .info .price-row { margin-bottom: 4px; }
+      .mk-product .info .price-row .price { font-size: 16px; font-weight: 800; color: #1a7a5e; }
+      .mk-product .info .price-row .original { font-size: 11px; color: #9baaa8; text-decoration: line-through; margin-left: 6px; }
+      .mk-product .info .meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #4a7a74; margin-bottom: 6px; }
+      .mk-product .info .meta .stars { color: #f5a623; font-size: 11px; }
+      .mk-product .info .location { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #4a7a74; }
+      .mk-product .info .free-ship { font-size: 10px; font-weight: 600; color: #1a7a5e; background: rgba(26,122,94,0.1); padding: 2px 8px; border-radius: 999px; display: inline-block; }
+      .mk-product .info .btn-add { width: 100%; margin-top: 10px; background: #1a7a5e; color: #fff; border: none; padding: 8px; border-radius: 10px; font-size: 11px; font-weight: 600; transition: background 0.2s; }
+      .mk-product .info .btn-add:hover { background: #15664f; }
+      .mk-product .info .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+      .mk-product .info .product-actions .btn-add{margin-top:0}
+      .mk-product .info .btn-test{width:100%;background:#2563a8;color:#fff;border:none;padding:8px;border-radius:10px;font-size:11px;font-weight:700;transition:background 0.2s}
+      .mk-product .info .btn-test:hover{background:#1d4f86}
+
+      .mk-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; color: #4a7a74; }
+      .mk-empty .empty-icon { font-size: 56px; opacity: 0.4; margin-bottom: 12px; }
+      .mk-empty p:first-of-type { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+      .mk-empty p:last-of-type { font-size: 13px; opacity: 0.7; }
+
+      /* Footer */
+      .mk-footer { margin-top: 48px; background: #1a7a5e; color: rgba(255,255,255,0.8); text-align: center; padding: 20px 16px; font-size: 13px; }
+
+      /* Back to home float */
+      .mk-home-float { position: fixed; bottom: 24px; left: 24px; z-index: 50; }
+      .mk-home-float a { display: flex; align-items: center; gap: 0; background: #fff; border: 1px solid #d4ede8; color: #1a7a5e; border-radius: 999px; padding: 14px 16px; box-shadow: 0 4px 16px rgba(26,122,94,0.15); overflow: hidden; transition: all 0.3s; cursor: pointer; }
+      .mk-home-float a:hover { gap: 10px; padding-left: 20px; padding-right: 20px; background: #f0f8f5; }
+      .mk-home-float a .home-icon { flex-shrink: 0; width: 28px; height: 28px; object-fit: contain; }
+      .mk-home-float a .home-text { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; transition: max-width 0.3s; }
+      .mk-home-float a:hover .home-text { max-width: 80px; }
+      .mk-home-float .ping2 { position: absolute; inset: 0; border-radius: 999px; background: rgba(26,122,94,0.15); animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite; pointer-events: none; }
+
+      /* ─── CHAT PANEL ─── */
+      .mk-chat-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transition: all 0.3s; }
+      .mk-chat-overlay.open { opacity: 1; visibility: visible; }
+      .mk-chat-panel { position: fixed; bottom: 0; right: 0; z-index: 201; width: 400px; max-width: 100vw; max-height: 85vh; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,0.15); display: flex; flex-direction: column; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+      .mk-chat-panel.open { transform: translateY(0); }
+      @media (min-width: 641px) { .mk-chat-panel { top: auto; bottom: 80px; right: 24px; max-height: 70vh; border-radius: 20px; transform: translateY(20px) scale(0.95); opacity: 0; visibility: hidden; transition: all 0.3s; } .mk-chat-panel.open { transform: translateY(0) scale(1); opacity: 1; visibility: visible; } }
+      .mk-chat-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; background: linear-gradient(135deg,#1a7a5e,#1ab482); color: #fff; border-radius: 20px 20px 0 0; flex-shrink: 0; }
+      .mk-chat-head .avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+      .mk-chat-head .info { flex: 1; }
+      .mk-chat-head .info .name { font-size: 14px; font-weight: 700; }
+      .mk-chat-head .info .status { font-size: 11px; opacity: 0.8; display: flex; align-items: center; gap: 5px; }
+      .mk-chat-head .info .status .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+      .mk-chat-head .info .status .dot.online { background: #68d391; }
+      .mk-chat-head .info .status .dot.offline { background: #a0aec0; }
+      .mk-chat-head .close-btn { background: none; border: none; color: #fff; font-size: 22px; opacity: 0.7; padding: 4px; }
+      .mk-chat-head .close-btn:hover { opacity: 1; }
+      .mk-chat-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; }
+      .mk-chat-msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.5; animation: fadeUp 0.25s; }
+      .mk-chat-msg.admin { align-self: flex-start; background: #f0f8f5; color: #0d2b2b; border-bottom-left-radius: 4px; }
+      .mk-chat-msg.user { align-self: flex-end; background: #1a7a5e; color: #fff; border-bottom-right-radius: 4px; }
+      .mk-chat-msg .time { font-size: 10px; opacity: 0.6; margin-top: 4px; display: block; }
+      .mk-chat-input-area { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #e0eeea; flex-shrink: 0; }
+      .mk-chat-input-area input { flex: 1; padding: 10px 14px; border: 1px solid #d4ede8; border-radius: 12px; font-size: 13px; outline: none; }
+      .mk-chat-input-area input:focus { border-color: #1a7a5e; }
+      .mk-chat-input-area button { padding: 10px 16px; background: #1a7a5e; color: #fff; border: none; border-radius: 12px; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+      .mk-chat-input-area button:hover { background: #15664f; }
+
+      /* FAQ View */
+      .mk-faq-view { padding: 8px 0; }
+      .mk-faq-item { border-bottom: 1px solid #e0eeea; }
+      .mk-faq-q { display: flex; align-items: center; gap: 8px; padding: 12px 0; cursor: pointer; font-size: 13px; font-weight: 600; color: #0d2b2b; transition: color 0.2s; user-select: none; }
+      .mk-faq-q:hover { color: #1a7a5e; }
+      .mk-faq-q .arrow { margin-left: auto; font-size: 12px; transition: transform 0.3s; color: #4a7a74; }
+      .mk-faq-q.open .arrow { transform: rotate(180deg); }
+      .mk-faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s, padding 0.35s; font-size: 13px; line-height: 1.6; color: #4a7a74; padding: 0; }
+      .mk-faq-a.open { max-height: 400px; padding: 0 0 14px; }
+      .mk-faq-empty { text-align: center; padding: 40px 0; color: #4a7a74; }
+      .mk-faq-empty .icon { font-size: 40px; margin-bottom: 8px; opacity: 0.4; }
+      .mk-faq-empty p { font-size: 14px; }
+
+      /* Admin login */
+      .mk-chat-login { padding: 20px; text-align: center; }
+
+
+      .mk-chat-login input { padding: 8px 12px; border: 1px solid #d4ede8; border-radius: 8px; font-size: 13px; width: 180px; outline: none; margin-right: 8px; }
+      .mk-chat-login input:focus { border-color: #1a7a5e; }
+      .mk-chat-login button { padding: 8px 16px; background: #1a7a5e; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; }
+
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* ─── ADMIN ─── */
+      .mk-admin-toolbar{position:fixed;top:0;left:0;right:0;z-index:999;background:#0d2b2b;color:#fff;padding:8px 16px;display:flex;align-items:center;gap:12px;font-size:13px;justify-content:center;flex-wrap:wrap}
+      .mk-admin-toolbar .badge{background:#1ab482;padding:2px 10px;border-radius:999px;font-size:10px;font-weight:700}
+      .mk-admin-toolbar button{padding:5px 14px;border:none;border-radius:8px;font-size:12px;font-weight:600;transition:opacity 0.2s}
+      .mk-admin-toolbar button:hover{opacity:0.85}
+      .mk-admin-toolbar .btn-logout-mk{background:rgba(255,255,255,0.15);color:#fff}
+      .mk-admin-toolbar .btn-link{background:#1ab482;color:#fff}
+      body.mk-admin{padding-top:40px}
+      .mk-cat-admin-btn{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#1a7a5e;color:#fff;border:2px solid #fff;font-size:12px;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15);z-index:5}
+      .mk-cat-item{position:relative}
+      body.mk-admin .mk-cat-admin-btn{display:flex}
+      .mk-cat-admin-btn:hover{background:#15664f}
+      .mk-cat-admin-actions{position:absolute;top:-10px;right:-10px;display:none;gap:4px;z-index:6}
+      body.mk-admin .mk-cat-admin-actions{display:flex}
+      .mk-cat-admin-actions button{width:25px;height:25px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:#1a7a5e;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0}
+      .mk-cat-admin-actions .danger{background:#e53e3e}
+      .mk-cat-admin-actions .link{background:#2563a8}
+      .mk-cat-add{border-style:dashed!important}
+      .mk-category-list{display:grid;gap:8px;margin:12px 0 16px}
+      .mk-category-row{display:flex;align-items:center;gap:10px;border:1px solid #d4ede8;border-radius:12px;padding:10px;background:#f0f8f5}
+      .mk-category-row img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#fff}
+      .mk-category-row .cat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(0,119,200,.12),rgba(15,159,114,.12));color:#0f9f72;font-size:18px;flex-shrink:0}
+      .mk-category-row .info{flex:1;min-width:0}
+      .mk-category-row .name{font-size:13px;font-weight:800;color:#0d2b2b}
+      .mk-category-row .code{font-size:11px;color:#4a7a74}
+      .mk-category-row .actions{display:flex;gap:6px}
+      .mk-category-row .actions button{border:none;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:800;background:#1a7a5e;color:#fff}
+      .mk-category-row .actions .danger{background:#e53e3e}
+      .mk-cat-logo-preview{width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid #d4ede8;background:#f0f8f5;margin-top:8px}
+
+      /* ─── LOGIN MODAL ─── */
+      .mk-login-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;padding:16px}
+      .mk-login-overlay.open{display:flex}
+      .mk-login-modal{background:none;box-shadow:none;max-width:340px;width:100%;padding:0}
+      .mk-login-bg{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
+      .mk-login-bg img{width:100%;height:auto;display:block}
+      .mk-login-content{position:absolute;inset:22% 18% 20%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+      .mk-login-content .lock-icon{width:46px;height:52px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;position:relative;flex-shrink:0;object-fit:contain}
+      .mk-login-content .lock-icon::after{content:'';position:absolute;inset:-6px -4px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);animation:mk-pulse 2s infinite}
+      @keyframes mk-pulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+      .mk-login-content h2{font-size:15px;font-weight:800;margin-bottom:2px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.15)}
+      .mk-login-content .sub{font-size:10px;color:rgba(255,255,255,0.75);margin-bottom:12px;line-height:1.3}
+      .mk-login-content .field{width:100%;margin-bottom:10px}
+      .mk-login-content .field input{width:100%;padding:9px 12px;border:2px solid rgba(255,255,255,0.25);border-radius:10px;font-size:12px;outline:none;background:rgba(255,255,255,0.12);backdrop-filter:blur(4px);transition:all 0.3s;text-align:center;letter-spacing:3px;font-weight:700;color:#fff}
+      .mk-login-content .field input::placeholder{letter-spacing:0;font-weight:400;color:rgba(255,255,255,0.45);font-size:11px}
+      .mk-login-content .field input:focus{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.18);box-shadow:0 0 0 3px rgba(255,255,255,0.08)}
+      .mk-login-content .field input.error{border-color:#fc8181;box-shadow:0 0 0 3px rgba(252,129,129,0.2);animation:mk-shake 0.4s}
+      @keyframes mk-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+      .mk-login-content .error-msg{font-size:10px;color:#feb2b2;margin-bottom:8px;min-height:14px;display:flex;align-items:center;justify-content:center;gap:4px}
+      .mk-login-content .login-actions{display:flex;gap:8px;width:100%}
+      .mk-login-content .login-actions button{flex:1;padding:9px;border:none;border-radius:9px;font-size:11px;font-weight:700;transition:all 0.25s;cursor:pointer}
+      .mk-login-content .login-actions .btn-login{background:#fff;color:#1a7a5e;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+      .mk-login-content .login-actions .btn-login:hover{box-shadow:0 6px 20px rgba(0,0,0,0.15);transform:translateY(-1px)}
+      .mk-login-content .login-actions .btn-login-cancel{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.75);backdrop-filter:blur(4px)}
+      .mk-login-content .login-actions .btn-login-cancel:hover{background:rgba(255,255,255,0.2)}
+
+      /* ─── LINK MODAL ─── */
+      .mk-link-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;padding:16px}
+      .mk-link-overlay.open{display:flex}
+      .mk-link-modal{background:none;box-shadow:none;max-width:320px;width:100%;padding:0}
+      .mk-link-bg{position:relative;width:100%;display:flex;align-items:center;justify-content:center}
+      .mk-link-bg img{width:100%;height:auto;display:block}
+      .mk-link-content{position:absolute;inset:26% 16% 24%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+      .mk-link-content .link-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:18px;position:relative;flex-shrink:0}
+      .mk-link-content h2{font-size:15px;font-weight:800;margin-bottom:2px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.15);-webkit-text-stroke:1px #000;text-stroke:1px #000;text-shadow:0 1px 3px rgba(0,0,0,0.5),0 0 0 1px #000}
+      .mk-link-content .sub{font-size:10px;color:#fff;margin-bottom:12px;line-height:1.3;-webkit-text-stroke:0.5px #000;text-stroke:0.5px #000;text-shadow:0 1px 3px rgba(0,0,0,0.4),0 0 0 0.5px #000}
+      .mk-link-content .field{width:100%;margin-bottom:10px}
+      .mk-link-content .field input{width:100%;padding:9px 12px;border:2px solid rgba(255,255,255,0.25);border-radius:10px;font-size:12px;outline:none;background:rgba(255,255,255,0.12);backdrop-filter:blur(4px);transition:all 0.3s;text-align:center;font-weight:600;color:#fff}
+      .mk-link-content .field input::placeholder{font-weight:400;color:rgba(255,255,255,0.45);font-size:11px}
+      .mk-link-content .field input:focus{border-color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.18);box-shadow:0 0 0 3px rgba(255,255,255,0.08)}
+      .mk-link-content .link-actions{display:flex;gap:8px;width:100%}
+      .mk-link-content .link-actions button{flex:1;padding:9px;border:none;border-radius:9px;font-size:11px;font-weight:700;transition:all 0.25s;cursor:pointer}
+      .mk-link-content .link-actions .btn-save{background:#fff;color:#1a7a5e;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+      .mk-link-content .link-actions .btn-save:hover{box-shadow:0 6px 20px rgba(0,0,0,0.15);transform:translateY(-1px)}
+      .mk-link-content .link-actions .btn-cancel{background:rgba(255,255,255,0.12);color:#fc8181;backdrop-filter:blur(4px);font-weight:800}
+      .mk-link-content .link-actions .btn-cancel:hover{background:rgba(255,255,255,0.2)}
+
+      /* ─── USER MODAL ─── */
+      .mk-user-overlay{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,0.16);display:none;align-items:center;justify-content:center;padding:16px}
+      .mk-user-overlay.open{display:flex}
+      .mk-user-modal{background:#fff;border-radius:20px;width:100%;max-width:420px;padding:32px 28px 28px;box-shadow:0 20px 60px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto}
+      .mk-user-modal h2{font-size:18px;font-weight:800;color:#0d2b2b;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+      .mk-user-modal .sub{font-size:13px;color:#4a7a74;margin-bottom:20px}
+      .mk-user-modal .field{margin-bottom:14px}
+      .mk-user-modal .field label{display:block;font-size:12px;font-weight:600;color:#4a7a74;margin-bottom:4px}
+      .mk-user-modal .field input,.mk-user-modal .field select{width:100%;padding:10px 14px;border:1px solid #d4ede8;border-radius:12px;font-size:13px;outline:none;background:#f0f8f5;transition:border-color 0.2s;color:#0d2b2b}
+      .mk-user-modal .field input:focus,.mk-user-modal .field select:focus{border-color:#1a7a5e}
+      .mk-user-modal .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .mk-user-modal .mk-user-actions{display:flex;gap:10px;margin-top:6px}
+      .mk-user-modal .mk-user-actions button{flex:1;padding:11px;border:none;border-radius:12px;font-size:13px;font-weight:700;transition:all 0.25s}
+      .mk-user-modal .mk-user-actions .btn-daftar{background:linear-gradient(135deg,#1a7a5e,#1ab482);color:#fff;box-shadow:0 4px 14px rgba(26,122,94,0.25)}
+      .mk-user-modal .mk-user-actions .btn-daftar:hover{box-shadow:0 6px 24px rgba(26,122,94,0.4);transform:translateY(-2px)}
+      .mk-user-modal .mk-user-actions .btn-tutup{background:#e0eeea;color:#4a7a74}
+      .mk-user-modal .mk-user-actions .btn-tutup:hover{background:#d4ede8}
+      .mk-user-modal .success-msg{padding:20px 0;text-align:center}
+      .mk-user-modal .success-msg .icon{font-size:48px;margin-bottom:8px}
+      .mk-user-modal .success-msg p{font-size:14px;color:#0d2b2b;font-weight:600;margin-bottom:4px}
+      .mk-user-modal .success-msg small{font-size:12px;color:#4a7a74}
+
+      /* Admin user panel */
+      .mk-user-panel{position:fixed;top:0;left:0;right:0;bottom:0;z-index:800;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:20px}
+      .mk-user-panel.open{display:flex}
+      .mk-user-panel-inner{background:#fff;border-radius:20px;width:100%;max-width:560px;max-height:80vh;overflow-y:auto;padding:28px 32px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+      .mk-user-panel-inner h2{font-size:18px;font-weight:800;color:#0d2b2b;margin-bottom:4px}
+      .mk-user-panel-inner .sub{font-size:13px;color:#4a7a74;margin-bottom:16px}
+      .mk-user-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #d4ede8;border-radius:14px;margin-bottom:10px;transition:all 0.2s}
+      .mk-user-card:hover{border-color:#1a7a5e;background:#f0f8f5}
+      .mk-user-card .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1a7a5e,#1ab482);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0}
+      .mk-user-card .info{flex:1;min-width:0}
+      .mk-user-card .info .name{font-size:13px;font-weight:700;color:#0d2b2b}
+      .mk-user-card .info .email{font-size:11px;color:#4a7a74}
+      .mk-user-card .info .status{font-size:10px;font-weight:600;margin-top:2px}
+      .mk-user-card .info .status.pending{color:#e5a623}
+      .mk-user-card .info .status.approved{color:#1a7a5e}
+      .mk-user-card .actions{display:flex;gap:6px}
+      .mk-user-card .actions button{padding:6px 14px;border:none;border-radius:8px;font-size:11px;font-weight:600;transition:all 0.2s}
+      .mk-user-card .actions .btn-setuju{background:#1a7a5e;color:#fff}
+      .mk-user-card .actions .btn-setuju:hover{background:#15664f}
+      .mk-user-card .actions .btn-tolak{background:#fee2e2;color:#e53e3e}
+      .mk-user-card .actions .btn-tolak:hover{background:#fecaca}
+      .mk-user-empty{padding:40px 0;text-align:center;color:#4a7a74}
+      .mk-user-empty .icon{font-size:40px;opacity:0.4;margin-bottom:8px}
+      .mk-user-empty p{font-size:14px}
+
+      /* ─── USER LOGIN (inside user modal) ─── */
+      .mk-user-login-form .field{margin-bottom:14px}
+      .mk-user-login-form .field label{display:block;font-size:12px;font-weight:600;color:#4a7a74;margin-bottom:4px}
+      .mk-user-login-form .field input{width:100%;padding:10px 14px;border:1px solid #d4ede8;border-radius:12px;font-size:13px;outline:none;background:#f0f8f5;transition:border-color 0.2s}
+      .mk-user-login-form .field input:focus{border-color:#1a7a5e}
+      .mk-user-menu-actions{display:flex;gap:10px;flex-direction:column}
+      .mk-user-menu-actions button{width:100%;padding:11px;border:none;border-radius:12px;font-size:13px;font-weight:700;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px}
+      .mk-user-menu-actions .btn-masuk{background:linear-gradient(135deg,#1a7a5e,#1ab482);color:#fff;box-shadow:0 4px 14px rgba(26,122,94,0.25)}
+      .mk-user-menu-actions .btn-masuk:hover{box-shadow:0 6px 24px rgba(26,122,94,0.4);transform:translateY(-2px)}
+      .mk-user-menu-actions .btn-daftar-aja{background:#e0eeea;color:#4a7a74}
+      .mk-user-menu-actions .btn-daftar-aja:hover{background:#d4ede8}
+      .mk-user-menu-actions .btn-keluar{background:#fee2e2;color:#e53e3e}
+      .mk-user-menu-actions .btn-keluar:hover{background:#fecaca}
+      .mk-user-info-card{background:#f0f8f5;border-radius:14px;padding:16px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+      .mk-user-info-card .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1a7a5e,#1ab482);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0}
+      .mk-user-info-card .info{flex:1;min-width:0}
+      .mk-user-info-card .info .name{font-size:14px;font-weight:700;color:#0d2b2b}
+      .mk-user-info-card .info .email{font-size:12px;color:#4a7a74}
+
+      .mk-access-list{margin-bottom:14px}
+      .mk-access-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #d4ede8;border-radius:12px;margin-bottom:8px;transition:all 0.2s}
+      .mk-access-item .icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+      .mk-access-item .icon.bg-green{background:#d1fae5;color:#1a7a5e}
+      .mk-access-item .icon.bg-blue{background:#dbeafe;color:#2563a8}
+      .mk-access-item .icon.bg-yellow{background:#fef3c7;color:#d97706}
+      .mk-access-item .icon.bg-purple{background:#ede9fe;color:#6b3fcc}
+      .mk-access-item .info{flex:1;min-width:0}
+      .mk-access-item .info .name{font-size:13px;font-weight:600;color:#0d2b2b}
+      .mk-access-item .info .desc{font-size:11px;color:#4a7a74}
+      .mk-access-item .status-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;flex-shrink:0}
+      .mk-access-item .status-badge.active{background:#d1fae5;color:#1a7a5e}
+      .mk-access-item .status-badge.inactive{background:#fee2e2;color:#e53e3e}
+
+      /* ─── CART SIDEBAR ─── */
+      .mk-cart-overlay{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,0.4);opacity:0;visibility:hidden;transition:all 0.3s}
+      .mk-cart-overlay.open{opacity:1;visibility:visible}
+      .mk-cart-sidebar{position:fixed;top:0;right:0;bottom:0;z-index:901;width:420px;max-width:100%;background:#fff;box-shadow:-8px 0 40px rgba(0,0,0,0.12);display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1)}
+      .mk-cart-sidebar.open{transform:translateX(0)}
+      .mk-cart-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #e0eeea;flex-shrink:0}
+      .mk-cart-head h2{font-size:16px;font-weight:700;color:#0d2b2b;flex:1}
+      .mk-cart-head .close-btn{background:none;border:none;font-size:22px;color:#4a7a74;padding:4px;transition:color 0.2s}
+      .mk-cart-head .close-btn:hover{color:#0d2b2b}
+      .mk-cart-body{flex:1;overflow-y:auto;padding:12px 20px}
+      .mk-cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f8f5}
+      .mk-cart-item img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+      .mk-cart-item .info{flex:1;min-width:0}
+      .mk-cart-item .info .name{font-size:13px;font-weight:600;color:#0d2b2b;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .mk-cart-item .info .price{font-size:14px;font-weight:800;color:#1a7a5e}
+      .mk-cart-item .qty-wrap{display:flex;align-items:center;gap:6px;margin-top:4px}
+      .mk-cart-item .qty-wrap button{width:24px;height:24px;border-radius:50%;border:none;background:#f0f8f5;color:#4a7a74;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+      .mk-cart-item .qty-wrap button:hover{background:#1a7a5e;color:#fff}
+      .mk-cart-item .qty-wrap span{font-size:13px;font-weight:700;color:#0d2b2b;min-width:20px;text-align:center}
+      .mk-cart-item .remove-btn{background:none;border:none;color:#9baaa8;font-size:16px;padding:4px;transition:color 0.2s;align-self:flex-start}
+      .mk-cart-item .remove-btn:hover{color:#e53e3e}
+      .mk-cart-footer{border-top:1px solid #e0eeea;padding:16px 20px;flex-shrink:0}
+      .mk-cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+      .mk-cart-total span{font-size:13px;color:#4a7a74;font-weight:500}
+      .mk-cart-total strong{font-size:18px;color:#0d2b2b}
+      .mk-cart-footer .btn-checkout{width:100%;padding:12px;background:linear-gradient(135deg,#1a7a5e,#1ab482);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+      .mk-cart-footer .btn-checkout:hover{box-shadow:0 4px 16px rgba(26,122,94,0.3);transform:translateY(-2px)}
+      .mk-cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 0;color:#4a7a74}
+      .mk-cart-empty .icon{font-size:56px;opacity:0.3;margin-bottom:12px}
+      .mk-cart-empty p{font-size:14px;font-weight:600;margin-bottom:4px}
+      .mk-cart-empty small{font-size:12px;color:#9baaa8;text-align:center}
+
+      /* ─── CHECKOUT MODAL ─── */
+      .mk-checkout-overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:16px}
+      .mk-checkout-overlay.open{display:flex}
+      .mk-checkout-modal{background:#fff;border-radius:20px;width:100%;max-width:480px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto}
+      .mk-checkout-modal h2{font-size:18px;font-weight:800;color:#0d2b2b;margin-bottom:4px}
+      .mk-checkout-modal .sub{font-size:13px;color:#4a7a74;margin-bottom:16px}
+      .mk-checkout-modal .field{margin-bottom:12px}
+      .mk-checkout-modal .field label{display:block;font-size:12px;font-weight:600;color:#4a7a74;margin-bottom:4px}
+      .mk-checkout-modal .field input,.mk-checkout-modal .field textarea{width:100%;padding:10px 14px;border:1px solid #d4ede8;border-radius:12px;font-size:13px;outline:none;background:#f0f8f5;transition:border-color 0.2s}
+      .mk-checkout-modal .field input:focus,.mk-checkout-modal .field textarea:focus{border-color:#1a7a5e}
+      .mk-checkout-modal .field textarea{resize:vertical;min-height:60px}
+      .mk-checkout-modal .checkout-summary{background:#f0f8f5;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+      .mk-checkout-modal .checkout-summary .row{display:flex;justify-content:space-between;font-size:13px;color:#4a7a74;margin-bottom:4px}
+      .mk-checkout-modal .checkout-summary .row.total{font-size:16px;font-weight:800;color:#0d2b2b;margin-top:6px;padding-top:6px;border-top:1px solid #d4ede8}
+      .mk-payment-info{border:1px solid #d4ede8;border-radius:12px;padding:12px 14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(26,122,94,.08),rgba(37,99,168,.06));font-size:12px;color:#4a7a74}
+      .mk-payment-info strong{display:block;color:#0d2b2b;font-size:13px;margin-bottom:2px}
+      .mk-payment-info .bank{font-size:14px;font-weight:800;color:#1a7a5e;margin:4px 0}
+      .mk-paid-check{display:flex;align-items:center;gap:8px;margin:-2px 0 14px;font-size:12px;font-weight:700;color:#4a7a74}
+      .mk-paid-check input{width:16px;height:16px;accent-color:#1a7a5e}
+      .mk-checkout-modal .checkout-actions{display:flex;gap:10px}
+      .mk-checkout-modal .checkout-actions button{flex:1;padding:11px;border:none;border-radius:12px;font-size:13px;font-weight:700;transition:all 0.25s}
+      .mk-checkout-modal .checkout-actions .btn-pesan{background:linear-gradient(135deg,#1a7a5e,#1ab482);color:#fff;box-shadow:0 4px 14px rgba(26,122,94,0.25)}
+      .mk-checkout-modal .checkout-actions .btn-pesan:hover{box-shadow:0 6px 24px rgba(26,122,94,0.4);transform:translateY(-2px)}
+      .mk-checkout-modal .checkout-actions .btn-batal{background:#e0eeea;color:#4a7a74}
+      .mk-checkout-modal .checkout-actions .btn-batal:hover{background:#d4ede8}
+      .mk-checkout-modal .checkout-success{text-align:center;padding:30px 0}
+      .mk-checkout-modal .checkout-success .icon{font-size:56px;margin-bottom:8px}
+      .mk-checkout-modal .checkout-success p{font-size:15px;font-weight:700;color:#0d2b2b;margin-bottom:4px}
+      .mk-checkout-modal .checkout-success small{font-size:12px;color:#4a7a74}
+      .mk-checkout-modal .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .mk-checkout-modal .mk-user-menu-actions button{margin-top:10px;width:100%;padding:11px;border:none;border-radius:12px;font-size:13px;font-weight:700;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px}
+
+      /* ─── WHATSAPP FLOAT ─── */
+      .mk-wa-float{position:fixed;bottom:80px;right:24px;z-index:55;width:48px;height:48px;border-radius:50%;background:#fff;color:#25d366;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(0,0,0,0.12);transition:all 0.3s;cursor:pointer;border:1px solid #e0eeea}
+      .mk-wa-float:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(0,0,0,0.18)}
+      @media (max-width:640px){.mk-wa-float{bottom:70px;right:16px;width:44px;height:44px;font-size:20px}}
+
+      /* ─── ORDER HISTORY ─── */
+      .mk-order-card{border:1px solid #d4ede8;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+      .mk-order-card .order-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+      .mk-order-card .order-head .id{font-size:11px;color:#9baaa8}
+      .mk-order-card .order-head .status{font-size:10px;font-weight:700;padding:2px 10px;border-radius:999px}
+      .mk-order-card .order-head .status.proses{background:#fef3c7;color:#d97706}
+      .mk-order-card .order-head .status.selesai{background:#d1fae5;color:#1a7a5e}
+      .mk-order-card .order-item{font-size:12px;color:#4a7a74;margin-bottom:2px}
+      .mk-order-card .order-total{font-size:14px;font-weight:800;color:#0d2b2b;margin-top:6px;padding-top:6px;border-top:1px solid #e0eeea}
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 1024px) { .mk-products { grid-template-columns: repeat(4,1fr); } }
+      @media (max-width: 768px) {
+        .mk-hero { grid-template-columns: 1fr; }
+        .mk-products { grid-template-columns: repeat(3,1fr); }
+        .mk-cat-grid { grid-template-columns: repeat(4,1fr); }
+        .mk-filter { flex-direction: column; align-items: stretch; gap: 10px; }
+        .mk-filter .spacer { display: none; }
+        .mk-filter .filter-group { flex-wrap: wrap; }
+      }
+      @media (max-width: 480px) {
+        .mk-products { grid-template-columns: repeat(2,1fr); }
+        .mk-cat-grid { grid-template-columns: repeat(4,1fr); gap: 6px; }
+        .mk-cat-item { padding: 8px 4px; }
+        .mk-cat-item .cat-icon { font-size: 18px; }
+        .mk-cat-item .cat-label { font-size: 9px; }
+        .mk-hero-card { padding: 16px; }
+        .mk-hero-card h2 { font-size: 18px; }
+        .mk-hero-card .hero-logo { font-size: 40px; }
+      }
+      @keyframes ping { 75%,100% { transform: scale(1.5); opacity: 0; } }
+
+      /* Magic Portfolio theme alignment */
+      :root{--mp-bg:#0a0a0a;--mp-surface:#101113;--mp-surface-2:#15171a;--mp-line:rgba(255,255,255,.1);--mp-line-2:rgba(103,216,255,.34);--mp-text:#f7f7f8;--mp-muted:#a3a7ad;--mp-soft:#717781;--mp-accent:#67d8ff;--mp-mint:#7cf8c8;--mp-warm:#ffb74d;--mp-violet:#8b7cff;--mp-shadow:rgba(0,0,0,.48)}
+      html.light{--mp-bg:#f6fbff;--mp-surface:#fff;--mp-surface-2:#edf7fa;--mp-line:rgba(20,39,54,.12);--mp-line-2:rgba(0,119,200,.3);--mp-text:#111827;--mp-muted:#526171;--mp-soft:#788494;--mp-accent:#0077c8;--mp-mint:#0f9f72;--mp-warm:#f59e0b;--mp-violet:#6d5dfc;--mp-shadow:rgba(23,47,68,.14)}
+      html{background:var(--mp-bg)}
+      body{position:relative;isolation:isolate;overflow-x:hidden;background:var(--mp-bg);color:var(--mp-text);background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px),radial-gradient(circle at 50% 0%,rgba(103,216,255,.16),transparent 34rem);background-size:44px 44px,44px 44px,100% 100%;background-attachment:fixed}
+      body::before{content:"";position:fixed;inset:-14vh -10vw;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 16% 18%,rgba(103,216,255,.22),transparent 36%),radial-gradient(ellipse at 82% 10%,rgba(124,248,200,.18),transparent 34%),radial-gradient(ellipse at 56% 76%,rgba(139,124,255,.12),transparent 36%),radial-gradient(ellipse at 20% 88%,rgba(255,183,77,.1),transparent 28%);background-size:120% 110%,112% 108%,128% 118%,110% 110%;opacity:.78;transform:translate3d(0,0,0);animation:mkAuroraFlow 28s ease-in-out infinite alternate;will-change:background-position}
+      body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 50% -10%,rgba(103,216,255,.12),transparent 36rem),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,44px 44px,44px 44px}
+      html.light body{background-image:linear-gradient(rgba(0,119,200,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(15,159,114,.035) 1px,transparent 1px),radial-gradient(circle at 18% 8%,rgba(0,119,200,.18),transparent 30rem),radial-gradient(circle at 84% 12%,rgba(15,159,114,.16),transparent 26rem),radial-gradient(circle at 50% 82%,rgba(255,183,77,.12),transparent 28rem)}
+      html.light body::before{background:radial-gradient(ellipse at 18% 18%,rgba(0,119,200,.2),transparent 36%),radial-gradient(ellipse at 82% 14%,rgba(15,159,114,.18),transparent 33%),radial-gradient(ellipse at 56% 78%,rgba(109,93,252,.1),transparent 36%),radial-gradient(ellipse at 14% 86%,rgba(245,158,11,.13),transparent 30%);opacity:.82}
+      @keyframes mkAuroraFlow{0%{background-position:0% 20%,90% 10%,42% 90%,12% 78%}50%{background-position:12% 12%,78% 24%,56% 72%,24% 84%}100%{background-position:24% 28%,62% 8%,74% 86%,42% 72%}}
+      .mk-header{background:rgba(16,17,19,.72);border-bottom:1px solid var(--mp-line);box-shadow:0 1rem 5rem var(--mp-shadow);backdrop-filter:blur(18px) saturate(150%)}
+      html.light .mk-header{background:rgba(255,255,255,.72)}
+      .mk-header-inner{max-width:78rem;padding:14px 18px}
+      .mk-back,.mk-brand-text .top,.mk-shortcut,.mk-action-btn{color:var(--mp-text)}
+      .mk-brand-text .sub,.mk-search input::placeholder{color:var(--mp-muted)}
+      .mk-brand-icon,.mk-shortcut img{background:rgba(255,255,255,.06);box-shadow:0 0 1.5rem rgba(124,248,200,.14)}
+      .mk-search input,.mk-filter .filter-group input[type="number"],.mk-filter .sort-group select{background:#0d1012;border-color:var(--mp-line);color:var(--mp-text)}
+      .mk-search input:focus,.mk-filter .filter-group input[type="number"]:focus,.mk-filter .sort-group select:focus{border-color:rgba(103,216,255,.7);box-shadow:0 0 0 3px rgba(103,216,255,.1)}
+      .mk-search-icon{color:var(--mp-muted)}
+      .mk-shortcut,.mk-action-btn,.mk-theme-toggle{background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--mp-line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.02),0 .55rem 1.4rem rgba(0,0,0,.16);transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s,color .28s}
+      .mk-back:hover,.mk-shortcut:hover,.mk-action-btn:hover,.mk-theme-toggle:hover{color:var(--mp-mint);border-color:var(--mp-line-2);background:linear-gradient(135deg,rgba(103,216,255,.17),rgba(124,248,200,.1));box-shadow:0 .75rem 1.8rem rgba(103,216,255,.12);transform:translateY(-2px)}
+      .mk-categories{background:rgba(16,17,19,.62);border-top:1px solid var(--mp-line);border-bottom:1px solid var(--mp-line);backdrop-filter:blur(16px)}
+      .mk-categories-inner{max-width:78rem;color:var(--mp-muted)}
+      .mk-categories-inner span:hover,.mk-categories-inner span.active{color:var(--mp-mint);border-color:var(--mp-mint)}
+      .mk-main{max-width:78rem}
+      .mk-hero-card{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04))!important;border:1px solid var(--mp-line);box-shadow:0 1.5rem 5rem var(--mp-shadow);position:relative;overflow:hidden}
+      .mk-hero-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 15%,rgba(103,216,255,.24),transparent 42%),radial-gradient(circle at 80% 20%,rgba(124,248,200,.16),transparent 36%);pointer-events:none}
+      .mk-hero-card>*{position:relative;z-index:1}
+      .mk-hero-card:hover{transform:translateY(-3px);border-color:var(--mp-line-2)}
+      .mk-hero-card p{color:var(--mp-muted);opacity:1}
+      .mk-hero-card .btn-hero,.mk-hero-side .mk-hero-card .btn-hero-sm,.mk-product .info .btn-add,.mk-cart-footer .btn-checkout,.mk-checkout-modal .checkout-actions .btn-pesan{background:linear-gradient(135deg,var(--mp-accent),var(--mp-mint));color:#07100e;font-weight:800;box-shadow:0 .7rem 1.6rem rgba(103,216,255,.2)}
+      .mk-section-title,.mk-products-header h2,.mk-product .info .name,.mk-cart-header h2,.mk-cart-total strong,.mk-checkout-modal h2,.mk-checkout-modal .checkout-success p,.mk-order-card .order-total{color:var(--mp-text)}
+      .mk-cat-item,.mk-filter,.mk-product,.mk-cart-drawer,.mk-checkout-modal,.mk-order-card{background:linear-gradient(180deg,rgba(255,255,255,.078),rgba(255,255,255,.038));border:1px solid var(--mp-line);box-shadow:0 1.2rem 4rem var(--mp-shadow);color:var(--mp-text);transition:transform .34s cubic-bezier(.2,.8,.2,1),background .34s,border-color .34s,box-shadow .34s}
+      .mk-cat-item:hover,.mk-product:hover{background:linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.052));border-color:var(--mp-line-2);box-shadow:0 1.6rem 4.2rem rgba(0,0,0,.46);transform:translateY(-4px)}
+      .mk-cat-item.active{background:rgba(103,216,255,.16);border-color:rgba(103,216,255,.45);box-shadow:0 1rem 3rem rgba(103,216,255,.12);color:var(--mp-text)}
+      .mk-filter .result-count,.mk-filter .filter-group label,.mk-filter .filter-check,.mk-filter .sort-group,.mk-product .info .meta,.mk-product .info .location,.mk-cart-total span,.mk-cart-empty,.mk-checkout-modal .sub,.mk-checkout-modal .field label,.mk-order-card .order-item{color:var(--mp-muted)}
+      .mk-filter .result-count strong,.mk-product .info .price-row .price,.mk-product .info .free-ship{color:var(--mp-mint)}
+      .mk-product .img-wrap,.mk-cat-item .cat-icon-img{background:#050607}
+      .mk-flash{background:linear-gradient(135deg,rgba(103,216,255,.22),rgba(124,248,200,.14));border:1px solid var(--mp-line);box-shadow:0 1.4rem 4rem var(--mp-shadow)}
+      .mk-footer{background:rgba(16,17,19,.72);border-top:1px solid var(--mp-line);color:var(--mp-muted)}
+      .mk-cart-overlay,.mk-checkout-overlay{background:rgba(0,0,0,.72);backdrop-filter:blur(16px)}
+      .mk-cart-header,.mk-cart-footer,.mk-checkout-modal .checkout-summary .row.total,.mk-order-card .order-total{border-color:var(--mp-line)}
+      .mk-cart-item{border-color:var(--mp-line)}
+      .mk-cart-item .info .name,.mk-cart-item .qty-wrap span{color:var(--mp-text)}
+      .mk-cart-item .info .price{color:var(--mp-mint)}
+      .mk-cart-item .qty-wrap button,.mk-checkout-modal .checkout-actions .btn-batal{background:rgba(255,255,255,.08);color:var(--mp-muted)}
+      .mk-checkout-modal .field input,.mk-checkout-modal .field textarea{background:#0d1012;border-color:var(--mp-line);color:var(--mp-text)}
+      .mk-checkout-modal .field input:focus,.mk-checkout-modal .field textarea:focus{border-color:rgba(103,216,255,.7);box-shadow:0 0 0 3px rgba(103,216,255,.1)}
+      .mk-checkout-modal .checkout-summary{background:rgba(255,255,255,.05);border:1px solid var(--mp-line)}
+      .mk-wa-float{background:rgba(16,17,19,.82);border-color:var(--mp-line);box-shadow:0 1rem 3rem var(--mp-shadow)}
+      .mk-bottom-nav{background:rgba(16,17,19,.86)!important;border-top:1px solid var(--mp-line)!important;backdrop-filter:blur(18px)}
+      .mk-bottom-nav a,.mk-bottom-nav button{color:var(--mp-muted)!important}
+      .mk-bottom-nav .active{color:var(--mp-mint)!important}
+      .mk-cart-badge{background:linear-gradient(135deg,#ff7a45,#ef4444);box-shadow:0 .35rem 1rem rgba(239,68,68,.34)}
+      .mk-product .info .btn-add,.mk-product .info .btn-test{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s,box-shadow .24s}
+      .mk-product .info .btn-test{background:linear-gradient(135deg,var(--mp-violet),var(--mp-accent));color:#fff;box-shadow:0 .7rem 1.6rem rgba(109,93,252,.18)}
+      .mk-product .info .btn-add:hover,.mk-product .info .btn-test:hover{filter:saturate(1.12) brightness(1.03);transform:translateY(-1px);box-shadow:0 .9rem 2rem rgba(103,216,255,.22)}
+      .mk-footer a{color:var(--mp-mint);text-decoration:none;border-bottom:1px solid rgba(124,248,200,.28);transition:color .22s,border-color .22s}
+      .mk-footer a:hover{color:var(--mp-accent);border-color:rgba(103,216,255,.6)}
+      .mk-theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;color:var(--mp-text)}
+      .mk-theme-toggle:hover{transform:translateY(-2px)}
+      .mk-theme-toggle span{width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%;box-shadow:inset -5px -3px 0 0 currentColor;transition:box-shadow .22s}
+      html.light .mk-theme-toggle{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(239,248,251,.72))}
+      html.light .mk-theme-toggle span{box-shadow:inset 0 0 0 0 currentColor}
+      .maju-icon{display:inline-block;width:1.08em;height:1.08em;vertical-align:-.16em;background:currentColor;mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat;flex-shrink:0}
+      .icon-left{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E")}
+      .icon-right{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E")}
+      .icon-search{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.4-3.4'/%3E%3C/svg%3E")}
+      .icon-cart{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H7'/%3E%3C/svg%3E")}
+      .icon-message{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-8 8H7l-4 3 1.4-5A8 8 0 1 1 21 12Z'/%3E%3C/svg%3E")}
+      .icon-chart{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Crect x='7' y='12' width='3' height='5' rx='1'/%3E%3Crect x='12' y='8' width='3' height='9' rx='1'/%3E%3Crect x='17' y='5' width='3' height='12' rx='1'/%3E%3C/svg%3E")}
+      .icon-card{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3 10h18M7 15h3'/%3E%3C/svg%3E")}
+      .icon-cap{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 10-10-5-10 5 10 5 10-5Z'/%3E%3Cpath d='M6 12v5c3.5 2 8.5 2 12 0v-5M22 10v6'/%3E%3C/svg%3E")}
+      .icon-users{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.8M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E")}
+      .icon-alert{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E")}
+      .icon-package{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 8-9-5-9 5 9 5 9-5Z'/%3E%3Cpath d='M3 8v8l9 5 9-5V8M12 13v8'/%3E%3C/svg%3E")}
+      .icon-link{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1'/%3E%3C/svg%3E")}
+      .icon-tool{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a4 4 0 0 0 5 5L11 20l-5-5 8.7-8.7Z'/%3E%3C/svg%3E")}
+      .icon-zap{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 3 14h8l-1 8 11-13h-8l1-7Z'/%3E%3C/svg%3E")}
+      .icon-user{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E")}
+      .icon-lock{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+      .icon-key{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='15.5' r='4.5'/%3E%3Cpath d='m11 12 9-9M16 4l4 4M14 6l4 4'/%3E%3C/svg%3E")}
+      .icon-check{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m20 6-11 11-5-5'/%3E%3C/svg%3E")}
+      .icon-x{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")}
+      .icon-star{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='m12 2.4 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1L12 2.4Z'/%3E%3C/svg%3E")}
+      .icon-pin{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E")}
+      .icon-file{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l3 3v15H6z'/%3E%3Cpath d='M14 3v4h4M8.5 12h7M8.5 16h7'/%3E%3C/svg%3E")}
+      .icon-book{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z'/%3E%3C/svg%3E")}
+      .icon-send{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9-9-4 20-7Z'/%3E%3Cpath d='M22 2 11 13'/%3E%3C/svg%3E")}
+      .icon-monitor{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='13' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E")}
+      .icon-refresh{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12A9 9 0 0 1 18.5 5.8L21 8'/%3E%3Cpath d='M3 21v-5h5M21 3v5h-5'/%3E%3C/svg%3E")}
+      .icon-logout{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E")}
+      .icon-chevron{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+      .icon-phone{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 5.2 13 19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 5.9 5.9l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z'/%3E%3C/svg%3E")}
+      html.light .mk-search input,
+      html.light .mk-filter .filter-group input[type="number"],
+      html.light .mk-filter .sort-group select,
+      html.light .mk-checkout-modal .field input,
+      html.light .mk-checkout-modal .field textarea{background:var(--mp-surface-2);border-color:var(--mp-line);color:var(--mp-text)}
+      html.light .mk-shortcut,
+      html.light .mk-action-btn,
+      html.light .mk-theme-toggle{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(237,247,250,.72));box-shadow:0 .55rem 1.5rem rgba(0,119,200,.08)}
+      html.light .mk-categories,
+      html.light .mk-bottom-nav{background:rgba(255,255,255,.78)!important}
+      html.light .mk-hero-card,
+      html.light .mk-cat-item,
+      html.light .mk-filter,
+      html.light .mk-product,
+      html.light .mk-cart-drawer,
+      html.light .mk-checkout-modal,
+      html.light .mk-order-card{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(248,249,247,.9));box-shadow:0 1rem 3rem rgba(20,24,28,.1)}
+      html.light .mk-cat-item:hover,
+      html.light .mk-product:hover{background:#fff;box-shadow:0 1.4rem 3.6rem rgba(20,24,28,.14)}
+      html.light .mk-cat-item.active{background:rgba(0,109,184,.11);border-color:rgba(0,109,184,.34)}
+      html.light .mk-product .img-wrap,
+      html.light .mk-cat-item .cat-icon-img{background:#eef2f3}
+      html.light .mk-flash{background:linear-gradient(135deg,rgba(0,109,184,.14),rgba(4,120,87,.1))}
+      html.light .mk-footer{background:rgba(255,255,255,.78)}
+      html.light .mk-wa-float{background:#fff}
+      html.light .mk-checkout-modal .checkout-summary,
+      html.light .mk-payment-info,
+      html.light .mk-cart-item .qty-wrap button,
+      html.light .mk-checkout-modal .checkout-actions .btn-batal{background:rgba(15,18,20,.045)}
+      html.light .mk-header{background:rgba(255,255,255,.84)}
+      html.light .mk-shortcut:hover,html.light .mk-action-btn:hover,html.light .mk-theme-toggle:hover{background:linear-gradient(135deg,rgba(0,119,200,.13),rgba(15,159,114,.1));box-shadow:0 .8rem 1.9rem rgba(0,119,200,.12)}
+      html.light .mk-hero-card{background:linear-gradient(135deg,rgba(0,119,200,.15),rgba(15,159,114,.1),rgba(255,183,77,.11))!important}
+      html.light .mk-hero-card::before{background:radial-gradient(circle at 20% 10%,rgba(0,119,200,.2),transparent 42%),radial-gradient(circle at 84% 18%,rgba(15,159,114,.18),transparent 38%)}
+      html.light .mk-flash{background:linear-gradient(135deg,rgba(0,119,200,.16),rgba(15,159,114,.14),rgba(255,183,77,.1))}
+      html.light .mk-cat-item.active{background:linear-gradient(135deg,rgba(0,119,200,.15),rgba(15,159,114,.1));border-color:rgba(0,119,200,.35)}
+      html.light .mk-product .info .free-ship{background:rgba(15,159,114,.1)}
+      html.light .mk-product .info .btn-add{color:#fff;background:linear-gradient(135deg,var(--mp-accent),var(--mp-mint))}
+      html.light .mk-product .info .btn-test{color:#fff;background:linear-gradient(135deg,var(--mp-violet),var(--mp-accent))}
+      html.light .mk-categories,html.light .mk-bottom-nav,html.light .mk-footer{background:rgba(255,255,255,.84)!important}
+      body{background-attachment:scroll}
+      .mk-header,.mk-categories,.mk-bottom-nav{backdrop-filter:blur(8px) saturate(125%)}
+      .mk-cart-overlay,.mk-checkout-overlay{backdrop-filter:blur(8px)}
+      .mk-hero-card,.mk-cat-item,.mk-filter,.mk-product,.mk-cart-drawer,.mk-checkout-modal,.mk-order-card{box-shadow:0 .9rem 2.4rem rgba(0,0,0,.34)}
+      .mk-cat-item:hover,.mk-product:hover{box-shadow:0 1rem 2.8rem rgba(0,0,0,.38)}
+      html.light .mk-hero-card,html.light .mk-cat-item,html.light .mk-filter,html.light .mk-product,html.light .mk-cart-drawer,html.light .mk-checkout-modal,html.light .mk-order-card{box-shadow:0 .8rem 2rem rgba(20,24,28,.09)}
+      html.light .mk-cat-item:hover,html.light .mk-product:hover{box-shadow:0 1rem 2.4rem rgba(20,24,28,.12)}
+      @media (max-width: 640px){
+        body{overflow-x:hidden}
+        .mk-header-inner{flex-wrap:wrap}
+        .mk-back{order:1}
+        .mk-brand{order:2;min-width:0}
+        .mk-actions{order:3;margin-left:auto}
+        .mk-search{order:4;flex-basis:100%;min-width:0}
+        .mk-main{padding:12px;max-width:100vw;overflow:hidden}
+        .mk-products{gap:10px}
+        .mk-product{min-width:0}
+        .mk-product .img-wrap{height:132px}
+        .mk-filter{max-width:100%;overflow:hidden}
+        .mk-hero-card{min-width:0}
+      }
+    </style>
+  </head>
+  <body>
+    <script>(function(){var ok=new URLSearchParams(location.search).get('jkNav')==='1';try{ok=ok||sessionStorage.getItem('jkNav')==='1';sessionStorage.removeItem('jkNav')}catch(e){}if(!ok){window.location.replace('index.html')}})()</script>
+
+    <!-- ─── HEADER ─── -->
+    <header class="mk-header">
+      <div class="mk-header-inner">
+        <a href="index.html" class="mk-back"><span class="maju-icon icon-left" aria-hidden="true"></span>Kembali</a>
+        <div class="mk-brand">
+          <img class="mk-brand-icon" src="assets/marketplace-logo.png" alt="JK">
+          <div class="mk-brand-text">
+            <div class="top">Jualan.Kita</div>
+            <div class="sub">by .Maju</div>
+          </div>
+        </div>
+        <div class="mk-search">
+          <span class="mk-search-icon"><span class="maju-icon icon-search" aria-hidden="true"></span></span>
+          <input type="text" id="searchInput" placeholder="Cari produk, modul, atau layanan..." oninput="filterProducts()" />
+        </div>
+        <div class="mk-actions">
+          <a class="mk-shortcut" href="katalog.html?jkNav=1"><img src="assets/katalog-icon.png" alt="" /><span>Katalog</span></a>
+          <a class="mk-shortcut" href="index.html"><img src="assets/logo-icon.svg" alt="" /><span>Beranda</span></a>
+          <button class="mk-theme-toggle" type="button" aria-label="Ganti tema" onclick="majuToggleTheme()"><span></span></button>
+          <button class="mk-action-btn" onclick="contactAdmin()" title="Hubungi admin"><span class="maju-icon icon-phone" aria-hidden="true"></span></button>
+          <button class="mk-action-btn" onclick="openCart()"><span class="maju-icon icon-cart" aria-hidden="true"></span><span class="mk-cart-badge" id="cartBadge">0</span></button>
+          <button class="mk-action-btn" onclick="toggleChat()"><span class="maju-icon icon-message" aria-hidden="true"></span><span id="chatNotif" style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#e53e3e;display:none;"></span></button>
+          <button class="mk-action-btn" onclick="showUserMenu()" style="position:relative"><img src="assets/user-icon.webp" alt="User" style="width:22px;height:22px;object-fit:contain"><span id="statusLight" style="position:absolute;bottom:4px;right:4px;width:8px;height:8px;border-radius:50%;border:2px solid #fff;transition:background 0.3s;"></span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── MAIN ─── -->
+    <main class="mk-main">
+
+      <!-- Hero Banner -->
+      <div class="mk-hero">
+        <div class="mk-hero-card" style="background:linear-gradient(135deg,#1a7a5e,#1ab482);">
+          <div class="text-side">
+            <div class="label-top" style="color:rgba(255,255,255,0.7);">Penawaran Spesial</div>
+            <h2>Paket ERP Bisnis Hemat</h2>
+            <p>Gratis implementasi untuk 3 bulan pertama</p>
+            <button class="btn-hero">Lihat Penawaran <span class="maju-icon icon-right" aria-hidden="true"></span></button>
+          </div>
+          <div class="erp-hero-logo" aria-label="Logo ERP"><div><span class="maju-icon icon-chart" aria-hidden="true"></span><span>ERP</span></div></div>
+        </div>
+        <div class="mk-hero-side">
+          <div class="mk-hero-card" style="background:linear-gradient(135deg,#2563a8,#3b82f6);">
+            <div>
+              <h3>HRIS Unlimited User</h3>
+              <p>Mulai dari Rp 1.500.000 / tahun</p>
+              <button class="btn-hero-sm">Cek Sekarang <span class="maju-icon icon-right" aria-hidden="true"></span></button>
+            </div>
+            <div class="hero-mark"><span class="maju-icon icon-users" aria-hidden="true"></span></div>
+          </div>
+          <div class="mk-hero-card" style="background:linear-gradient(135deg,#b91c1c,#f87171);">
+            <div>
+              <h3>Flash Sale POS Android</h3>
+              <p>Diskon hingga 40% hari ini saja!</p>
+              <button class="btn-hero-sm">Beli Sekarang <span class="maju-icon icon-right" aria-hidden="true"></span></button>
+            </div>
+            <div class="hero-mark"><span class="maju-icon icon-alert" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Grid -->
+      <h2 class="mk-section-title">Kategori</h2>
+      <div class="mk-cat-grid" id="categoryGrid">
+        <div class="mk-cat-item active" data-cat="all" onclick="sessionStorage.setItem('jkNav','1');window.location.href='katalog.html'">
+          <span class="cat-icon"><span class="maju-icon icon-package" aria-hidden="true"></span></span>
+          <span class="cat-label">Semua</span>
+        </div>
+        <div class="mk-cat-item" data-cat="erp" id="cat-erp">
+          <span class="cat-icon"><span class="maju-icon icon-chart" aria-hidden="true"></span></span>
+          <span class="cat-label">ERP</span>
+        </div>
+        <div class="mk-cat-item" data-cat="hris" id="cat-hris">
+          <img class="cat-icon-img" src="assets/marketplace-logo.png" alt="Jualan.Kita">
+        </div>
+        <div class="mk-cat-item" data-cat="pos" id="cat-pos">
+          <img class="cat-icon-img" src="assets/karakter-ku-icon.png" alt="Karakter.ku">
+        </div>
+        <div class="mk-cat-item" data-cat="custom" id="cat-custom">
+          <img class="cat-icon-img" src="assets/pajak-ku.webp" alt="Pajak.ku">
+          <span class="cat-label">Pajak.ku</span>
+        </div>
+        <div class="mk-cat-item" data-cat="training" id="cat-training">
+          <img class="cat-icon-img" src="assets/iq-ku.webp" alt="Training">
+          <span class="cat-label">Training</span>
+        </div>
+        <div class="mk-cat-item" data-cat="support" id="cat-support">
+          <span class="cat-icon"><span class="maju-icon icon-tool" aria-hidden="true"></span></span>
+          <span class="cat-label">Paket Support</span>
+        </div>
+        <div class="mk-cat-item" data-cat="addon" id="cat-addon">
+          <span class="cat-icon"><span class="maju-icon icon-zap" aria-hidden="true"></span></span>
+          <span class="cat-label">Add-on</span>
+        </div>
+      </div>
+
+      <!-- Flash Sale -->
+      <div class="mk-flash">
+        <div class="mk-flash-header">
+          <div class="left">
+            <span style="font-size:20px;"><span class="maju-icon icon-zap" aria-hidden="true"></span></span>
+            <h2>Flash Sale</h2>
+          </div>
+          <div class="right">
+            <span class="label">Berakhir dalam:</span>
+            <div class="mk-flash-timer" id="flashTimer">
+              <span class="time-box" id="hours">02</span>
+              <span class="sep">:</span>
+              <span class="time-box" id="minutes">00</span>
+              <span class="sep">:</span>
+              <span class="time-box" id="seconds">00</span>
+            </div>
+          </div>
+        </div>
+        <div class="mk-flash-scroll" id="flashProducts"></div>
+      </div>
+
+      <!-- Products Header + Filter -->
+      <div class="mk-products-header">
+        <h2 class="mk-section-title" id="productSectionTitle" style="margin-bottom:0;">Semua Produk</h2>
+      </div>
+      <div class="mk-filter">
+        <span class="result-count"><strong id="resultCount">16</strong> produk ditemukan</span>
+        <div class="spacer"></div>
+        <div class="filter-group">
+          <label>Harga:</label>
+          <input type="number" id="priceMin" placeholder="Min" oninput="filterProducts()" />
+          <span class="dash">-</span>
+          <input type="number" id="priceMax" placeholder="Max" oninput="filterProducts()" />
+        </div>
+        <label class="filter-check">
+          <input type="checkbox" id="freeShipping" onchange="filterProducts()" /> Gratis Ongkir
+        </label>
+        <div class="sort-group">
+          <span>Urutkan:</span>
+          <select id="sortSelect" onchange="filterProducts()">
+            <option value="default">Relevansi</option>
+            <option value="sold">Terlaris</option>
+            <option value="rating">Rating Tertinggi</option>
+            <option value="price_asc">Harga Terendah</option>
+            <option value="price_desc">Harga Tertinggi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="mk-products" id="productGrid"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mk-footer">
+      &copy; 2026 Petualangan Titik Maju Marketplace - Solusi Digital Bisnis Indonesia
+    </footer>
+
+    <!-- Home Float -->
+    <div class="mk-home-float">
+      <a href="index.html">
+        <img class="home-icon" src="assets/icon-beranda.png" alt="Beranda">
+        <span class="home-text">Beranda</span>
+      </a>
+      <div class="ping2"></div>
+    </div>
+
+    <!-- ─── CHAT PANEL ─── -->
+    <div class="mk-chat-overlay" id="chatOverlay" onclick="closeChat()"></div>
+    <div class="mk-chat-panel" id="chatPanel">
+      <div class="mk-chat-head">
+        <div class="avatar"><span class="maju-icon icon-message" aria-hidden="true"></span></div>
+        <div class="info">
+          <div class="name">Customer Service</div>
+          <div class="status" id="chatStatus">
+            <span class="dot offline" id="statusDot"></span>
+            <span id="statusText">Admin sedang offline</span>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closeChat()"><span class="maju-icon icon-x" aria-hidden="true"></span></button>
+      </div>
+      <div class="mk-chat-body" id="chatBody">
+        <div id="chatContent"></div>
+      </div>
+      <div class="mk-chat-input-area" id="chatInputArea">
+        <input type="text" id="chatMsgInput" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter') sendMsg()" />
+        <button onclick="sendMsg()">Kirim</button>
+      </div>
+    </div>
+
+    <!-- ─── LOGIN MODAL ─── -->
+    <div class="mk-login-overlay" id="mkLoginOverlay" onclick="if(event.target===this)mkCloseLogin()">
+      <div class="mk-login-modal">
+        <div class="mk-login-bg">
+          <img src="assets/login-bg.webp" alt="Login" />
+          <div class="mk-login-content">
+            <img class="lock-icon" src="assets/login-icon-putih.png" alt=".Maju">
+            <h2>Akses Superadmin</h2>
+            <div class="sub">Masukkan password untuk mengelola marketplace</div>
+            <div class="field"><input type="password" id="mkAdminPwd" placeholder="Password" onkeydown="if(event.key==='Enter') mkLogin()"></div>
+            <div class="error-msg" id="mkLoginError"></div>
+            <div class="login-actions">
+              <button class="btn-login" onclick="mkLogin()">Masuk</button>
+              <button class="btn-login-cancel" onclick="mkCloseLogin()">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── LINK MODAL ─── -->
+    <!-- ─── USER REGISTRATION MODAL ─── -->
+    <div class="mk-user-overlay" id="mkUserOverlay" onclick="if(event.target===this)mkCloseUser()">
+      <div class="mk-user-modal" id="mkUserModalContent">
+        <h2><img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Daftar Akun Baru</h2>
+        <div class="sub">Buat akun untuk mulai berbelanja di Jualan.Kita</div>
+        <form id="regForm" onsubmit="daftarUser(event)">
+          <div class="field-row">
+            <div class="field"><label>Nama Depan</label><input type="text" id="regDepan" required placeholder="Nama depan"></div>
+            <div class="field"><label>Nama Belakang</label><input type="text" id="regBelakang" required placeholder="Nama belakang"></div>
+          </div>
+          <div class="field"><label>Alamat Email</label><input type="email" id="regEmail" required placeholder="email@contoh.com"></div>
+          <div class="field"><label>Kata Sandi</label><input type="password" id="regSandi" required minlength="6" placeholder="Minimal 6 karakter"></div>
+          <div class="mk-user-actions">
+            <button type="submit" class="btn-daftar"><span class="maju-icon icon-user" aria-hidden="true"></span> Daftar</button>
+            <button type="button" class="btn-tutup" onclick="mkCloseUser()">Tutup</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ─── ADMIN USER PANEL ─── -->
+    <div class="mk-user-panel" id="mkUserPanel">
+      <div class="mk-user-panel-inner">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+          <h2 style="margin-bottom:0;"><span class="maju-icon icon-users" aria-hidden="true"></span> Manajemen User</h2>
+          <button style="background:none;border:none;font-size:22px;color:#4a7a74;padding:4px;cursor:pointer;" onclick="closeUserPanel()">&times;</button>
+        </div>
+        <div class="sub" id="mkUserPanelSub">Memuat data user...</div>
+        <div id="mkUserList"></div>
+      </div>
+    </div>
+
+    <!-- ─── WHATSAPP FLOAT ─── -->
+    <a class="mk-wa-float" id="mkWaFloat" href="https://wa.me/6281234567890" target="_blank" rel="noopener" title="Hubungi via WhatsApp"><img src="assets/whatsapp-icon.png" alt="WA" style="width:28px;height:28px;object-fit:contain"></a>
+    <script>
+      (function() {
+        var wa = document.getElementById('mkWaFloat');
+        if (wa) {
+          var num = localStorage.getItem('mkWaNumber');
+          if (num) wa.href = 'https://wa.me/' + num.replace(/[^0-9]/g, '');
+        }
+      })();
+    </script>
+
+    <!-- ─── CART SIDEBAR ─── -->
+    <div class="mk-cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="mk-cart-sidebar" id="cartSidebar">
+      <div class="mk-cart-head">
+        <h2><span class="maju-icon icon-cart" aria-hidden="true"></span> Keranjang Belanja</h2>
+        <button class="close-btn" onclick="closeCart()"><span class="maju-icon icon-x" aria-hidden="true"></span></button>
+      </div>
+      <div class="mk-cart-body" id="cartBody"></div>
+      <div class="mk-cart-footer" id="cartFooter">
+        <div class="mk-cart-total">
+          <span>Total Belanja</span>
+          <strong id="cartTotal">Rp 0</strong>
+        </div>
+        <button class="btn-checkout" onclick="openCheckout()"><span class="maju-icon icon-send" aria-hidden="true"></span> Checkout</button>
+      </div>
+    </div>
+
+    <!-- ─── CHECKOUT MODAL ─── -->
+    <div class="mk-checkout-overlay" id="checkoutOverlay" onclick="if(event.target===this)closeCheckout()">
+      <div class="mk-checkout-modal">
+        <h2><span class="maju-icon icon-file" aria-hidden="true"></span> Checkout</h2>
+        <div class="sub">Lengkapi data pengiriman untuk melanjutkan pemesanan</div>
+        <form id="checkoutForm" onsubmit="submitOrder(event)">
+          <div class="field-row">
+            <div class="field"><label>Nama Depan</label><input type="text" id="coDepan" required placeholder="Nama depan"></div>
+            <div class="field"><label>Nama Belakang</label><input type="text" id="coBelakang" required placeholder="Nama belakang"></div>
+          </div>
+          <div class="field"><label>Alamat Lengkap</label><textarea id="coAlamat" required placeholder="Jalan, kelurahan, kecamatan, kota, provinsi, kode pos"></textarea></div>
+          <div class="field"><label>Nomor Telepon</label><input type="tel" id="coTelp" required placeholder="0812-3456-7890"></div>
+          <div class="field"><label>Catatan (opsional)</label><textarea id="coCatatan" placeholder="Catatan untuk penjual"></textarea></div>
+          <div class="checkout-summary" id="checkoutSummary"></div>
+          <div class="mk-payment-info" id="checkoutPaymentInfo"></div>
+          <label class="mk-paid-check"><input type="checkbox" id="coPaid"> Saya sudah transfer / membayar</label>
+          <div class="checkout-actions">
+            <button type="submit" class="btn-pesan"><span class="maju-icon icon-cart" aria-hidden="true"></span> Pesan Sekarang</button>
+            <button type="button" class="btn-batal" onclick="closeCheckout()">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function majuToggleTheme(){
+        document.documentElement.classList.toggle('light');
+        try{localStorage.setItem('majuMagicTheme',document.documentElement.classList.contains('light')?'light':'dark')}catch(e){}
+      }
+      function majuIcon(name){
+        return '<span class="maju-icon icon-' + name + '" aria-hidden="true"></span>';
+      }
+      function majuFastImage(src){
+        return (src || '')
+          .replace(/assets\/(maju-operations|maju-hris|maju-pos|maju-marketplace)\.png(?:\?v=\d+)?/g, 'assets/$1.webp?v=20260630')
+          .replace(/assets\/(maju-operations|maju-hris|maju-pos|maju-marketplace)\.webp(?:\?v=\d+)?/g, 'assets/$1.webp?v=20260630')
+          .replace(/assets\/pajak-ku-logo\.png(?:\?v=\d+)?/g, 'assets/pajak-ku.webp')
+          .replace(/assets\/iq-ku-logo\.png(?:\?v=\d+)?/g, 'assets/iq-ku.webp')
+          .replace(/assets\/logo-transparent\.png(?:\?v=\d+)?/g, 'assets/logo-transparent.webp')
+          .replace(/assets\/user-icon\.png(?:\?v=\d+)?/g, 'assets/user-icon.webp')
+          .replace(/assets\/login-bg\.png(?:\?v=\d+)?/g, 'assets/login-bg.webp');
+      }
+      function dataUrlBytes(dataUrl) {
+        const body = String(dataUrl || '').split(',')[1] || '';
+        return Math.ceil(body.length * 3 / 4);
+      }
+      function fileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = event => resolve(event.target.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+      function loadDataUrlImage(dataUrl) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = dataUrl;
+        });
+      }
+      async function compressImageFile(file, options) {
+        const opts = Object.assign({maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024}, options || {});
+        if (!file || !file.type || !file.type.startsWith('image/')) throw new Error('File harus berupa gambar.');
+        if (file.size > 8 * 1024 * 1024) throw new Error(file.name + ' terlalu besar. Maksimal 8MB sebelum kompres.');
+        const originalUrl = await fileToDataUrl(file);
+        const img = await loadDataUrlImage(originalUrl);
+        let ratio = Math.min(1, opts.maxWidth / img.width, opts.maxHeight / img.height);
+        const width = Math.max(1, Math.round(img.width * ratio));
+        const height = Math.max(1, Math.round(img.height * ratio));
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', {alpha:false});
+        const type = canvas.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+        const qualities = [opts.quality,.66,.58,.5,.42];
+        for (let scale = 1; scale >= .55; scale -= .15) {
+          canvas.width = Math.max(1, Math.round(width * scale));
+          canvas.height = Math.max(1, Math.round(height * scale));
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          for (const quality of qualities) {
+            const out = canvas.toDataURL(type, quality);
+            if (dataUrlBytes(out) <= opts.maxBytes || scale <= .56) return out;
+          }
+        }
+        return originalUrl;
+      }
+      async function compressDataUrlImage(dataUrl, options) {
+        const opts = Object.assign({maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024}, options || {});
+        if (!String(dataUrl || '').startsWith('data:image/')) return dataUrl;
+        if (dataUrlBytes(dataUrl) <= opts.maxBytes) return dataUrl;
+        const img = await loadDataUrlImage(dataUrl);
+        let ratio = Math.min(1, opts.maxWidth / img.width, opts.maxHeight / img.height);
+        const width = Math.max(1, Math.round(img.width * ratio));
+        const height = Math.max(1, Math.round(img.height * ratio));
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d', {alpha:false});
+        const type = canvas.toDataURL('image/webp').startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+        const qualities = [opts.quality,.66,.58,.5,.42];
+        for (let scale = 1; scale >= .55; scale -= .15) {
+          canvas.width = Math.max(1, Math.round(width * scale));
+          canvas.height = Math.max(1, Math.round(height * scale));
+          ctx.clearRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          for (const quality of qualities) {
+            const out = canvas.toDataURL(type, quality);
+            if (dataUrlBytes(out) <= opts.maxBytes || scale <= .56) return out;
+          }
+        }
+        return dataUrl;
+      }
+      // ─── DATA ───
+      function getAdminWaNumber() {
+        return (localStorage.getItem('mkWaNumber') || '6281234567890').replace(/[^0-9]/g, '');
+      }
+      function getAdminEmail() {
+        return localStorage.getItem('mkAdminEmail') || 'argabudisaputra@gmail.com';
+      }
+      function getPaymentInfo() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('mkPaymentInfo') || 'null');
+          if (saved && saved.bank && saved.account && saved.name) return saved;
+        } catch(e) {}
+        return {bank:'BCA',account:'1234567890',name:'PT Titik Maju Digital'};
+      }
+      function makeWaUrl(message) {
+        return 'https://wa.me/' + getAdminWaNumber() + '?text=' + encodeURIComponent(message);
+      }
+      function makeMailUrl(subject, body) {
+        return 'mailto:' + getAdminEmail() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+      function contactAdmin() {
+        window.open(makeWaUrl('Halo admin .Maju, saya ingin berkonsultasi.'), '_blank');
+      }
+      function productImages(product) {
+        return Array.isArray(product.images) && product.images.length ? product.images : (product.image ? [product.image] : []);
+      }
+      function primaryProductImage(product) {
+        return productImages(product)[0] || 'assets/maju-operations.webp';
+      }
+      function openProductTest(id) {
+        const product = products.find(item => item.id === id);
+        const url = product && product.testUrl ? product.testUrl : makeWaUrl('Halo admin .Maju, saya ingin test aplikasi ' + (product ? product.name : '.Maju') + '.');
+        window.open(url, '_blank');
+      }
+      function getMarketplaceMinRating() {
+        const value = parseFloat(localStorage.getItem('mkMinRating'));
+        return Number.isFinite(value) ? value : 4;
+      }
+      const defaultProducts = [
+        {id:1,name:"Modul ERP Keuangan & Akuntansi Pro",price:2500000,originalPrice:3500000,rating:4.9,sold:234,image:"assets/maju-operations.webp?v=20260630",category:"erp",badge:"Terlaris",badgeColor:"#ff6b35",location:"Jakarta",freeShipping:!0},
+        {id:2,name:"Modul ERP Inventori & Gudang",price:1800000,originalPrice:2200000,rating:4.8,sold:189,image:"assets/maju-operations.webp?v=20260630",category:"erp",badge:"Diskon 18%",badgeColor:"#1a7a5e",location:"Surabaya",freeShipping:!0},
+        {id:3,name:"Modul ERP Produksi & Manufacturing",price:3200000,rating:4.7,sold:98,image:"assets/maju-operations.webp?v=20260630",category:"erp",location:"Bandung"},
+        {id:4,name:"ERP Bundle Lengkap - Semua Modul",price:7500000,originalPrice:11000000,rating:5,sold:67,image:"assets/maju-operations.webp?v=20260630",category:"erp",badge:"Hemat 32%",badgeColor:"#e53e3e",location:"Jakarta",freeShipping:!0},
+        {id:5,name:"Modul HRIS Penggajian Otomatis",price:1500000,originalPrice:2000000,rating:4.9,sold:312,image:"assets/maju-hris.webp?v=20260630",category:"hris",badge:"Terlaris",badgeColor:"#ff6b35",location:"Jakarta",freeShipping:!0},
+        {id:6,name:"Modul HRIS Absensi & Face Recognition",price:2200000,originalPrice:2800000,rating:4.8,sold:156,image:"assets/maju-hris.webp?v=20260630",category:"hris",badge:"Baru",badgeColor:"#2563a8",location:"Bandung"},
+        {id:7,name:"Modul HRIS Rekrutmen & Onboarding",price:1200000,rating:4.6,sold:88,image:"assets/maju-hris.webp?v=20260630",category:"hris",location:"Yogyakarta"},
+        {id:8,name:"POS Kasir Android + Printer Thermal",price:950000,originalPrice:1300000,rating:4.9,sold:445,image:"assets/maju-pos.webp?v=20260630",category:"pos",badge:"Flash Sale",badgeColor:"#e53e3e",location:"Surabaya",freeShipping:!0},
+        {id:9,name:"POS Restoran & Food Court",price:1400000,originalPrice:1800000,rating:4.8,sold:203,image:"assets/maju-pos.webp?v=20260630",category:"pos",badge:"Pilihan Editor",badgeColor:"#6b3fcc",location:"Bali",freeShipping:!0},
+        {id:10,name:"POS Multi-Cabang Enterprise",price:3800000,originalPrice:5000000,rating:4.7,sold:54,image:"assets/maju-pos.webp?v=20260630",category:"pos",location:"Jakarta"},
+        {id:11,name:"Template Dashboard Analitik Kustom",price:800000,originalPrice:1000000,rating:4.8,sold:178,image:"assets/maju-marketplace.webp?v=20260630",category:"custom",badge:"Populer",badgeColor:"#1a7a5e",location:"Jakarta",freeShipping:!0},
+        {id:12,name:"Template Aplikasi Logistik & Kurir",price:1600000,rating:4.7,sold:92,image:"assets/maju-marketplace.webp?v=20260630",category:"custom",location:"Surabaya"},
+        {id:13,name:"Pelatihan ERP Intensive 3 Hari",price:500000,originalPrice:750000,rating:4.9,sold:267,image:"assets/maju-operations.webp?v=20260630",category:"training",badge:"Online",badgeColor:"#2563a8",location:"Online",freeShipping:!0},
+        {id:14,name:"Pelatihan HRIS untuk HR Manager",price:350000,originalPrice:500000,rating:4.8,sold:189,image:"assets/maju-hris.webp?v=20260630",category:"training",location:"Online",freeShipping:!0},
+        {id:15,name:"Paket Support Premium 1 Tahun",price:1200000,originalPrice:2000000,rating:5,sold:143,image:"assets/maju-operations.webp?v=20260630",category:"support",badge:"Terlaris",badgeColor:"#ff6b35",location:"Jakarta",freeShipping:!0},
+        {id:16,name:"Add-on Integrasi WhatsApp Business",price:450000,originalPrice:600000,rating:4.7,sold:321,image:"assets/maju-marketplace.webp?v=20260630",category:"addon",badge:"Baru",badgeColor:"#2563a8",location:"Jakarta",freeShipping:!0}
+      ];
+      const defaultFlashIds = [1,5,8,13,15,16];
+      const defaultCategories = [
+        {code:'erp',label:'ERP',desc:'Enterprise Resource Planning dan operasional bisnis',icon:'',iconName:'chart'},
+        {code:'hris',label:'Marketplace',desc:'POS dan penjualan digital',icon:'',iconName:'users'},
+        {code:'pos',label:'Karakter.ku',desc:'POS, kasir, dan retail',icon:'',iconName:'card'},
+        {code:'custom',label:'Pajak.ku',desc:'Keuangan dan pajak',icon:'',iconName:'tool'},
+        {code:'training',label:'Training',desc:'Pelatihan dan konsultasi implementasi',icon:'',iconName:'cap'},
+        {code:'support',label:'Paket Support',desc:'Dukungan teknis premium',icon:'',iconName:'tool'},
+        {code:'addon',label:'Add-on',desc:'Integrasi dan fitur tambahan',icon:'',iconName:'zap'}
+      ];
+      let products = [];
+      let flashIds = [];
+      let marketCategories = [];
+      let editingCategoryCode = null;
+      function normalizeCatCode(value) {
+        return (value || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      }
+      function loadCategories() {
+        try {
+          const saved = JSON.parse(localStorage.getItem('jkCategories') || 'null');
+          marketCategories = Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(defaultCategories));
+        } catch (e) {
+          marketCategories = JSON.parse(JSON.stringify(defaultCategories));
+        }
+      }
+      function saveCategories() {
+        localStorage.setItem('jkCategories', JSON.stringify(marketCategories));
+      }
+      function applyProfessionalCategoryIcons() {
+        const iconMap = {erp:'chart',hris:'users',pos:'card',custom:'tool',training:'cap',support:'tool',addon:'zap'};
+        let changed = false;
+        marketCategories.forEach(cat => {
+          const fallbackIcon = iconMap[cat.code] || cat.iconName || 'package';
+          if (cat.code === 'erp' && (cat.icon || cat.iconName !== 'chart' || cat.label === 'Akun.ku')) {
+            cat.icon = '';
+            cat.iconName = 'chart';
+            cat.label = 'ERP';
+            cat.desc = cat.desc || 'Enterprise Resource Planning dan operasional bisnis';
+            changed = true;
+            return;
+          }
+          if (cat.icon || !cat.iconName) {
+            cat.icon = '';
+            cat.iconName = fallbackIcon;
+            changed = true;
+          }
+        });
+        if (changed) saveCategories();
+      }
+      function ensureTrainingCategory() {
+        let changed = false;
+        let training = marketCategories.find(c => c.code === 'training');
+        if (!training) {
+          training = {code:'training',label:'Training',desc:'Pelatihan dan konsultasi implementasi',icon:'',iconName:'cap'};
+          marketCategories.push(training);
+          changed = true;
+        }
+        if (!training.label || training.label === 'IQ.ku') {
+          training.label = 'Training';
+          changed = true;
+        }
+        if (!training.desc) {
+          training.desc = 'Pelatihan dan konsultasi implementasi';
+          changed = true;
+        }
+        if (changed) saveCategories();
+      }
+      function getCategoryMeta(code) {
+        return marketCategories.find(c => c.code === code) || {code:code,label:code,desc:'',icon:'',iconName:'package'};
+      }
+      function renderCategoryIcon(cat) {
+        return '<span class="cat-icon">' + majuIcon(cat.iconName || 'package') + '</span>';
+      }
+      function escapeHtml(value) {
+        return String(value || '').replace(/[&<>"']/g, function(ch) {
+          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+        });
+      }
+      function categoryIconOptions(selected) {
+        const options = [
+          ['package','Produk / Paket'],
+          ['chart','ERP / Analitik'],
+          ['users','Tim / HRIS'],
+          ['card','POS / Transaksi'],
+          ['tool','Layanan / Tools'],
+          ['cap','Training'],
+          ['zap','Add-on / Integrasi'],
+          ['file','Dokumen / Template'],
+          ['monitor','Aplikasi / Demo']
+        ];
+        return options.map(item => '<option value="' + item[0] + '" ' + ((selected || 'package') === item[0] ? 'selected' : '') + '>' + item[1] + '</option>').join('');
+      }
+      function renderMarketCategories() {
+        const grid = document.getElementById('categoryGrid');
+        if (!grid) return;
+        let html = `<div class="mk-cat-item ${currentCategory === 'all' ? 'active' : ''}" data-cat="all" onclick="openCatalogCategory('all')">
+          <span class="cat-icon">${majuIcon('package')}</span><span class="cat-label">Semua</span></div>`;
+        marketCategories.forEach(function(cat) {
+          const safeCode = escapeHtml(cat.code);
+          html += `<div class="mk-cat-item ${currentCategory === cat.code ? 'active' : ''}" data-cat="${safeCode}" id="cat-${safeCode}" onclick="openCatalogCategory('${safeCode}')">
+            ${renderCategoryIcon(cat)}
+            <span class="cat-label">${escapeHtml(cat.label)}</span>
+            <div class="mk-cat-admin-actions" onclick="event.stopPropagation()">
+              <button onclick="openCategoryEditor('${safeCode}')" title="Edit kategori">${majuIcon('edit')}</button>
+              <button class="danger" onclick="deleteCategory('${safeCode}')" title="Hapus kategori">${majuIcon('x')}</button>
+            </div>
+          </div>`;
+        });
+        if (mkAdmin) {
+          html += '<div class="mk-cat-item mk-cat-add" onclick="openCategoryEditor()"><span class="cat-icon">' + majuIcon('plus') + '</span><span class="cat-label">Tambah</span></div>';
+        }
+        grid.innerHTML = html;
+      }
+      function loadMarketData() {
+        const saved = localStorage.getItem('jkProducts');
+        if (saved) {
+          products = JSON.parse(saved).map(function(product){
+            product.image = majuFastImage(product.image);
+            product.images = productImages(product).map(majuFastImage);
+            product.image = product.images[0] || product.image;
+            return product;
+          });
+          flashIds = products.filter(p => defaultFlashIds.includes(p.id) || p.badge === 'Flash Sale').map(p => p.id);
+          if (flashIds.length === 0) flashIds = defaultFlashIds.filter(id => products.some(p => p.id === id));
+        } else {
+          products = JSON.parse(JSON.stringify(defaultProducts));
+          flashIds = [...defaultFlashIds];
+        }
+      }
+      async function optimizeStoredMedia() {
+        let productsChanged = false;
+        let categoriesChanged = false;
+        for (const product of products) {
+          const optimized = [];
+          for (const src of productImages(product).map(majuFastImage)) {
+            optimized.push(await compressDataUrlImage(src, {maxWidth:900,maxHeight:680,quality:.74,maxBytes:420*1024}));
+          }
+          if (JSON.stringify(optimized) !== JSON.stringify(productImages(product))) {
+            product.images = optimized;
+            product.image = optimized[0] || product.image;
+            productsChanged = true;
+          }
+        }
+        for (const cat of marketCategories) {
+          const fastIcon = majuFastImage(cat.icon);
+          const optimizedIcon = await compressDataUrlImage(fastIcon, {maxWidth:220,maxHeight:220,quality:.78,maxBytes:80*1024});
+          if ((cat.icon || '') !== (optimizedIcon || '')) {
+            cat.icon = optimizedIcon || '';
+            categoriesChanged = true;
+          }
+        }
+        if (productsChanged) localStorage.setItem('jkProducts', JSON.stringify(products));
+        if (categoriesChanged) saveCategories();
+        if (productsChanged || categoriesChanged) console.info('Media Marketplace dioptimasi untuk kunjungan berikutnya.');
+      }
+      loadCategories();
+      applyProfessionalCategoryIcons();
+      ensureTrainingCategory();
+      loadMarketData();
+
+      // ─── STATE ───
+      let currentCategory = 'all';
+
+      // ─── HELPERS ───
+      function formatIDR(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+      function calcDisc(orig, cur) { return Math.round((orig-cur)/orig*100); }
+
+      function renderProduct(p, isFlash) {
+        const disc = p.originalPrice ? calcDisc(p.originalPrice, p.price) : 0;
+        return '<div class="mk-product">' +
+          '<div class="img-wrap">' +
+            '<img src="' + primaryProductImage(p) + '" alt="' + p.name + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;assets/maju-operations.webp&quot;" />' +
+            (p.badge ? '<span class="badge" style="background:' + p.badgeColor + '">' + p.badge + '</span>' : '') +
+            (disc > 0 ? '<span class="discount-badge">-' + disc + '%</span>' : '') +
+          '</div>' +
+          '<div class="info">' +
+            '<div class="name">' + p.name + '</div>' +
+            '<div class="price-row">' +
+              '<span class="price">' + formatIDR(p.price) + '</span>' +
+              (p.originalPrice ? '<span class="original">' + formatIDR(p.originalPrice) + '</span>' : '') +
+            '</div>' +
+            '<div class="meta">' +
+              '<span class="stars">' + majuIcon('star') + ' ' + p.rating.toFixed(1) + '</span>' +
+              '<span>|</span>' +
+              '<span>Terjual ' + p.sold.toLocaleString('id-ID') + '</span>' +
+            '</div>' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;">' +
+              '<span class="location">' + majuIcon('pin') + ' ' + p.location + '</span>' +
+              (p.freeShipping ? '<span class="free-ship">Gratis Ongkir</span>' : '') +
+            '</div>' +
+            '<div class="product-actions">' +
+              '<button class="btn-add" onclick="event.stopPropagation();addToCart(' + p.id + ')">' + majuIcon('cart') + ' Keranjang</button>' +
+              '<button class="btn-test" onclick="event.stopPropagation();openProductTest(' + p.id + ')">' + majuIcon('monitor') + ' Test Aplikasi</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderProducts(list) {
+        const grid = document.getElementById('productGrid');
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="mk-empty"><div class="empty-icon">' + majuIcon('package') + '</div><p>Produk tidak ditemukan</p><p>Coba ubah filter atau kata kunci pencarian</p></div>';
+        } else {
+          grid.innerHTML = list.map(p => renderProduct(p)).join('');
+        }
+        document.getElementById('resultCount').textContent = list.length;
+      }
+
+      function getFiltered() {
+        const search = document.getElementById('searchInput').value.toLowerCase().trim();
+        const priceMin = parseInt(document.getElementById('priceMin').value) || 0;
+        const priceMax = parseInt(document.getElementById('priceMax').value) || Infinity;
+        const freeShip = document.getElementById('freeShipping').checked;
+        const sort = document.getElementById('sortSelect').value;
+
+        let list = products.filter(p => (parseFloat(p.rating) || 0) >= getMarketplaceMinRating());
+        if (currentCategory !== 'all') list = list.filter(p => p.category === currentCategory);
+        if (search) list = list.filter(p => p.name.toLowerCase().includes(search));
+        if (priceMin > 0) list = list.filter(p => p.price >= priceMin);
+        if (isFinite(priceMax)) list = list.filter(p => p.price <= priceMax);
+        if (freeShip) list = list.filter(p => p.freeShipping);
+
+        switch (sort) {
+          case 'price_asc': list.sort((a,b) => a.price - b.price); break;
+          case 'price_desc': list.sort((a,b) => b.price - a.price); break;
+          case 'rating': list.sort((a,b) => b.rating - a.rating); break;
+          case 'sold': list.sort((a,b) => b.sold - a.sold); break;
+        }
+        return list;
+      }
+
+      function filterProducts() {
+        renderProducts(getFiltered());
+      }
+
+      function openCatalogCategory(cat) {
+        try { sessionStorage.setItem('jkNav','1'); } catch(e) {}
+        if (!cat || cat === 'all') {
+          window.location.href = 'katalog.html?jkNav=1';
+          return;
+        }
+        const encoded = encodeURIComponent(cat);
+        window.location.href = 'katalog.html?jkNav=1&category=' + encoded + '#sec-' + encoded;
+      }
+
+      function setCategory(cat) {
+        currentCategory = cat;
+        document.querySelectorAll('.mk-cat-item').forEach(el => {
+          el.classList.toggle('active', el.dataset.cat === cat);
+        });
+        const title = document.getElementById('productSectionTitle');
+        if (cat === 'all') title.textContent = 'Semua Produk';
+        else {
+          const meta = getCategoryMeta(cat);
+          title.textContent = meta ? 'Kategori: ' + meta.label : 'Produk';
+        }
+        filterProducts();
+      }
+
+      // ─── FLASH SALE ───
+      function renderFlash() {
+        const container = document.getElementById('flashProducts');
+        const flashProds = products.filter(p => flashIds.includes(p.id) && (parseFloat(p.rating) || 0) >= getMarketplaceMinRating());
+        container.innerHTML = flashProds.map(p =>
+          '<div style="min-width:180px;max-width:180px;">' + renderProduct(p, true) + '</div>'
+        ).join('');
+      }
+
+      // ─── TIMER ───
+      function startTimer(seconds) {
+        function tick() {
+          if (seconds <= 0) seconds = 7200;
+          const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+          const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+          const s = String(seconds % 60).padStart(2, '0');
+          document.getElementById('hours').textContent = h;
+          document.getElementById('minutes').textContent = m;
+          document.getElementById('seconds').textContent = s;
+          seconds--;
+        }
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      // ─── TOAST ───
+      function showToast(msg) {
+        const existing = document.querySelector('.mk-toast');
+        if (existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.className = 'mk-toast';
+        toast.textContent = msg;
+        Object.assign(toast.style, {
+          position:'fixed', bottom:'80px', left:'50%', transform:'translateX(-50%)',
+          background:'#0d2b2b', color:'#fff', padding:'12px 24px', borderRadius:'12px',
+          fontSize:'13px', fontWeight:'500', zIndex:'9999',
+          boxShadow:'0 4px 20px rgba(0,0,0,0.2)',
+          opacity:'0', transition:'opacity 0.3s'
+        });
+        document.body.appendChild(toast);
+        requestAnimationFrame(() => toast.style.opacity = '1');
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 2500);
+      }
+
+      // ─── CHAT ───
+      let adminOnline = false;
+      let chatInitiated = false;
+
+      const faqData = [
+        {q:"Apa itu Jualan.Kita?",a:"Jualan.Kita adalah platform marketplace digital dari .Maju yang menyediakan berbagai solusi bisnis seperti ERP, HRIS, POS, template kustom, pelatihan, dan paket support untuk membantu digitalisasi bisnis Anda. Semua produk telah teruji dan siap digunakan oleh UMKM hingga perusahaan skala besar."},
+        {q:"Bagaimana cara membeli produk?",a:"Cukup cari produk yang Anda butuhkan melalui kolom pencarian atau jelajahi kategori yang tersedia. Klik tombol \"Tambah ke Keranjang\" pada produk yang diinginkan. Saat ini fitur checkout masih dalam tahap pengembangan dan akan segera hadir. Pantau terus informasi terbaru dari kami."},
+        {q:"Apakah ada garansi untuk produk?",a:"Setiap produk software dari Jualan.Kita dilengkapi garansi 30 hari untuk bug fixing dan dukungan teknis dasar. Untuk Paket Support Premium, Anda mendapatkan garansi hingga 1 tahun penuh termasuk prioritas response, maintenance rutin, dan konsultasi unlimited."},
+        {q:"Bagaimana metode pembayarannya?",a:"Kami menerima berbagai metode pembayaran: transfer bank (BCA, Mandiri, BRI, BNI), e-wallet (GoPay, OVO, Dana, LinkAja), dan kartu kredit (Visa, Mastercard). Pembayaran dilakukan setelah invoice dikirimkan ke email Anda. Untuk nominal besar tersedia cicilan 0% hingga 12 bulan."},
+        {q:"Berapa lama proses implementasi?",a:"Untuk modul standar, implementasi memakan waktu 3-7 hari kerja termasuk instalasi, konfigurasi awal, dan pelatihan dasar. Untuk implementasi kustom sesuai kebutuhan spesifik bisnis Anda, estimasi pengerjaan 2-4 minggu tergantung kompleksitas dan jumlah modul."},
+        {q:"Apakah data saya aman?",a:"Keamanan data adalah prioritas utama kami. Seluruh data disimpan dengan enkripsi AES-256, backup otomatis setiap 6 jam ke 3 server berbeda, server tersertifikasi ISO 27001, dan dilengkapi disaster recovery plan. Data Anda 100% milik Anda dan tidak akan dibagikan ke pihak ketiga."},
+        {q:"Bagaimana cara menghubungi support?",a:"Anda bisa menghubungi tim support kami melalui beberapa saluran: (1) Chat langsung di website ini saat admin sedang online, (2) Email ke support@jualan.kita, (3) WhatsApp Business ke 0812-3456-7890. Jam operasional: Senin-Jumat 08:00-17:00 WIB, Sabtu 08:00-14:00 WIB."},
+        {q:"Apakah bisa trial sebelum membeli?",a:"Tentu! Kami menawarkan free trial 7 hari penuh untuk semua modul tanpa biaya apapun. Anda bisa merasakan langsung fitur-fitur lengkapnya. Cukup hubungi admin melalui chat atau WhatsApp untuk mengaktifkan trial. Tidak perlu komitmen dan tidak ada kewajiban membeli."},
+        {q:"Bagaimana jika saya butuh fitur kustom?",a:"Kami menyediakan layanan pengembangan kustom (custom development) yang dapat disesuaikan dengan kebutuhan spesifik bisnis Anda. Tim teknis kami akan mendiskusikan kebutuhan, membuat blueprint, memberikan estimasi biaya dan waktu pengerjaan. Hubungi kami untuk konsultasi gratis!"},
+        {q:"Apakah produk bisa di-upgrade?",a:"Semua produk bisa di-upgrade ke versi yang lebih tinggi kapanpun Anda butuhkan. Cukup bayar selisih harga yang proporsional tanpa biaya tambahan. Proses upgrade memakan waktu 1-2 hari kerja dan data Anda akan tetap aman selama proses migrasi."},
+        {q:"Apakah tersedia pelatihan?",a:"Kami menyediakan pelatihan online (via Zoom/Google Meet) dan offline (on-site) untuk setiap modul. Pelatihan dasar selama 2 jam GRATIS untuk pembelian pertama. Untuk pelatihan lanjutan dan sertifikasi, tersedia paket training dengan biaya terjangkau mulai Rp 350.000."},
+        {q:"Bagaimana kebijakan refund?",a:"Refund dapat diajukan dalam 14 hari setelah pembelian jika produk mengalami bug kritis yang tidak dapat diperbaiki dalam waktu 7 hari kerja. Proses refund akan diproses dalam 3x24 jam setelah disetujui. Syarat dan ketentuan lengkap berlaku. Silakan hubungi support untuk informasi lebih detail."}
+      ];
+
+      function renderFAQ() {
+        const container = document.getElementById('chatContent');
+        let html = '<div class="mk-faq-view">';
+        html += '<h3 style="font-size:15px;font-weight:700;color:#0d2b2b;margin-bottom:12px;">' + majuIcon('book') + ' Pertanyaan yang Sering Diajukan</h3>';
+        faqData.forEach((item, i) => {
+          html += '<div class="mk-faq-item">' +
+            '<div class="mk-faq-q" onclick="toggleFaq(this)">' +
+              '<span style="flex:1;">' + item.q + '</span>' +
+              '<span class="arrow">' + majuIcon('chevron') + '</span>' +
+            '</div>' +
+            '<div class="mk-faq-a">' + item.a + '</div>' +
+          '</div>';
+        });
+        html += '<div style="margin-top:16px;padding:14px;background:#f0f8f5;border-radius:12px;text-align:center;font-size:13px;color:#4a7a74;">' +
+          majuIcon('lock') + ' <strong>Admin sedang offline</strong><br>' +
+          '<span style="font-size:12px;">Silakan login sebagai admin untuk mengaktifkan chat langsung, atau hubungi kami melalui WhatsApp/Email.</span>' +
+          '</div>';
+        html += '</div>';
+        container.innerHTML = html;
+      }
+
+      function renderChat() {
+        const container = document.getElementById('chatContent');
+        container.innerHTML = '';
+        const msgs = JSON.parse(localStorage.getItem('mkChatMsgs') || '[]');
+        msgs.forEach(m => appendMsg(m.text, m.isAdmin, false));
+        if (msgs.length === 0) {
+          appendMsg('Halo! Ada yang bisa kami bantu? Silakan tanyakan kebutuhan bisnis Anda.', true, false);
+        }
+      }
+
+      function appendMsg(text, isAdmin, save) {
+        const now = new Date();
+        const time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+        const div = document.createElement('div');
+        div.className = 'mk-chat-msg ' + (isAdmin ? 'admin' : 'user');
+        div.innerHTML = text + '<span class="time">' + time + '</span>';
+        document.getElementById('chatContent').appendChild(div);
+        const body = document.getElementById('chatBody');
+        body.scrollTop = body.scrollHeight;
+        if (save) {
+          const msgs = JSON.parse(localStorage.getItem('mkChatMsgs') || '[]');
+          msgs.push({text, isAdmin, time});
+          localStorage.setItem('mkChatMsgs', JSON.stringify(msgs));
+        }
+      }
+
+      function sendMsg() {
+        if (!adminOnline) return showToast('Admin sedang offline. Silakan hubungi melalui WhatsApp/Email.');
+        const input = document.getElementById('chatMsgInput');
+        const text = input.value.trim();
+        if (!text) return;
+        appendMsg(text, false, true);
+        input.value = '';
+        setTimeout(() => {
+          appendMsg('Terima kasih sudah menghubungi kami. Tim kami akan segera merespon pesan Anda.', true, true);
+        }, 1000);
+      }
+
+      function toggleFaq(el) {
+        el.classList.toggle('open');
+        const answer = el.nextElementSibling;
+        answer.classList.toggle('open');
+      }
+
+      function setAdminStatus(online) {
+        adminOnline = online;
+        const dot = document.getElementById('statusDot');
+        const text = document.getElementById('statusText');
+        const input = document.getElementById('chatInputArea');
+        const notif = document.getElementById('chatNotif');
+        if (online) {
+          dot.className = 'dot online';
+          text.textContent = 'Admin sedang online';
+          if (input) input.style.display = 'flex';
+          notif.style.display = 'block';
+          renderChat();
+        } else {
+          dot.className = 'dot offline';
+          text.textContent = 'Admin sedang offline';
+          if (input) input.style.display = 'none';
+          notif.style.display = 'none';
+          renderFAQ();
+        }
+      }
+
+      function toggleChat() {
+        const panel = document.getElementById('chatPanel');
+        const overlay = document.getElementById('chatOverlay');
+        const isOpen = panel.classList.contains('open');
+        if (isOpen) {
+          closeChat();
+        } else {
+          panel.classList.add('open');
+          overlay.classList.add('open');
+          if (!chatInitiated) {
+            chatInitiated = true;
+            setAdminStatus(adminOnline);
+          }
+          document.getElementById('chatNotif').style.display = 'none';
+        }
+      }
+
+      function closeChat() {
+        document.getElementById('chatPanel').classList.remove('open');
+        document.getElementById('chatOverlay').classList.remove('open');
+      }
+
+      // Admin login from URL hash (for demo: #admin)
+      if (window.location.hash === '#admin') {
+        adminOnline = true;
+        if (document.getElementById('chatPanel').classList.contains('open')) {
+          setAdminStatus(true);
+        }
+      }
+
+      // ─── ADMIN ───
+      let mkAdmin = false;
+
+      function enableMkAdmin() {
+        mkAdmin = true;
+        document.body.classList.add('mk-admin');
+        const oldBar = document.getElementById('mkAdminBar');
+        if (oldBar) oldBar.remove();
+        const bar = document.createElement('div');
+        bar.id = 'mkAdminBar';
+        bar.className = 'mk-admin-toolbar';
+        bar.innerHTML = '<span class="badge">Superadmin</span> Mode Admin Marketplace <span style="opacity:0.6;margin:0 8px">|</span> ' +
+          '<button class="btn-link" onclick="openCategoryManager()">' + majuIcon('package') + ' Kelola Kategori</button>' +
+          '<button class="btn-link" onclick="openMarketplaceSettings()">' + majuIcon('star') + ' Pengaturan</button>' +
+          '<button class="btn-link" onclick="setWaNumber()">' + majuIcon('monitor') + ' WA</button>' +
+          '<button class="btn-link" onclick="setCheckoutSettings()">' + majuIcon('card') + ' Rekening</button>' +
+          '<button class="btn-logout-mk" onclick="disableMkAdmin()">' + majuIcon('logout') + ' Logout</button>';
+        document.body.prepend(bar);
+        renderMarketCategories();
+      }
+
+      function setWaNumber() {
+        var current = localStorage.getItem('mkWaNumber') || '6281234567890';
+        var num = prompt('Masukkan nomor WhatsApp admin (termasuk kode negara, tanpa +):', current);
+        if (num !== null) {
+          var clean = num.replace(/[^0-9]/g, '');
+          if (clean.length > 5) {
+            localStorage.setItem('mkWaNumber', clean);
+            var wa = document.getElementById('mkWaFloat');
+            if (wa) wa.href = 'https://wa.me/' + clean;
+            renderMarketCategories();
+            showToast('Nomor WhatsApp diperbarui!');
+          } else {
+            alert('Nomor tidak valid!');
+          }
+        }
+      }
+
+      function setCheckoutSettings() {
+        const pay = getPaymentInfo();
+        const bank = prompt('Jenis bank untuk checkout:', pay.bank);
+        if (bank === null) return;
+        const account = prompt('Nomor rekening:', pay.account);
+        if (account === null) return;
+        const name = prompt('Atas nama rekening:', pay.name);
+        if (name === null) return;
+        const email = prompt('Email admin untuk notifikasi checkout:', getAdminEmail());
+        if (email === null) return;
+        localStorage.setItem('mkPaymentInfo', JSON.stringify({
+          bank: bank.trim() || pay.bank,
+          account: account.trim() || pay.account,
+          name: name.trim() || pay.name
+        }));
+        localStorage.setItem('mkAdminEmail', email.trim() || getAdminEmail());
+        showToast('Rekening dan email admin diperbarui!');
+      }
+
+      function disableMkAdmin() {
+        mkAdmin = false;
+        document.body.classList.remove('mk-admin');
+        const bar = document.getElementById('mkAdminBar');
+        if (bar) bar.remove();
+        renderMarketCategories();
+      }
+
+      function closeCategoryPopup() {
+        const popup = document.getElementById('mkCategoryPopup');
+        if (popup) popup.remove();
+        editingCategoryCode = null;
+      }
+
+      function openCategoryManager() {
+        const rows = marketCategories.map(function(cat) {
+          const safeCode = escapeHtml(cat.code);
+          return `<div class="mk-category-row">
+            <span class="cat-icon">${majuIcon(cat.iconName || 'package')}</span>
+            <div class="info"><div class="name">${escapeHtml(cat.label)}</div><div class="code">${safeCode}</div></div>
+            <div class="actions"><button onclick="openCategoryEditor('${safeCode}')">Edit</button><button class="danger" onclick="deleteCategory('${safeCode}')">Hapus</button></div>
+          </div>`;
+        }).join('');
+        openCategoryPopup('<h2>' + majuIcon('package') + ' Kelola Kategori</h2><div class="sub">Tambah, edit, hapus, dan atur kode kategori Marketplace. Ikon memakai set profesional bawaan.</div><div class="mk-category-list">' + rows + '</div><div class="mk-user-actions"><button class="btn-daftar" onclick="openCategoryEditor()">' + majuIcon('plus') + ' Tambah Kategori</button><button class="btn-tutup" onclick="closeCategoryPopup()">Tutup</button></div>');
+      }
+
+      function openCategoryPopup(content) {
+        closeCategoryPopup();
+        const overlay = document.createElement('div');
+        overlay.id = 'mkCategoryPopup';
+        overlay.className = 'mk-user-overlay open';
+        overlay.onclick = function(event) { if (event.target === overlay) closeCategoryPopup(); };
+        overlay.innerHTML = '<div class="mk-user-modal">' + content + '</div>';
+        document.body.appendChild(overlay);
+      }
+
+      function openCategoryEditor(code) {
+        const cat = code ? getCategoryMeta(code) : {code:'',label:'',desc:'',icon:'',iconName:'package'};
+        editingCategoryCode = code || null;
+        openCategoryPopup(
+          '<h2>' + majuIcon(code ? 'edit' : 'plus') + ' ' + (code ? 'Edit Kategori' : 'Tambah Kategori') + '</h2>' +
+          '<div class="sub">Kode kategori dipakai untuk filter dan pengelompokan produk. Gunakan huruf, angka, atau tanda hubung.</div>' +
+          '<form onsubmit="saveCategory(event)" style="display:contents">' +
+            '<div class="field"><label>Nama Kategori</label><input name="label" required value="' + escapeHtml(cat.label) + '" placeholder="Contoh: Pajak.ku"></div>' +
+            '<div class="field"><label>Kode Kategori</label><input name="code" required value="' + escapeHtml(cat.code) + '" placeholder="contoh: pajak-ku"></div>' +
+            '<div class="field"><label>Deskripsi</label><input name="desc" value="' + escapeHtml(cat.desc || '') + '" placeholder="Deskripsi singkat kategori"></div>' +
+            '<div class="field"><label>Ikon Kategori</label><select name="iconName">' + categoryIconOptions(cat.iconName || 'package') + '</select></div>' +
+            '<div class="mk-user-actions"><button class="btn-daftar" type="submit">Simpan</button><button class="btn-tutup" type="button" onclick="openCategoryManager()">Batal</button></div>' +
+          '</form>'
+        );
+      }
+
+      function saveCategory(event) {
+        event.preventDefault();
+        const fd = new FormData(event.target);
+        const oldCode = editingCategoryCode;
+        const code = normalizeCatCode(fd.get('code'));
+        if (!code) return alert('Kode kategori wajib diisi.');
+        if (marketCategories.some(c => c.code === code && c.code !== oldCode)) return alert('Kode kategori sudah dipakai.');
+        const next = {
+          code: code,
+          label: fd.get('label') || code,
+          desc: fd.get('desc') || '',
+          icon: '',
+          iconName: fd.get('iconName') || 'package'
+        };
+        const idx = marketCategories.findIndex(c => c.code === (oldCode || code));
+        if (idx >= 0) marketCategories[idx] = next;
+        else marketCategories.push(next);
+        if (oldCode && oldCode !== code) {
+          products.forEach(product => { if (product.category === oldCode) product.category = code; });
+          localStorage.setItem('jkProducts', JSON.stringify(products));
+          if (currentCategory === oldCode) currentCategory = code;
+        }
+        saveCategories();
+        renderMarketCategories();
+        filterProducts();
+        openCategoryManager();
+        showToast('Kategori berhasil disimpan!');
+      }
+
+      function deleteCategory(code) {
+        const cat = getCategoryMeta(code);
+        const count = products.filter(p => p.category === code).length;
+        if (!confirm('Hapus kategori ' + cat.label + '? ' + (count ? count + ' produk di kategori ini tidak dihapus, tetapi tidak tampil sampai dipindah kategori.' : ''))) return;
+        marketCategories = marketCategories.filter(c => c.code !== code);
+        saveCategories();
+        if (currentCategory === code) currentCategory = 'all';
+        renderMarketCategories();
+        filterProducts();
+        openCategoryManager();
+        showToast('Kategori berhasil dihapus.');
+      }
+
+      function openMarketplaceSettings() {
+        openCategoryPopup(
+          '<h2>' + majuIcon('star') + ' Pengaturan Marketplace</h2>' +
+          '<div class="sub">Produk Marketplace diambil dari Katalog dan hanya tampil jika rating memenuhi batas ini.</div>' +
+          '<form onsubmit="saveMarketplaceSettings(event)" style="display:contents">' +
+            '<div class="field"><label>Rating minimum produk</label><input name="minRating" type="number" min="0" max="5" step="0.1" required value="' + getMarketplaceMinRating() + '"></div>' +
+            '<div class="mk-user-actions"><button class="btn-daftar" type="submit">Simpan</button><button class="btn-tutup" type="button" onclick="closeCategoryPopup()">Tutup</button></div>' +
+          '</form>'
+        );
+      }
+
+      function saveMarketplaceSettings(event) {
+        event.preventDefault();
+        const raw = parseFloat(new FormData(event.target).get('minRating'));
+        const value = Math.max(0, Math.min(5, Number.isFinite(raw) ? raw : 4));
+        localStorage.setItem('mkMinRating', value.toString());
+        renderFlash();
+        filterProducts();
+        closeCategoryPopup();
+        showToast('Pengaturan Marketplace disimpan.');
+      }
+
+      // Double click brand header
+      document.querySelector('.mk-brand')?.addEventListener('dblclick', function() {
+        if (mkAdmin) { disableMkAdmin(); return; }
+        mkShowLogin();
+      });
+
+      function mkShowLogin() {
+        document.getElementById('mkLoginOverlay').classList.add('open');
+        setTimeout(() => {
+          const inp = document.getElementById('mkAdminPwd');
+          if (inp) inp.focus();
+        }, 100);
+      }
+
+      function mkCloseLogin() {
+        document.getElementById('mkLoginOverlay').classList.remove('open');
+        document.getElementById('mkAdminPwd').value = '';
+        document.getElementById('mkLoginError').textContent = '';
+      }
+
+      function mkLogin() {
+        const pwd = document.getElementById('mkAdminPwd').value;
+        const inp = document.getElementById('mkAdminPwd');
+        if (pwd === '171289') {
+          mkCloseLogin();
+          enableMkAdmin();
+        } else {
+          document.getElementById('mkLoginError').innerHTML = majuIcon('alert') + ' Password yang Anda masukkan salah!';
+          inp.classList.add('error');
+          inp.value = '';
+          inp.focus();
+          setTimeout(() => inp.classList.remove('error'), 500);
+        }
+      }
+
+      // Via URL hash
+      if (window.location.hash === '#admin') enableMkAdmin();
+
+
+      // ─── USER STATE ───
+      let currentUser = null;
+
+      function getCurrentUser() {
+        const data = sessionStorage.getItem('jkUser');
+        if (data) {
+          try { currentUser = JSON.parse(data); } catch(e) { currentUser = null; }
+        } else {
+          currentUser = null;
+        }
+        return currentUser;
+      }
+
+      function setCurrentUser(user) {
+        currentUser = user;
+        if (user) {
+          sessionStorage.setItem('jkUser', JSON.stringify(user));
+        } else {
+          sessionStorage.removeItem('jkUser');
+        }
+      }
+
+      getCurrentUser();
+
+      // ─── STATUS LIGHT ───
+      function updateStatusLight() {
+        const light = document.getElementById('statusLight');
+        if (!light) return;
+        getCurrentUser();
+        if (mkAdmin) {
+          light.style.background = '#68d391';
+          light.title = 'Superadmin online';
+        } else if (currentUser) {
+          light.style.background = '#68d391';
+          light.title = currentUser.depan + ' ' + currentUser.belakang;
+        } else if (!navigator.onLine) {
+          light.style.background = '#fc8181';
+          light.title = 'Tidak ada koneksi internet';
+        } else {
+          light.style.background = '#a0aec0';
+          light.title = 'Offline';
+        }
+      }
+
+      window.addEventListener('online', updateStatusLight);
+      window.addEventListener('offline', updateStatusLight);
+      setInterval(updateStatusLight, 3000);
+      updateStatusLight();
+
+      // Patch enableMkAdmin/disableMkAdmin to also update light
+      const _origEnable = enableMkAdmin;
+      enableMkAdmin = function() { _origEnable(); updateStatusLight(); };
+      const _origDisable = disableMkAdmin;
+      disableMkAdmin = function() { _origDisable(); updateStatusLight(); };
+
+      // ─── USER REGISTRATION ───
+      function showUserMenu() {
+        document.getElementById('mkUserOverlay').classList.add('open');
+        getCurrentUser();
+        const modal = document.getElementById('mkUserModalContent');
+        const form = document.getElementById('regForm');
+        const success = modal.querySelector('.success-msg');
+        if (success) success.remove();
+
+        if (currentUser) {
+          // Logged in - show account menu
+          const initials = (currentUser.depan.charAt(0) + currentUser.belakang.charAt(0)).toUpperCase();
+          modal.querySelector('h2').innerHTML = '<img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Akun Saya';
+          modal.querySelector('.sub').textContent = 'Selamat datang, ' + currentUser.depan + '!';
+          form.style.display = 'none';
+          let menuHtml = '<div class="mk-user-info-card"><div class="avatar">' + initials + '</div><div class="info"><div class="name">' + currentUser.depan + ' ' + currentUser.belakang + '</div><div class="email">' + currentUser.email + '</div></div></div>';
+          menuHtml += '<div class="mk-user-menu-actions">';
+          menuHtml += '<button class="btn-masuk" onclick="showMyOrders();mkCloseUser()">' + majuIcon('package') + ' Pesanan Saya</button>';
+          menuHtml += '<button class="btn-daftar-aja" onclick="showAccessMenu()">' + majuIcon('lock') + ' Manajemen Akses</button>';
+          if (mkAdmin || (currentUser && currentUser.isSuperAdmin)) menuHtml += '<button class="btn-masuk" onclick="closeUserPanelFromAccess();openUserPanel()" style="background:#1a7a5e;color:#fff">' + majuIcon('users') + ' Atur User</button>';
+          menuHtml += '<button class="btn-keluar" onclick="logoutUser()">' + majuIcon('logout') + ' Keluar</button></div>';
+          const existing = modal.querySelector('.mk-user-menu-actions');
+          if (existing) existing.remove();
+          const existingCard = modal.querySelector('.mk-user-info-card');
+          if (existingCard) existingCard.remove();
+          form.insertAdjacentHTML('afterend', menuHtml);
+        } else {
+          // Not logged in - show menu with Daftar / Masuk
+          modal.querySelector('h2').innerHTML = '<img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Pengguna';
+          modal.querySelector('.sub').textContent = 'Daftar atau masuk untuk berbelanja';
+          form.style.display = 'none';
+          let menuHtml = '<div class="mk-user-menu-actions">';
+          menuHtml += '<button class="btn-masuk" onclick="showLoginForm()">' + majuIcon('key') + ' Masuk</button>';
+          menuHtml += '<button class="btn-daftar-aja" onclick="showRegForm()">' + majuIcon('user') + ' Daftar Akun Baru</button></div>';
+          const existing = modal.querySelector('.mk-user-menu-actions');
+          if (existing) existing.remove();
+          const existingCard = modal.querySelector('.mk-user-info-card');
+          if (existingCard) existingCard.remove();
+          form.insertAdjacentHTML('afterend', menuHtml);
+        }
+      }
+
+      function showRegForm() {
+        const modal = document.getElementById('mkUserModalContent');
+        modal.querySelector('h2').innerHTML = '<img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Daftar Akun Baru';
+        modal.querySelector('.sub').textContent = 'Buat akun untuk mulai berbelanja di Jualan.Kita';
+        const form = document.getElementById('regForm');
+        form.style.display = '';
+        form.querySelector('.btn-daftar').innerHTML = majuIcon('user') + ' Daftar';
+        form.onsubmit = daftarUser;
+        const menu = modal.querySelector('.mk-user-menu-actions');
+        if (menu) menu.remove();
+        const card = modal.querySelector('.mk-user-info-card');
+        if (card) card.remove();
+      }
+
+      function showLoginForm() {
+        const modal = document.getElementById('mkUserModalContent');
+        modal.querySelector('h2').innerHTML = '<img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Masuk';
+        modal.querySelector('.sub').textContent = 'Masukkan email dan kata sandi Anda';
+        const form = document.getElementById('regForm');
+        form.style.display = 'none';
+        let menuHtml = '<div class="mk-user-login-form">' +
+          '<div class="field"><label>Alamat Email</label><input type="email" id="loginEmail" placeholder="email@contoh.com" onkeydown="if(event.key===\'Enter\')loginUser()"></div>' +
+          '<div class="field"><label>Kata Sandi</label><input type="password" id="loginSandi" placeholder="Kata sandi" onkeydown="if(event.key===\'Enter\')loginUser()"></div>' +
+          '<div class="mk-user-menu-actions">' +
+          '<button class="btn-masuk" onclick="loginUser()">' + majuIcon('key') + ' Masuk</button>' +
+          '<button class="btn-daftar-aja" onclick="showRegForm()">' + majuIcon('user') + ' Daftar Akun Baru</button></div></div>';
+        const existing = modal.querySelector('.mk-user-login-form');
+        if (existing) existing.remove();
+        const oldMenu = modal.querySelector('.mk-user-menu-actions');
+        if (oldMenu) oldMenu.remove();
+        const card = modal.querySelector('.mk-user-info-card');
+        if (card) card.remove();
+        const success = modal.querySelector('.success-msg');
+        if (success) success.remove();
+        form.insertAdjacentHTML('afterend', menuHtml);
+        setTimeout(() => {
+          const inp = document.getElementById('loginEmail');
+          if (inp) inp.focus();
+        }, 100);
+      }
+
+      function loginUser() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const sandi = document.getElementById('loginSandi').value;
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        const found = users.find(u => u.email === email && u.sandi === sandi);
+        if (!found) {
+          showToast('Email atau kata sandi salah!');
+          return;
+        }
+        if (found.status !== 'approved') {
+          showToast('Akun Anda belum disetujui oleh admin.');
+          return;
+        }
+        setCurrentUser(found);
+        if (found.isSuperAdmin && !mkAdmin) {
+          enableMkAdmin();
+          showToast('Selamat datang, Superadmin!');
+        } else {
+          showToast('Selamat datang, ' + found.depan + '!');
+        }
+        mkCloseUser();
+        updateCartBadge();
+        updateUserStatus();
+      }
+
+      function logoutUser() {
+        setCurrentUser(null);
+        showToast('Anda telah keluar.');
+        mkCloseUser();
+        updateCartBadge();
+        updateUserStatus();
+      }
+
+      function updateUserStatus() {
+        getCurrentUser();
+        const light = document.getElementById('statusLight');
+        if (!light) return;
+        if (currentUser) {
+          light.style.background = '#68d391';
+          light.title = currentUser.depan + ' ' + currentUser.belakang;
+        } else {
+          light.style.background = '#a0aec0';
+          light.title = 'Belum masuk';
+        }
+      }
+
+      function mkCloseUser() {
+        document.getElementById('mkUserOverlay').classList.remove('open');
+      }
+
+      function daftarUser(e) {
+        e.preventDefault();
+        const depan = document.getElementById('regDepan').value.trim();
+        const belakang = document.getElementById('regBelakang').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const sandi = document.getElementById('regSandi').value;
+
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        if (users.some(u => u.email === email)) {
+          alert('Email sudah terdaftar!');
+          return;
+        }
+
+        const newUser = {
+          id: Date.now(),
+          depan: depan,
+          belakang: belakang,
+          email: email,
+          sandi: sandi,
+          status: 'pending',
+          createdAt: new Date().toISOString()
+        };
+        users.push(newUser);
+        localStorage.setItem('jkUsers', JSON.stringify(users));
+
+        document.getElementById('regForm').style.display = 'none';
+        const success = document.createElement('div');
+        success.className = 'success-msg';
+        success.innerHTML = '<div class="icon">' + majuIcon('check') + '</div><p>Pendaftaran berhasil!</p><small>Akun Anda sedang menunggu persetujuan admin. Silakan hubungi admin untuk aktivasi.</small>';
+        document.getElementById('mkUserModalContent').appendChild(success);
+      }
+
+      // ─── ADMIN USER PANEL ───
+      function openUserPanel() {
+        document.getElementById('mkUserPanel').classList.add('open');
+        renderUserList();
+      }
+
+      function closeUserPanel() {
+        document.getElementById('mkUserPanel').classList.remove('open');
+      }
+
+      function renderUserList() {
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        const pending = users.filter(u => u.status === 'pending');
+        const approved = users.filter(u => u.status === 'approved');
+        document.getElementById('mkUserPanelSub').textContent = pending.length + ' menunggu persetujuan \u00B7 ' + approved.length + ' terdaftar';
+
+        let html = '';
+        if (users.length === 0) {
+          html = '<div class="mk-user-empty"><div class="icon">' + majuIcon('users') + '</div><p>Belum ada user yang mendaftar.</p></div>';
+        } else {
+          users.forEach(u => {
+            const initials = (u.depan.charAt(0) + u.belakang.charAt(0)).toUpperCase();
+            const statusClass = u.status === 'pending' ? 'pending' : 'approved';
+            const statusText = u.status === 'pending' ? 'Menunggu persetujuan' : 'Telah disetujui';
+            html += '<div class="mk-user-card">' +
+              '<div class="avatar">' + initials + '</div>' +
+              '<div class="info">' +
+                '<div class="name">' + u.depan + ' ' + u.belakang + '</div>' +
+                '<div class="email">' + u.email + '</div>' +
+                '<div class="status ' + statusClass + '">' + statusText + '</div>' +
+              '</div>' +
+              '<div class="actions">' +
+                (u.status === 'pending'
+                  ? '<button class="btn-setuju" onclick="approveUser(' + u.id + ')">' + majuIcon('check') + ' Setujui</button><button class="btn-tolak" onclick="rejectUser(' + u.id + ')">' + majuIcon('x') + ' Tolak</button>'
+                  : '<button class="btn-setuju" onclick="loginAsUser(' + u.id + ')">' + majuIcon('user') + ' Masuk</button><span style="font-size:11px;color:#1a7a5e;font-weight:600;">' + majuIcon('check') + ' Aktif</span>'
+                ) +
+              '</div>' +
+            '</div>';
+          });
+        }
+        document.getElementById('mkUserList').innerHTML = html;
+      }
+
+      function approveUser(id) {
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        const idx = users.findIndex(u => u.id === id);
+        if (idx >= 0) {
+          users[idx].status = 'approved';
+          localStorage.setItem('jkUsers', JSON.stringify(users));
+          renderUserList();
+        }
+      }
+
+      function rejectUser(id) {
+        if (!confirm('Tolak user ini?')) return;
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        const idx = users.findIndex(u => u.id === id);
+        if (idx >= 0) {
+          users.splice(idx, 1);
+          localStorage.setItem('jkUsers', JSON.stringify(users));
+          renderUserList();
+        }
+      }
+
+      function loginAsUser(id) {
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        const user = users.find(u => u.id === id);
+        if (!user || user.status !== 'approved') return;
+        setCurrentUser(user);
+        closeUserPanel();
+        showToast('Login sebagai ' + user.depan + ' ' + user.belakang);
+        updateUserStatus();
+        updateCartBadge();
+      }
+
+      // Add user panel button to admin toolbar
+      const _origEnable2 = enableMkAdmin;
+      enableMkAdmin = function() {
+        _origEnable2();
+        const bar = document.getElementById('mkAdminBar');
+        if (bar) {
+          const btn = document.createElement('button');
+          btn.className = 'btn-link';
+          btn.innerHTML = majuIcon('users') + ' User';
+          btn.onclick = openUserPanel;
+          btn.style.marginLeft = '4px';
+          bar.insertBefore(btn, bar.querySelector('.btn-logout-mk'));
+        }
+      };
+
+      // Close user panel on overlay click
+      document.getElementById('mkUserPanel').addEventListener('click', function(e) {
+        if (e.target === this) closeUserPanel();
+      });
+
+      // ─── CART ───
+      function getCart() {
+        return JSON.parse(localStorage.getItem('jkCart') || '[]');
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem('jkCart', JSON.stringify(cart));
+        updateCartBadge();
+      }
+
+      function updateCartBadge() {
+        const cart = getCart();
+        const badge = document.getElementById('cartBadge');
+        if (badge) {
+          const total = cart.reduce((s, i) => s + i.quantity, 0);
+          badge.textContent = total;
+          badge.style.display = total > 0 ? 'flex' : 'none';
+        }
+      }
+
+      function addToCart(productId) {
+        getCurrentUser();
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        const cart = getCart();
+        const existing = cart.find(i => i.productId === productId);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ productId, quantity: 1 });
+        }
+        saveCart(cart);
+        showToast(product.name + ' ditambahkan ke keranjang!');
+      }
+
+      function openCart() {
+        document.getElementById('cartOverlay').classList.add('open');
+        document.getElementById('cartSidebar').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        renderCart();
+      }
+
+      function closeCart() {
+        document.getElementById('cartOverlay').classList.remove('open');
+        document.getElementById('cartSidebar').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('cartOverlay')?.addEventListener('click', closeCart);
+
+      function renderCart() {
+        const cart = getCart();
+        const body = document.getElementById('cartBody');
+        const footer = document.getElementById('cartFooter');
+        if (cart.length === 0) {
+          body.innerHTML = '<div class="mk-cart-empty"><div class="icon">' + majuIcon('cart') + '</div><p>Keranjang belanja kosong</p><small>Tambahkan produk dari halaman utama</small></div>';
+          footer.querySelector('.btn-checkout').disabled = true;
+          footer.querySelector('.btn-checkout').style.opacity = '0.5';
+          document.getElementById('cartTotal').textContent = 'Rp 0';
+          return;
+        }
+        footer.querySelector('.btn-checkout').disabled = false;
+        footer.querySelector('.btn-checkout').style.opacity = '1';
+        let html = '';
+        let total = 0;
+        cart.forEach(item => {
+          const p = products.find(pr => pr.id === item.productId);
+          if (!p) return;
+          const sub = p.price * item.quantity;
+          total += sub;
+          html += '<div class="mk-cart-item">' +
+            '<img src="' + primaryProductImage(p) + '" alt="' + p.name + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=&quot;assets/maju-operations.webp&quot;">' +
+            '<div class="info">' +
+              '<div class="name">' + p.name + '</div>' +
+              '<div class="price">' + formatIDR(p.price) + '</div>' +
+              '<div class="qty-wrap">' +
+                '<button onclick="cartQty(' + p.id + ',-1)">-</button>' +
+                '<span>' + item.quantity + '</span>' +
+                '<button onclick="cartQty(' + p.id + ',1)">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<button class="remove-btn" onclick="cartRemove(' + p.id + ')">&times;</button>' +
+          '</div>';
+        });
+        body.innerHTML = html;
+        document.getElementById('cartTotal').textContent = formatIDR(total);
+      }
+
+      function cartQty(productId, delta) {
+        const cart = getCart();
+        const item = cart.find(i => i.productId === productId);
+        if (!item) return;
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          const idx = cart.indexOf(item);
+          cart.splice(idx, 1);
+        }
+        saveCart(cart);
+        renderCart();
+      }
+
+      function cartRemove(productId) {
+        let cart = getCart();
+        cart = cart.filter(i => i.productId !== productId);
+        saveCart(cart);
+        renderCart();
+      }
+
+      // ─── CHECKOUT ───
+      function openCheckout() {
+        const cart = getCart();
+        if (cart.length === 0) return showToast('Keranjang masih kosong!');
+        getCurrentUser();
+        document.getElementById('checkoutOverlay').classList.add('open');
+        const form = document.getElementById('checkoutForm');
+        form.style.display = '';
+        form.querySelector('.btn-pesan').innerHTML = currentUser ? majuIcon('package') + ' Buat Pesanan' : majuIcon('send') + ' Kirim ke Admin';
+        form.querySelector('.btn-pesan').onclick = null;
+        form.onsubmit = submitOrder;
+        const success = document.getElementById('checkoutOverlay').querySelector('.checkout-success');
+        if (success) success.remove();
+        document.querySelector('.mk-checkout-modal .sub').textContent = currentUser ? 'Lengkapi data checkout. Pesanan akan tercatat di akun Anda.' : 'Tidak perlu login. Isi data, transfer sesuai rekening, lalu kirim konfirmasi ke admin.';
+        document.getElementById('coDepan').value = currentUser ? currentUser.depan : '';
+        document.getElementById('coBelakang').value = currentUser ? currentUser.belakang : '';
+        document.getElementById('coAlamat').value = '';
+        document.getElementById('coTelp').value = '';
+        document.getElementById('coCatatan').value = '';
+        document.getElementById('coPaid').checked = false;
+        renderCheckoutSummary();
+      }
+
+      function closeCheckout() {
+        document.getElementById('checkoutOverlay').classList.remove('open');
+        const form = document.getElementById('checkoutForm');
+        form.style.display = '';
+        const success = document.getElementById('checkoutOverlay').querySelector('.checkout-success');
+        if (success) success.remove();
+      }
+
+      function renderCheckoutSummary() {
+        const cart = getCart();
+        let html = '';
+        let total = 0;
+        cart.forEach(item => {
+          const p = products.find(pr => pr.id === item.productId);
+          if (!p) return;
+          const sub = p.price * item.quantity;
+          total += sub;
+          html += '<div class="row"><span>' + p.name + ' x' + item.quantity + '</span><span>' + formatIDR(sub) + '</span></div>';
+        });
+        html += '<div class="row total"><span>Total</span><span>' + formatIDR(total) + '</span></div>';
+        document.getElementById('checkoutSummary').innerHTML = html;
+        const pay = getPaymentInfo();
+        document.getElementById('checkoutPaymentInfo').innerHTML = '<strong>Transfer Pembayaran</strong><div class="bank">' + escapeHtml(pay.bank) + ' &middot; ' + escapeHtml(pay.account) + '</div><span>Atas nama ' + escapeHtml(pay.name) + '</span><br><small>Setelah transfer, klik tombol checkout untuk mengirim detail pesanan dan konfirmasi ke admin.</small>';
+      }
+
+      function submitOrder(e) {
+        e.preventDefault();
+        getCurrentUser();
+        const depan = document.getElementById('coDepan').value.trim();
+        const belakang = document.getElementById('coBelakang').value.trim();
+        const alamat = document.getElementById('coAlamat').value.trim();
+        const telp = document.getElementById('coTelp').value.trim();
+        const catatan = document.getElementById('coCatatan').value.trim();
+        const alreadyPaid = document.getElementById('coPaid').checked;
+
+        const cart = getCart();
+        if (cart.length === 0) return showToast('Keranjang kosong!');
+        let total = 0;
+        const orderLines = [];
+        cart.forEach(item => {
+          const p = products.find(pr => pr.id === item.productId);
+          if (p) {
+            const sub = p.price * item.quantity;
+            total += sub;
+            orderLines.push('- ' + p.name + ' x' + item.quantity + ' = ' + formatIDR(sub));
+          }
+        });
+        const pay = getPaymentInfo();
+        const orderId = 'ORD-' + Date.now();
+        const customer = { depan, belakang, alamat, telp, catatan };
+        const adminMessage = [
+          'Checkout Jualan.Kita',
+          'No. Pesanan: ' + orderId,
+          'Status: ' + (alreadyPaid ? 'Sudah transfer - perlu verifikasi admin' : 'Menunggu pembayaran / konfirmasi'),
+          '',
+          'Nama: ' + depan + ' ' + belakang,
+          'Telepon: ' + telp,
+          'Alamat: ' + alamat,
+          catatan ? 'Catatan: ' + catatan : '',
+          '',
+          'Produk:',
+          orderLines.join('\n'),
+          '',
+          'Total: ' + formatIDR(total),
+          'Rekening: ' + pay.bank + ' ' + pay.account + ' a.n. ' + pay.name,
+          '',
+          currentUser ? 'User login: ' + currentUser.email : 'Checkout tanpa login'
+        ].filter(Boolean).join('\n');
+
+        const orders = JSON.parse(localStorage.getItem('jkOrders') || '[]');
+        const order = {
+          id: orderId,
+          userId: currentUser ? currentUser.id : null,
+          guest: !currentUser,
+          customer: customer,
+          items: [...cart],
+          total: total,
+          payment: pay,
+          paymentStatus: alreadyPaid ? 'sudah-bayar-menunggu-verifikasi' : 'menunggu-konfirmasi',
+          status: alreadyPaid ? 'perlu-verifikasi-pembayaran' : (currentUser ? 'proses' : 'checkout-tamu'),
+          adminNotified: true,
+          date: new Date().toISOString()
+        };
+        orders.push(order);
+        localStorage.setItem('jkOrders', JSON.stringify(orders));
+        localStorage.setItem('jkAdminLastCheckout', JSON.stringify(order));
+
+        localStorage.removeItem('jkCart');
+        updateCartBadge();
+
+        document.getElementById('checkoutForm').style.display = 'none';
+        const success = document.createElement('div');
+        success.className = 'checkout-success';
+        const waUrl = makeWaUrl(adminMessage);
+        const mailUrl = makeMailUrl('Checkout ' + orderId + ' - Jualan.Kita', adminMessage);
+        success.innerHTML = '<div class="icon">' + majuIcon('check') + '</div><p>Detail checkout siap dikirim!</p><small>Nomor pesanan: ' + order.id + '<br>Transfer ke ' + escapeHtml(pay.bank) + ' ' + escapeHtml(pay.account) + ' a.n. ' + escapeHtml(pay.name) + '.</small>' +
+          '<div class="mk-user-menu-actions"><button class="btn-masuk" onclick="window.open(\'' + waUrl.replace(/'/g, '%27') + '\',\'_blank\')">' + majuIcon('message') + ' Kirim WhatsApp Admin</button><button class="btn-daftar-aja" onclick="window.location.href=\'' + mailUrl.replace(/'/g, '%27') + '\'">' + majuIcon('send') + ' Kirim Email Admin</button>' + (currentUser ? '<button class="btn-daftar-aja" onclick="showMyOrders();closeCheckout()">' + majuIcon('package') + ' Lihat Pesanan Saya</button>' : '') + '</div>';
+        document.getElementById('checkoutOverlay').querySelector('.mk-checkout-modal').appendChild(success);
+        window.open(waUrl, '_blank');
+      }
+
+      function showAccessMenu() {
+        const modal = document.getElementById('mkUserModalContent');
+        modal.querySelector('h2').innerHTML = '<img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Manajemen Akses';
+        modal.querySelector('.sub').textContent = 'Hak akses akun Anda';
+        const form = document.getElementById('regForm');
+        form.style.display = 'none';
+
+        const features = [
+          { icon: majuIcon('search'), bg: 'bg-green', name: 'Melihat Semua Fitur', desc: 'Menjelajahi seluruh halaman dan produk', active: true },
+          { icon: majuIcon('cart'), bg: 'bg-blue', name: 'Keranjang & Checkout', desc: 'Menambahkan produk ke keranjang dan checkout', active: true },
+          { icon: majuIcon('message'), bg: 'bg-purple', name: 'Chat dengan Admin', desc: 'Bertanya langsung via chat web', active: true },
+          { icon: majuIcon('phone'), bg: 'bg-yellow', name: 'WhatsApp', desc: 'Menghubungi admin via WhatsApp', active: true }
+        ];
+
+        let html = '<div class="mk-access-list">';
+        features.forEach(f => {
+          html += '<div class="mk-access-item">' +
+            '<div class="icon ' + f.bg + '">' + f.icon + '</div>' +
+            '<div class="info"><div class="name">' + f.name + '</div><div class="desc">' + f.desc + '</div></div>' +
+            '<span class="status-badge active">' + majuIcon('check') + ' Aktif</span>' +
+          '</div>';
+        });
+
+        if (mkAdmin) {
+          html += '<div class="mk-access-item" style="cursor:pointer;border-color:#1a7a5e;background:#f0f8f5" onclick="closeUserPanelFromAccess();openUserPanel()">' +
+            '<div class="icon bg-green">' + majuIcon('users') + '</div>' +
+            '<div class="info"><div class="name">Atur User Lain</div><div class="desc">Superadmin — setujui atau kelola akun user</div></div>' +
+            '<span style="font-size:16px;color:#1a7a5e;">\u2192</span>' +
+          '</div>';
+        }
+
+        html += '</div>';
+        html += '<div class="mk-user-menu-actions"><button class="btn-daftar-aja" onclick="showUserMenu()">' + majuIcon('left') + ' Kembali</button></div>';
+
+        const existing = modal.querySelector('.mk-access-list');
+        if (existing) existing.remove();
+        const oldMenu = modal.querySelector('.mk-user-menu-actions');
+        if (oldMenu) oldMenu.remove();
+        const card = modal.querySelector('.mk-user-info-card');
+        if (card) card.remove();
+        form.insertAdjacentHTML('afterend', html);
+        document.getElementById('mkUserOverlay').classList.add('open');
+      }
+
+      function closeUserPanelFromAccess() {
+        document.getElementById('mkUserOverlay').classList.remove('open');
+      }
+
+      function showMyOrders() {
+        if (!currentUser) return showToast('Silakan masuk terlebih dahulu!');
+        const orders = JSON.parse(localStorage.getItem('jkOrders') || '[]');
+        const myOrders = orders.filter(o => o.userId === currentUser.id);
+        const modal = document.getElementById('mkUserModalContent');
+        modal.querySelector('h2').innerHTML = '<img src="assets/user-icon.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:4px"> Pesanan Saya';
+        modal.querySelector('.sub').textContent = myOrders.length + ' pesanan ditemukan';
+        const form = document.getElementById('regForm');
+        form.style.display = 'none';
+        let html = '<div style="max-height:400px;overflow-y:auto;">';
+        if (myOrders.length === 0) {
+          html += '<div class="mk-cart-empty"><div class="icon">' + majuIcon('package') + '</div><p>Belum ada pesanan</p></div>';
+        } else {
+          myOrders.slice().reverse().forEach(o => {
+            const items = o.items.map(i => {
+              const p = products.find(pr => pr.id === i.productId);
+              return (p ? p.name : 'Produk #' + i.productId) + ' x' + i.quantity;
+            }).join(', ');
+            const date = new Date(o.date).toLocaleDateString('id-ID');
+            html += '<div class="mk-order-card">' +
+              '<div class="order-head"><span class="id">' + o.id + ' &middot; ' + date + '</span><span class="status ' + o.status + '">' + (o.status === 'proses' ? 'Diproses' : 'Selesai') + '</span></div>' +
+              '<div class="order-item">' + items + '</div>' +
+              '<div class="order-total">' + formatIDR(o.total) + '</div>' +
+            '</div>';
+          });
+        }
+        html += '</div>';
+        html += '<div class="mk-user-menu-actions"><button class="btn-daftar-aja" onclick="showUserMenu()">' + majuIcon('left') + ' Kembali</button></div>';
+        const existing = modal.querySelector('.mk-user-menu-actions');
+        if (existing) existing.remove();
+        const existingCard = modal.querySelector('.mk-user-info-card');
+        if (existingCard) existingCard.remove();
+        const existingContent = modal.querySelector('.mk-order-card');
+        if (existingContent) {
+          const cont = modal.querySelector('div[style*="max-height:400px"]');
+          if (cont) cont.remove();
+        }
+        form.insertAdjacentHTML('afterend', html);
+        document.getElementById('mkUserOverlay').classList.add('open');
+      }
+
+      // ─── CHAT RESTRICTION ───
+      // ─── INIT ───
+      ensureSuperAdmin();
+      renderMarketCategories();
+      window.addEventListener('storage', function(event) {
+        if (event.key === 'jkCategories') {
+          loadCategories();
+          applyProfessionalCategoryIcons();
+          ensureTrainingCategory();
+          if (currentCategory !== 'all' && !marketCategories.some(cat => cat.code === currentCategory)) currentCategory = 'all';
+          renderMarketCategories();
+          filterProducts();
+        }
+        if (event.key === 'jkProducts') {
+          loadMarketData();
+          renderFlash();
+          filterProducts();
+          updateCartBadge();
+        }
+        if (event.key === 'mkMinRating') {
+          renderFlash();
+          filterProducts();
+        }
+      });
+      if (currentUser && currentUser.isSuperAdmin && !mkAdmin) {
+        enableMkAdmin();
+      }
+      renderFlash();
+      filterProducts();
+      startTimer(7200);
+      updateUserStatus();
+      updateCartBadge();
+      function scheduleMediaOptimization() {
+        const run = function(){ optimizeStoredMedia().catch(function(err){ console.warn('Optimasi gambar marketplace gagal', err); }); };
+        if ('requestIdleCallback' in window) requestIdleCallback(run, {timeout:8000});
+        else setTimeout(run, 5000);
+      }
+      scheduleMediaOptimization();
+
+      function ensureSuperAdmin() {
+        const users = JSON.parse(localStorage.getItem('jkUsers') || '[]');
+        const exists = users.some(u => u.email === 'argabudisaputra@gmail.com');
+        if (!exists) {
+          users.push({
+            id: 0,
+            depan: 'Super',
+            belakang: 'Admin',
+            email: 'argabudisaputra@gmail.com',
+            sandi: '171289',
+            status: 'approved',
+            isSuperAdmin: true,
+            createdAt: new Date().toISOString()
+          });
+          localStorage.setItem('jkUsers', JSON.stringify(users));
+        }
+      }
+    </script>
+
+  </body>
+</html>
+
+
+

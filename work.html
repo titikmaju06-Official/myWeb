@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karya - Petualangan Titik Maju</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/magic-portfolio.css" />
+  </head>
+  <body data-page="work">
+    <div class="page-loader" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="timezone" aria-hidden="true"></div>
+      <nav class="magic-nav" aria-label="Navigasi utama">
+        <a class="nav-icon home-link" href="index.html" aria-label="Beranda"><img src="assets/logo-icon.svg" alt=".Maju" /></a>
+        <a href="about.html"><i class="nav-mark mark-about"></i>Tentang</a>
+        <a href="work.html"><i class="nav-mark mark-work"></i>Karya</a>
+        <a href="blog.html"><i class="nav-mark mark-blog"></i>Blog</a>
+        <a href="gallery.html"><i class="nav-mark mark-gallery"></i>Galeri</a>
+        <a href="katalog.html?jkNav=1"><img class="nav-img" src="assets/katalog-icon.png" alt="" />Katalog</a>
+        <a href="marketplace.html?jkNav=1"><img class="nav-img" src="assets/marketplace-logo.png" alt="" />Marketplace</a>
+        <button class="theme-toggle" type="button" aria-label="Ganti tema"><span></span></button>
+      </nav>
+      <div class="clock" aria-live="polite">--:--:--</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-title reveal">
+        <h1>Karya - Petualangan Titik Maju</h1>
+      </section>
+      <section class="work-list">
+        <article class="featured-card project-card reveal tilt-card">
+          <div class="project-media"><img class="portfolio-photo" src="assets/maju-operations.webp?v=20260630" alt="ERP .Maju untuk operasi terpadu" loading="lazy" decoding="async" data-work-image="erp" /></div>
+          <div class="project-body">
+            <h2>ERP .Maju untuk operasi terpadu</h2>
+            <p>Pengelolaan keuangan, inventori, produksi, pembelian, penjualan, dan laporan manajemen dari satu sistem.</p>
+            <a class="text-link" href="#contact">Baca studi kasus</a>
+          </div>
+        </article>
+        <article class="featured-card project-card reveal tilt-card">
+          <div class="project-media"><img class="portfolio-photo" src="assets/maju-pos.webp?v=20260630" alt="Jualan.Kita POS dan marketplace retail" loading="lazy" decoding="async" data-work-image="pos" /></div>
+          <div class="project-body">
+            <h2>Jualan.Kita: POS dan marketplace</h2>
+            <p>Katalog produk, outlet, kasir, transaksi, thermal printer, dan pelaporan yang bisa dipakai tim lapangan.</p>
+            <a class="text-link" href="marketplace.html?jkNav=1">Lihat proyek</a>
+          </div>
+        </article>
+        <article class="featured-card project-card reveal tilt-card">
+          <div class="project-media"><img class="portfolio-photo" src="assets/maju-hris.webp?v=20260630" alt="HRIS .Maju untuk absensi dan payroll" loading="lazy" decoding="async" data-work-image="hris" /></div>
+          <div class="project-body">
+            <h2>HRIS untuk operasional SDM</h2>
+            <p>Absensi, face recognition, payroll, approval, dan rekap karyawan yang mengurangi pekerjaan manual HR.</p>
+            <a class="text-link" href="#contact">Baca studi kasus</a>
+          </div>
+        </article>
+      </section>
+      <section id="contact" class="newsletter reveal">
+        <h1>Diskusikan project Anda</h1>
+        <p>Mulai dari demo, audit proses, sampai implementasi.</p>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); this.classList.add('sent');">
+          <input type="email" placeholder="email@perusahaan.com" aria-label="Surel" required />
+          <button type="submit">Jadwalkan</button>
+          <span class="sent-note">Kami akan menghubungi Anda.</span>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>&copy; 2026 / Petualangan Titik Maju / Bangun bisnis Anda bersama <a href="index.html">.Maju</a></span><div class="social-links"><a href="work.html">W</a><a href="blog.html">B</a><a href="mailto:info@titik-maju.com">@</a></div></footer>
+    <script src="assets/magic-portfolio.js"></script>
+  </body>
+</html>

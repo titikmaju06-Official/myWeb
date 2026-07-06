@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog - Petualangan Titik Maju</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/magic-portfolio.css" />
+  </head>
+  <body data-page="blog">
+    <div class="page-loader" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="timezone" aria-hidden="true"></div>
+      <nav class="magic-nav" aria-label="Navigasi utama">
+        <a class="nav-icon home-link" href="index.html" aria-label="Beranda"><img src="assets/logo-icon.svg" alt=".Maju" /></a>
+        <a href="about.html"><i class="nav-mark mark-about"></i>Tentang</a>
+        <a href="work.html"><i class="nav-mark mark-work"></i>Karya</a>
+        <a href="blog.html"><i class="nav-mark mark-blog"></i>Blog</a>
+        <a href="gallery.html"><i class="nav-mark mark-gallery"></i>Galeri</a>
+        <a href="katalog.html?jkNav=1"><img class="nav-img" src="assets/katalog-icon.png" alt="" />Katalog</a>
+        <a href="marketplace.html?jkNav=1"><img class="nav-img" src="assets/marketplace-logo.png" alt="" />Marketplace</a>
+        <button class="theme-toggle" type="button" aria-label="Ganti tema"><span></span></button>
+      </nav>
+      <div class="clock" aria-live="polite">--:--:--</div>
+    </header>
+
+    <main class="page-shell">
+      <section class="page-title reveal">
+        <h1>Catatan tentang bisnis dan teknologi...</h1>
+      </section>
+      <section class="post-grid reveal">
+        <a class="post-card tilt-card" href="#">
+          <div class="post-thumb thumb-a"></div>
+          <small>Petualangan Titik Maju / 29 Juni 2026</small>
+          <h2>Mulai cepat dengan Magic Portfolio operasional</h2>
+          <span>Magic Portfolio</span>
+        </a>
+        <a class="post-card tilt-card" href="#">
+          <div class="post-thumb thumb-b"></div>
+          <small>Petualangan Titik Maju / 28 Juni 2026</small>
+          <h2>Mengaktifkan atau menonaktifkan halaman sesuai kebutuhan bisnis</h2>
+          <span>Produk</span>
+        </a>
+        <a class="post-card tilt-card" href="#">
+          <div class="post-thumb thumb-c"></div>
+          <small>Petualangan Titik Maju / 27 Juni 2026</small>
+          <h2>Styling dashboard agar mudah dipakai tim operasional</h2>
+          <span>Desain</span>
+        </a>
+      </section>
+      <section class="newsletter reveal">
+        <h1>Berlangganan buletin .Maju</h1>
+        <p>Kabar mingguan tentang kreativitas, engineering, dan operasional bisnis digital.</p>
+        <form class="subscribe-form" onsubmit="event.preventDefault(); this.classList.add('sent');">
+          <input type="email" placeholder="email@perusahaan.com" aria-label="Surel" required />
+          <button type="submit">Berlangganan</button>
+          <span class="sent-note">Terima kasih, email sudah dicatat.</span>
+        </form>
+      </section>
+      <section class="split-section reveal">
+        <h2>Tulisan sebelumnya</h2>
+        <div class="blog-list compact-list">
+          <a href="#" class="post-row"><span class="avatar-dot"><img src="assets/logo-transparent.webp" alt="" /></span><span><small>26 Juni 2026</small><strong>Menggunakan komponen kustom di dashboard operasional</strong></span><em>Panduan</em></a>
+          <a href="#" class="post-row"><span class="avatar-dot"><img src="assets/logo-transparent.webp" alt="" /></span><span><small>25 Juni 2026</small><strong>Membuat, mengedit, dan menghapus modul bisnis</strong></span><em>ERP</em></a>
+          <a href="#" class="post-row"><span class="avatar-dot"><img src="assets/logo-transparent.webp" alt="" /></span><span><small>24 Juni 2026</small><strong>Pengaturan SEO untuk halaman produk bisnis</strong></span><em>Web</em></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>&copy; 2026 / Petualangan Titik Maju / Bangun bisnis Anda bersama <a href="index.html">.Maju</a></span><div class="social-links"><a href="work.html">W</a><a href="blog.html">B</a><a href="mailto:info@titik-maju.com">@</a></div></footer>
+    <script src="assets/magic-portfolio.js"></script>
+  </body>
+</html>

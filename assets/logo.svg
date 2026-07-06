@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="50" viewBox="0 0 180 50">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a7a5e"/>
+      <stop offset="100%" stop-color="#1ab482"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="5" width="40" height="40" rx="10" fill="url(#g1)"/>
+  <text x="20" y="33" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="800">.M</text>
+  <text x="50" y="22" fill="#4a7a74" font-family="Arial,sans-serif" font-size="10" font-weight="500">Petualangan</text>
+  <text x="50" y="38" fill="#0d2b2b" font-family="Arial,sans-serif" font-size="16" font-weight="800">Titik Maju</text>
+</svg>

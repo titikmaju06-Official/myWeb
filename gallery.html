@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri - Petualangan Titik Maju</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/magic-portfolio.css" />
+  </head>
+  <body data-page="gallery">
+    <div class="page-loader" aria-hidden="true"></div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="timezone" aria-hidden="true"></div>
+      <nav class="magic-nav" aria-label="Navigasi utama">
+        <a class="nav-icon home-link" href="index.html" aria-label="Beranda"><img src="assets/logo-icon.svg" alt=".Maju" /></a>
+        <a href="about.html"><i class="nav-mark mark-about"></i>Tentang</a>
+        <a href="work.html"><i class="nav-mark mark-work"></i>Karya</a>
+        <a href="blog.html"><i class="nav-mark mark-blog"></i>Blog</a>
+        <a href="gallery.html"><i class="nav-mark mark-gallery"></i>Galeri</a>
+        <a href="katalog.html?jkNav=1"><img class="nav-img" src="assets/katalog-icon.png" alt="" />Katalog</a>
+        <a href="marketplace.html?jkNav=1"><img class="nav-img" src="assets/marketplace-logo.png" alt="" />Marketplace</a>
+        <button class="theme-toggle" type="button" aria-label="Ganti tema"><span></span></button>
+      </nav>
+      <div class="clock" aria-live="polite">--:--:--</div>
+    </header>
+
+    <main class="gallery-shell">
+      <section class="gallery-hero reveal">
+        <div class="segmented-pill">
+          <span>.Maju</span>
+          <span>Galeri</span>
+        </div>
+        <h1>Visual system untuk bisnis yang bergerak cepat.</h1>
+        <p>Cuplikan dashboard, katalog, marketplace, POS, HRIS, dan modul pendukung dalam ekosistem Petualangan Titik Maju.</p>
+      </section>
+
+      <div class="gallery-toolbar reveal" aria-label="Filter galeri">
+        <button class="active" type="button" data-filter="all">Semua</button>
+        <button type="button" data-filter="operations">Operasional</button>
+        <button type="button" data-filter="commerce">Perdagangan</button>
+        <button type="button" data-filter="apps">Aplikasi</button>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <button class="gallery-item wide thumb-a" data-filter="operations" data-title="Dashboard ERP" data-gallery-image="erp"><span>Dashboard ERP</span></button>
+        <button class="gallery-item tall thumb-d" data-filter="operations" data-title="HRIS mobile" data-gallery-image="hris"><span>HRIS mobile</span></button>
+        <button class="gallery-item wide thumb-b" data-filter="commerce" data-title="Katalog marketplace" data-gallery-image="marketplace"><span>Katalog marketplace</span></button>
+        <button class="gallery-item tall thumb-e" data-filter="commerce" data-title="Suite produk Jualan.Kita" data-gallery-image="jualanKita"><span>Suite Jualan.Kita</span></button>
+        <button class="gallery-item tall thumb-f" data-filter="commerce" data-title="Pintasan produk katalog" data-gallery-image="katalog"><span>Katalog produk</span></button>
+        <button class="gallery-item wide thumb-c" data-filter="operations" data-title="Analitik POS" data-gallery-image="pos"><span>Analitik POS</span></button>
+        <button class="gallery-item wide thumb-g" data-filter="apps" data-title="Ringkasan keuangan Pajak.ku" data-gallery-image="pajak"><span>Keuangan Pajak.ku</span></button>
+        <button class="gallery-item tall thumb-h" data-filter="apps" data-title="Operasional belajar IQ.ku" data-gallery-image="iq"><span>Operasional IQ.ku</span></button>
+      </div>
+    </main>
+
+    <div class="lightbox" aria-hidden="true">
+      <button type="button" aria-label="Tutup galeri"></button>
+      <div class="lightbox-art"></div>
+      <p></p>
+    </div>
+
+    <footer class="site-footer"><span>&copy; 2026 / Petualangan Titik Maju / Bangun bisnis Anda bersama <a href="index.html">.Maju</a></span><div class="social-links"><a href="work.html">W</a><a href="blog.html">B</a><a href="mailto:info@titik-maju.com">@</a></div></footer>
+    <script src="assets/magic-portfolio.js"></script>
+  </body>
+</html>
